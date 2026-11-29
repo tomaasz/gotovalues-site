@@ -46,23 +46,27 @@ src/
 │   ├── aplikacje/                    # Service landing: custom web apps & websites
 │   ├── wsparcie-it/                  # Service landing: IT support, hardware, NAS, networks, backups
 │   ├── jak-pracuje/                  # Direct 200 OK working-model page (self-canonical)
-│   ├── blog/                         # Blog (`/blog` + `/blog/[slug]`, 15 active posts)
+│   ├── blog/                         # Blog (`/blog` + `/blog/[slug]`, 15 active posts + static `opengraph-image.tsx`)
+│   ├── feed.xml/                     # MRSS-enhanced RSS feed (`enclosure` + `media:content` + categories)
 │   ├── polityka-prywatnosci/         # Plain-Polish privacy policy (`noindex, nofollow`)
 │   ├── ai/, ai.txt/, llms.txt/       # AI crawler endpoints
 │   ├── layout.tsx                    # Root layout (fonts, metadata, Schema.org)
 │   ├── page.tsx                      # Homepage ("The Working Drawing")
 │   ├── globals.css, home.css         # Styles
 │   └── robots.ts, sitemap.ts         # Dynamic SEO handlers (22 active HTML URLs)
-├── components/                       # React components (`home/`, `service-landing`, `contact-form`, `owner-reveal`, `phone-reveal`)
+├── assets/fonts/                     # Local Archivo & JetBrains Mono TTFs for static OG image generation
+├── components/                       # React components (`home/`, `service-landing`, `contact-form`, `blog-share-bar`, `owner-reveal`, `phone-reveal`)
 ├── content/                          # `site.ts`, `faq.ts`, `blog.ts`
-└── lib/                              # Validation, analytics (`trackEvent`), logging, MCP catalog
+└── lib/                              # Validation, analytics (`trackEvent`), `og-image.tsx`, logging, MCP catalog
+brand/social/facebook/                # FB cover/avatars, GitHub Radar catalog (20 repos), card renderers, local group posts, n8n template
+scripts/                              # `sync-blog-to-facebook.mjs` (hourly cron) & `publish-github-radar.mjs` (Tue/Fri 10:00 cron)
 packages/
 ├── design-tokens/                    # Hermes design tokens
 └── ui/                               # Hermes shared UI components
 tests/                                # Test suite (`tsx --test`)
-docs/                                 # Runbooks (`deployment.md`) & `content-audit/` (`00`–`19`)
+docs/                                 # Runbooks (`deployment.md`, `facebook-integration.md`) & `content-audit/` (`00`–`19`)
 process/                              # Agent durable context, decisions, routing, plans
-.planning/                            # GSD project state, roadmap, and intel
+.planning/                            # GSD project state, archived milestones (`milestones/v1.5-ROADMAP.md`), roadmap, and intel
 ```
 
 Permanent `308` redirects in `next.config.ts`:

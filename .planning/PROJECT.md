@@ -29,6 +29,7 @@ Both technical and non-technical visitors (businesses and individuals) can immed
 - [x] **Strict owner privacy & brand-first positioning:** lowercase `gotovalues` brand promoted everywhere; personal identity/LinkedIn (`OwnerReveal`) and phone (`PhoneReveal`) stay behind client click-to-reveal (zero exposure in SSR HTML, `<meta>`, JSON-LD, `llms.txt`, `sitemap.xml`); `/polityka-prywatnosci` set to `noindex, nofollow`.
 - [x] **SEO, redirect, security, and analytics hygiene:** `www` → apex `308`, `/jak-pracuje` direct `200 OK` (self-canonical), retired legacy routes `308` to matching service pillars, CSP + HSTS + security headers in `next.config.ts`, clean 22-URL `sitemap.xml`, 15 clean blog posts, PostHog + GA4 conversion events (Clarity removed).
 - [x] **Desktop & mobile visual polish:** balanced service-page hero typography above the fold, 3-column `Przebieg` and `Inne usługi` grids, clean table link wrapping and revision header spacing, idle-hydrated `ContactFormLazy`, dead `TitleBlockForm` removed.
+- [x] **Blog ↔ Facebook integration & organic GitHub Radar distribution:** refreshed `public/images/og.png` + static per-post `opengraph-image.tsx` cards (`1200 × 630`), MRSS-enhanced `/feed.xml`, cookie-free `BlogShareBar` + Facebook/RSS links in `/blog` and footer, live Meta Graph API v22.0 profile makeover on `facebook.com/gotovalues`, hourly RSS-to-Facebook sync (`scripts/sync-blog-to-facebook.mjs`), and twice-weekly **GitHub Radar** open-source series (`scripts/publish-github-radar.mjs`, 20 curated projects, link in 1st comment) plus 3 local group posts.
 
 ### Out of Scope / Standing Constraints
 
@@ -51,6 +52,7 @@ Both technical and non-technical visitors (businesses and individuals) can immed
 | Hide public portfolio (`PF-2`: no `Cavi`/`Akta` links) | Owner decision + personal data present on external `cavi.gotova.pl/polityka-prywatnosci` | ✓ Enforced by tests |
 | Single contact form on `/` (`ContactSheet`), remove `TitleBlockForm` | Eliminates form duplication and visual clutter in first viewport | ✓ Shipped & cleaned |
 | Plain-Polish copy + Excel/Power Query/Power Pivot/Power BI/VBA/Access coverage | Speaks clearly to non-technical visitors while naming concrete tools buyers search for | ✓ Shipped & live |
+| Cookie-free Facebook integration + automated RSS sync & GitHub Radar (`cron` on `debianovh`) | Builds organic reach with bespoke technical-drawing cards and links in 1st comment without Meta tracking cookies or repo secrets | ✓ Shipped & live |
 
 ---
-*Last updated: 2026-11-29 after syncing Milestone v1.5 (4-pillar redesign + UX polish) to `main`.*
+*Last updated: 2026-11-29 after archiving Milestone v1.5 (Phases 5–9, including Facebook integration & GitHub Radar) on `main`.*
