@@ -1,33 +1,53 @@
 {
   "contract": "1.0.0",
   "flavor": "core",
-  "milestone": null,
+  "milestone": "v1.5",
   "phases": [
     {
       "number": "1",
-      "name": "Homepage positioning and trust",
+      "name": "Homepage positioning and trust (v1 archived)",
       "status": "complete"
     },
     {
       "number": "2",
-      "name": "Contact conversion",
+      "name": "Contact conversion (v1 archived)",
       "status": "complete"
     },
     {
       "number": "3",
-      "name": "Brand and product proof",
+      "name": "Brand and product proof (v1 archived)",
       "status": "complete"
     },
     {
       "number": "4",
-      "name": "Production acquisition",
+      "name": "Production acquisition (v1 archived)",
+      "status": "complete"
+    },
+    {
+      "number": "5",
+      "name": "Content audit & offer refocus",
+      "status": "complete"
+    },
+    {
+      "number": "6",
+      "name": "Owner privacy & single contact funnel",
+      "status": "complete"
+    },
+    {
+      "number": "7",
+      "name": "4-pillar architecture, P0 SEO/security & Excel/BI",
+      "status": "complete"
+    },
+    {
+      "number": "8",
+      "name": "Plain Polish, desktop/mobile UX polish & GSD/docs sync",
       "status": "complete"
     }
   ],
   "next": {
-    "command": "merge agent-01-01 -> main & verify production",
-    "label": "Ship milestone v1 to main and production",
-    "reason": "All 4 phases complete (8/8 plans verified) · 100%"
+    "command": "optional: open Milestone v2 (blog/SEO expansion) or external GSC cleanup",
+    "label": "Milestone v1.5 complete and live on production",
+    "reason": "All 8 phases complete (100%) — verified live on https://gotovalues.com/"
   },
-  "updated_at": "2026-11-27T05:58:00.000Z"
+  "updated_at": "2026-11-29T20:20:00.000Z"
 }

@@ -88,7 +88,7 @@ export function ServiceLanding({ content }: { content: ServiceLandingContent }) 
 
       <section className="section">
         <SectionHeading eyebrow="Przebieg" heading={content.processHeading} />
-        <div className="faq-grid">
+        <div className="pillar-grid">
           {content.processSteps.map((step) => (
             <article className="surface pillar-card" key={step.title}>
               <h3>{step.title}</h3>
@@ -119,7 +119,7 @@ export function ServiceLanding({ content }: { content: ServiceLandingContent }) 
 
       <section className="section">
         <SectionHeading eyebrow="Pozostałe obszary" heading="Inne usługi gotovalues" />
-        <div className="faq-grid">
+        <div className="pillar-grid">
           {otherServices.map((service) => (
             <article className="surface pillar-card" key={service.href}>
               <h3>{service.title}</h3>

@@ -26,32 +26,57 @@ const ContactFormChunk = dynamic<ContactFormProps>(
   },
 );
 
-// ⚡ Bolt: Wrap with IntersectionObserver to only trigger chunk download on scroll
+// Load chunk on intersection, #kontakt navigation, or browser idle so initial paint stays light
+// without leaving a blank column when jumping directly to #kontakt or rendering the full page.
 export function ContactFormLazy(props: ContactFormProps) {
   const [shouldLoad, setShouldLoad] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const load = () => setShouldLoad(true);
+
+    if (window.location.hash === '#kontakt') {
+      load();
+      return;
+    }
+
+    const onHashChange = () => {
+      if (window.location.hash === '#kontakt') {
+        load();
+      }
+    };
+    window.addEventListener('hashchange', onHashChange);
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setShouldLoad(true);
+          load();
           observer.disconnect();
         }
       },
-      { rootMargin: '600px' }, // Load slightly before it comes into view
+      { rootMargin: '800px' },
     );
 
     if (containerRef.current) {
       observer.observe(containerRef.current);
     }
 
-    return () => observer.disconnect();
+    const idleTimer = window.setTimeout(load, 400);
+
+    return () => {
+      window.removeEventListener('hashchange', onHashChange);
+      window.clearTimeout(idleTimer);
+      observer.disconnect();
+    };
   }, []);
 
   return (
     <div ref={containerRef} style={{ minHeight: '400px' }}>
-      {shouldLoad ? <ContactFormChunk {...props} /> : null}
+      {shouldLoad ? (
+        <ContactFormChunk {...props} />
+      ) : (
+        <p className="helper-text">Ładowanie formularza kontaktowego…</p>
+      )}
     </div>
   );
 }

@@ -2,57 +2,55 @@
 
 ## What This Is
 
-gotovalues-site is the public website for gotovalues, aimed at local production and processing companies that need practical software for real operational work. The site explains the offer, shows public product proof, and invites a conversation about one concrete process problem.
+`gotovalues-site` is the public website for **gotovalues** (`https://gotovalues.com/`), offering plain-Polish, practical technology help for both Polish businesses (JDG / MŚP) and private individuals across four pillars:
+
+1. **Automatyzacja i integracje** (`/automatyzacja`) — connecting email, Excel, and tools, document workflows, OCR/AI with human review.
+2. **Dane i analityka** (`/dane-i-analityka`) — Excel, Power Query, Power Pivot, Power BI, VBA macros, MS Access, and SQL databases/reports.
+3. **Aplikacje i oprogramowanie** (`/aplikacje`) — lightweight custom web apps, internal panels, and clean business websites.
+4. **Infrastruktura i wsparcie IT** (`/wsparcie-it`) — remote IT support across Poland plus hardware, computers, servers/NAS, Wi-Fi/networks, and backups locally by appointment (Zabrodzie, powiat wyszkowski).
 
 ## Core Value
 
-Public visitors can quickly understand how gotovalues helps with operational problems and can send a low-friction contact request.
+Both technical and non-technical visitors (businesses and individuals) can immediately understand how `gotovalues` solves everyday spreadsheet, process, software, or IT/hardware problems and send a low-friction inquiry through a single contact path.
 
 ## Business Context
 
-- **Customer**: Local production and processing companies evaluating custom tools and practical AI.
-- **Revenue model**: Direct project and implementation work.
-- **Success metric**: Visitors understand the offer and submit a useful contact request, with `/produkty` and `/dla-produkcji` supporting evaluation and outreach.
+- **Audience:** Polish small businesses, JDG, MŚP, and private individuals (remote across Poland; local hardware/installations by appointment in Zabrodzie / powiat wyszkowski).
+- **Working model:** Planned work in small, clear stages with upfront scope and pricing. No 24/7 emergency SLA, no guaranteed unscheduled on-site dispatch, and no VAT-invoicing claims until business registration.
+- **Success metric:** Visitors find the relevant service pillar and submit a concrete inquiry via `/api/contact` or reveal contact details via `PhoneReveal` / `OwnerReveal` (tracked via PostHog + GA4 consent-gated events).
 
 ## Requirements
 
-### Validated
+### Validated (Shipped to Production)
 
-(None yet — ship to validate.)
+- [x] **4-pillar architecture & dedicated service landings:** `/automatyzacja`, `/dane-i-analityka` (including Power Query, Power Pivot, Power BI, VBA, MS Access, SQL), `/aplikacje`, `/wsparcie-it`.
+- [x] **Plain-Polish, non-technical communication:** approachable homepage (`/`), service pages, interactive `ProcessDrawing`, FAQ, and cookie/privacy copy for both businesses and private individuals.
+- [x] **Single contact funnel:** one contact form on `/` (`ContactSheet` `#kontakt`) and one per service page, with stable 4-field `/api/contact` payload (`name`, `email`, `company`, `message` + `bot_field`).
+- [x] **Strict owner privacy & brand-first positioning:** lowercase `gotovalues` brand promoted everywhere; personal identity/LinkedIn (`OwnerReveal`) and phone (`PhoneReveal`) stay behind client click-to-reveal (zero exposure in SSR HTML, `<meta>`, JSON-LD, `llms.txt`, `sitemap.xml`); `/polityka-prywatnosci` set to `noindex, nofollow`.
+- [x] **SEO, redirect, security, and analytics hygiene:** `www` → apex `308`, `/jak-pracuje` direct `200 OK` (self-canonical), retired legacy routes `308` to matching service pillars, CSP + HSTS + security headers in `next.config.ts`, clean 22-URL `sitemap.xml`, 15 clean blog posts, PostHog + GA4 conversion events (Clarity removed).
+- [x] **Desktop & mobile visual polish:** balanced service-page hero typography above the fold, 3-column `Przebieg` and `Inne usługi` grids, clean table link wrapping and revision header spacing, idle-hydrated `ContactFormLazy`, dead `TitleBlockForm` removed.
 
-### Active
+### Out of Scope / Standing Constraints
 
-- [ ] Improve homepage positioning, conversion copy, and trust signals.
-- [ ] Reduce contact-form friction and keep the payload simple.
-- [ ] Apply the lowercase gotovalues brand and strengthen the products proof page.
-- [ ] Add the focused `/dla-produkcji` acquisition page.
-
-### Out of Scope
-
-- Replacing an ERP — the offer is lightweight tools for focused workflows.
-- A new page architecture or heavy component system — the existing Next.js structure remains the base.
-- Unverified customer claims or generic portfolio language — source material requires evidence-based copy.
+- **No public portfolio (`PF-2`):** `Cavi`, `Akta`, and private deployment cards remain hidden from `/` and `/llms.txt` unless owner explicitly approves re-enabling (and `cavi.gotova.pl/polityka-prywatnosci` is scrubbed of personal data first).
+- **Zero fabricated claims:** no invented clients, testimonials, metrics, or unverified absolutes (`24h`, `od ręki`, `zawsze`, `bez ukrytych kosztów`).
+- **No 24/7 emergency IT SLA** and no unverified invoicing claims.
 
 ## Context
 
-- The codebase is a Next.js 16 App Router application with React 19, typed content in `src/content/site.ts`, shared components under `src/components/`, and contact handling in `src/app/api/contact/route.ts`.
-- Existing source plans provide seven requirements and eight implementation constraints. No ADR-classified document was found.
-- The ingest report records a competing variant about whether the contact-form `service` selector remains. This is unresolved and must be decided during the contact-form phase.
-
-## Constraints
-
-- **Content architecture**: Keep marketing copy and structured data in `src/content/site.ts` and preserve current page/component boundaries.
-- **Contact API contract**: Keep name, email, optional company, and message readable. The `service` field direction remains pending.
-- **Verification**: Run the repository's tests, lint, and production build for affected work. Contact changes update `tests/contact.test.ts`.
-- **Deployment**: Preserve the existing Next.js/Vercel and Cloudflare build paths where relevant.
+- Stack: Next.js 16 App Router (`typedRoutes: true`), React 19, TypeScript strict, Tailwind CSS v4 ("The Working Drawing" ISO 128 visual world in `DESIGN.md`), `@hermes/design-tokens`, `@hermes/ui`, Resend (`/api/contact`), Zod, Sentry, PostHog + GA4 (consent-gated), Vercel production hosting.
+- Content sources of truth: `src/content/site.ts`, `src/content/faq.ts`, `src/content/blog.ts`.
+- Audit archive: `docs/content-audit/00`–`19` plus `.planning/intel/content-audit-2026-11-27.md` and `.planning/intel/redesign-audit-2026-11-27.md`.
 
 ## Key Decisions
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Use the existing Next.js App Router and typed content model | The current codebase already serves the public site and shared components | ✓ Good |
-| Keep the site content-first and avoid heavy new abstractions | Source implementation plans require minimal structural change | — Pending |
-| Resolve the contact-form `service` selector conflict during its phase | Ingested plans contain equal-precedence directions | — Pending |
+| 4-pillar offer + 4 dedicated service pages (`/automatyzacja`, `/dane-i-analityka`, `/aplikacje`, `/wsparcie-it`) | Clear separation for businesses and private individuals + clean SEO intent | ✓ Shipped & live |
+| Brand-first `gotovalues` + click-to-reveal `OwnerReveal` & `PhoneReveal` | Keep owner's personal data out of search engines while preserving transparent contact on click | ✓ Shipped & verified live |
+| Hide public portfolio (`PF-2`: no `Cavi`/`Akta` links) | Owner decision + personal data present on external `cavi.gotova.pl/polityka-prywatnosci` | ✓ Enforced by tests |
+| Single contact form on `/` (`ContactSheet`), remove `TitleBlockForm` | Eliminates form duplication and visual clutter in first viewport | ✓ Shipped & cleaned |
+| Plain-Polish copy + Excel/Power Query/Power Pivot/Power BI/VBA/Access coverage | Speaks clearly to non-technical visitors while naming concrete tools buyers search for | ✓ Shipped & live |
 
 ---
-*Last updated: 2026-11-25 after brownfield onboarding and document ingest*
+*Last updated: 2026-11-29 after syncing Milestone v1.5 (4-pillar redesign + UX polish) to `main`.*

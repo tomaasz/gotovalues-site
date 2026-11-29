@@ -7,7 +7,7 @@ import { afterEach, describe, mock, test } from "node:test";
 import assert from "node:assert/strict";
 
 import { DrawingSheet, PartsListSheet } from "../src/components/home/home-sheets";
-import { TitleBlockForm } from "../src/components/home/title-block-form";
+import { ContactForm } from "../src/components/contact-form";
 import { SiteHeader } from "../src/components/site-header";
 import { Footer } from "../src/components/footer";
 
@@ -54,22 +54,22 @@ describe("homepage copy", () => {
     });
 
     try {
-      render(<TitleBlockForm />);
-      fireEvent.change(screen.getByLabelText("W czym mogę pomóc?"), {
+      render(<ContactForm />);
+      fireEvent.change(screen.getByLabelText(/W czym mogę pomóc/i), {
         target: { value: "Chcemy połączyć arkusze z pocztą i uporządkować kopie zapasowe." },
       });
-      fireEvent.change(screen.getByLabelText("Imię"), { target: { value: "Tomasz" } });
-      fireEvent.change(screen.getByLabelText("E-mail"), { target: { value: "tomasz@example.com" } });
-      fireEvent.change(screen.getByLabelText(/Firma/), { target: { value: "Gotova" } });
+      fireEvent.change(screen.getByLabelText(/Imię/i), { target: { value: "Tomasz" } });
+      fireEvent.change(screen.getByLabelText(/E-mail/i), { target: { value: "tomasz@example.com" } });
+      fireEvent.change(screen.getByLabelText(/Firma/i), { target: { value: "Gotova" } });
 
       const form = screen.getByRole("button", { name: "Wyślij wiadomość" }).closest("form")!;
       const reactPropsKey = Object.keys(form).find((key) => key.startsWith("__reactProps$"));
       assert.ok(reactPropsKey);
       const props = form[reactPropsKey as keyof typeof form] as {
-        onSubmit: (event: { preventDefault: () => void; currentTarget: HTMLFormElement }) => Promise<void>;
+        action: (formData: FormData) => Promise<void>;
       };
       await act(async () => {
-        await props.onSubmit({ preventDefault: () => {}, currentTarget: form });
+        await props.action(new window.FormData(form));
       });
 
       assert.ok(request);
@@ -86,8 +86,7 @@ describe("homepage copy", () => {
     }
   });
 
-  test("keeps the full contact form CTA and neutral automation + hardware/IT prompt", async () => {
-    const { ContactForm } = await import("../src/components/contact-form");
+  test("keeps the full contact form CTA and neutral automation + hardware/IT prompt", () => {
     render(<ContactForm />);
 
     assert.ok(screen.getByRole("button", { name: "Wyślij wiadomość" }));

@@ -18,14 +18,14 @@ Before any non-trivial work in this repository, Claude Code / other agents must 
 
 ## Project Overview
 
-`gotovalues.com` is the official company website and product showcase for **gotovalues**, built with:
+`gotovalues.com` is the official website for **gotovalues**, built with:
 
-- **Framework:** Next.js 16 (App Router, `typedRoutes: true`)
+- **Framework:** Next.js 16 (App Router, `typedRoutes: true`, CSP/HSTS/`308` in `next.config.ts`)
 - **UI & Runtime:** React 19, TypeScript (strict mode)
 - **Monorepo / Workspaces:** pnpm workspace (`packages/design-tokens`, `packages/ui`)
 - **Styling:** Tailwind CSS v4, PostCSS, clsx, Lucide React
 - **Email & API:** Resend (`/api/contact`) with Zod validation and rate limiting
-- **Observability & Analytics:** Sentry (`@sentry/nextjs`), PostHog (`posthog-js`), Microsoft Clarity
+- **Observability & Analytics:** Sentry (`@sentry/nextjs`), PostHog (`posthog-js`, `/r9f3c0/*` proxy), GA4 (consent-gated via `src/lib/analytics.ts`; Clarity removed)
 - **Testing:** Node test runner (`tsx --test`), Vitest, Storybook 10, Playwright
 - **Hosting:** Vercel (Production project `gotovalues`)
 
@@ -33,28 +33,27 @@ Before any non-trivial work in this repository, Claude Code / other agents must 
 
 ## Key Conventions & Business Rules
 
-### 1. Language & Content
+### 1. Language, Tone & Privacy
 
-- **User-Facing Content:** Polish (PL) throughout marketing copy, blog, landing pages, and metadata.
+- **User-Facing Content:** Plain, approachable Polish (PL) understandable for non-technical visitors (businesses and private individuals), while naming concrete tools as clear examples.
 - **Code & Technical Identifiers:** English (US) for functions, variables, file names, commits, and technical comments.
 - **Brand Casing:** Always lowercase `gotovalues` in body copy and headings (enforced by unit tests).
+- **Strict Owner Privacy:** Never expose owner's personal surname, personal LinkedIn URL, or raw phone number in SSR HTML, `<meta>`, JSON-LD, `llms.txt`, or `sitemap.xml` (`OwnerReveal` + `PhoneReveal`; `/polityka-prywatnosci` stays `noindex, nofollow`).
 
-### 2. Products & Positioning
+### 2. Offer Pillars & Positioning
 
-- **Public Products:** Exactly two public products with external links:
-  - `Cavi` (AI resume builder / career platform)
-  - `Akta` (Genealogical archive portal & OCR search engine)
-- **Private Implementations:** Must remain unlinked and without external preview URLs.
-- **Tone:** Technical, consultative, evidence-based, focused on concrete automation and software development outcomes (never hype-driven).
+- **Four Pillars & Dedicated Service Pages:**
+  - `/automatyzacja` — automation, integrations, OCR/AI with human control
+  - `/dane-i-analityka` — Excel, Power Query, Power Pivot, Power BI, VBA macros, MS Access, SQL
+  - `/aplikacje` — lightweight custom browser apps, internal panels, and clean websites
+  - `/wsparcie-it` — remote IT support across Poland + hardware, computers, servers/NAS, Wi-Fi/networks, and backups locally by appointment (Zabrodzie, powiat wyszkowski; no 24/7 emergency SLA)
+- **No Public Portfolio (`PF-2`):** `Cavi`, `Akta`, and private deployment cards remain hidden from `/` and `/llms.txt` unless owner explicitly approves re-enabling (and `cavi.gotova.pl/polityka-prywatnosci` is scrubbed first).
+- **Operational Honesty:** Zero fabricated claims, no VAT-invoicing claims, and no unverified absolutes (`24h`, `od ręki`, `zawsze`, `bez ukrytych kosztów`).
 
-### 3. Contact & SupportFlow Qualification
+### 3. Contact Flow
 
-- Contact form route: `/api/contact` (POST).
-- Includes SupportFlow pilot qualification fields:
-  - `supportSystem`
-  - `weeklyTicketVolume`
-  - `pilotInterest`
-- Always validate submissions through Zod schemas in `src/lib/`.
+- Contact form route: `/api/contact` (POST) — single form per page (`ContactForm` / `ContactFormLazy`).
+- Four visible fields (`name`, `email`, optional `company`, `message`) plus `bot_field` honeypot, validated via Zod schemas in `src/lib/contact.ts`.
 - Handle rate limits (429) and missing server credentials (503) gracefully.
 
 ---
@@ -110,13 +109,11 @@ VERCEL_TOKEN="$(op read 'op://hosty-debianovh/vercel/token')" \
 
 ### Post-Deploy Verification (Smoke Check)
 
-A simple HTTP 200 is not sufficient. You must verify both headers and lazy-loaded components:
+A simple HTTP 200 is not sufficient. Verify headers, redirects, privacy invariants, and hydrated contact forms:
 
-1. `curl -fsSI https://gotovalues.com/supportflow`
-2. Browser check on `/supportflow#kontakt`: confirm that lazy-loaded inputs are rendered:
-   - `support-system-input`
-   - `weekly-ticket-volume-input`
-   - `pilot-interest-input`
+1. `curl -fsSI https://gotovalues.com/` (check `200`, `content-security-policy`, `strict-transport-security`) and `curl -sI https://www.gotovalues.com/` (`308 → https://gotovalues.com/`).
+2. Confirm `/automatyzacja`, `/dane-i-analityka`, `/aplikacje`, `/wsparcie-it`, `/jak-pracuje` return `200`, self-canonical, and zero surname/phone leakage in SSR HTML.
+3. Browser check on `/` and service pages: `0` console/page errors, single contact form rendered in `#kontakt`, click-to-reveal `OwnerReveal` / `PhoneReveal` working.
 
 ---
 
