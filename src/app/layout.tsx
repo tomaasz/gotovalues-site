@@ -104,11 +104,14 @@ const jsonLd = {
       "description": defaultDescription,
       "address": {
         "@type": "PostalAddress",
-        "addressLocality": "Zabrodzie",
         "addressRegion": "mazowieckie",
         "addressCountry": "PL"
       },
-      "areaServed": "PL",
+      "areaServed": [
+        "PL",
+        "powiat wyszkowski",
+        "powiat wołomiński"
+      ],
       "inLanguage": "pl",
       "sameAs": [
         "https://github.com/gotovalues",

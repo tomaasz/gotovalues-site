@@ -258,7 +258,7 @@ export const siteContent = {
       {
         label: "Obszar działania",
         value:
-          "zdalnie w całej Polsce; sprawy sprzętowe i instalacyjne lokalnie po umówieniu (Zabrodzie, powiat wyszkowski).",
+          "zdalnie w całej Polsce; sprawy sprzętowe i instalacyjne lokalnie po umówieniu (powiat wyszkowski i wołomiński).",
       },
     ],
   },
@@ -277,14 +277,14 @@ export const siteContent = {
       },
       {
         label: "Tryb pracy",
-        value: "Zdalnie (cała Polska) · lokalnie po umówieniu (Zabrodzie, pow. wyszkowski).",
+        value: "Zdalnie (cała Polska) · lokalnie po umówieniu (pow. wyszkowski i wołomiński).",
       },
     ],
   },
   aiSummary: {
     title: "gotovalues — automatyzacja, aplikacje, dane i wsparcie IT",
     positioning:
-      "gotovalues to niezależny partner technologiczny dla firm i klientów indywidualnych: automatyzacja i integracje, dane i analityka (Power Query, Power Pivot, Power BI, makra VBA, MS Access, SQL), dedykowane aplikacje webowe oraz infrastruktura i wsparcie IT (komputery, serwery, NAS, sieci, kopie zapasowe). Praca zdalna w całej Polsce oraz sprawy sprzętowe po umówieniu (Zabrodzie, powiat wyszkowski).",
+      "gotovalues to niezależny partner technologiczny dla firm i klientów indywidualnych: automatyzacja i integracje, dane i analityka (Power Query, Power Pivot, Power BI, makra VBA, MS Access, SQL), dedykowane aplikacje webowe oraz infrastruktura i wsparcie IT (komputery, serwery, NAS, sieci, kopie zapasowe). Praca zdalna w całej Polsce oraz sprawy sprzętowe po umówieniu (powiat wyszkowski i wołomiński).",
     sitemap: "https://gotovalues.com/sitemap.xml",
     bestFor: [
       "firmy tracące czas na ręczne przepisywanie danych między pocztą, arkuszami, ERP i CRM",
@@ -597,7 +597,7 @@ export const siteContent = {
       panelLabel: "Jak działam",
       panelItems: [
         "zdalnie w całej Polsce (konfiguracja programów, poczta, kopie zapasowe, pomoc techniczna)",
-        "lokalnie po wcześniejszym umówieniu (Zabrodzie, powiat wyszkowski i okolice)",
+        "lokalnie po wcześniejszym umówieniu (powiat wyszkowski, wołomiński i okolice)",
         "planowana praca na konkretny termin — bez dyżurów awaryjnych 24/7",
       ],
       chips: ["komputery", "serwery / NAS", "Wi-Fi i sieci", "poczta", "kopie zapasowe"],
@@ -647,7 +647,7 @@ export const siteContent = {
         {
           title: "2. Ustalenie zakresu i terminu",
           description:
-            "Oceniam, czy załatwimy to w pełni zdalnie, czy umawiamy konkretny termin na miejscu (Zabrodzie, powiat wyszkowski i okolice).",
+            "Oceniam, czy załatwimy to w pełni zdalnie, czy umawiamy konkretny termin na miejscu (powiat wyszkowski, wołomiński i okolice).",
         },
         {
           title: "3. Wykonanie i jasne podsumowanie",
@@ -661,7 +661,7 @@ export const siteContent = {
       contactPoints: [
         "pomoc dla firm oraz osób prywatnych",
         "bez wymogu stałego abonamentu",
-        "zdalnie w całej Polsce · sprawy sprzętowe lokalnie po umówieniu (Zabrodzie, pow. wyszkowski)",
+        "zdalnie w całej Polsce · sprawy sprzętowe lokalnie po umówieniu (pow. wyszkowski i wołomiński)",
       ],
       formLabel: "W czym potrzebujesz wsparcia IT?",
       formPlaceholder:

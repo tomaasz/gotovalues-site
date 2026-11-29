@@ -56,9 +56,9 @@ export function buildServiceJsonLd(content: ServiceLandingContent) {
       content.slug === "/wsparcie-it"
         ? [
             { "@type": "Country", name: "Polska" },
-            { "@type": "City", name: "Zabrodzie" },
-            { "@type": "City", name: "Wyszków" },
             { "@type": "AdministrativeArea", name: "powiat wyszkowski" },
+            { "@type": "AdministrativeArea", name: "powiat wołomiński" },
+            { "@type": "AdministrativeArea", name: "województwo mazowieckie" },
           ]
         : { "@type": "Country", name: "Polska" },
     serviceType: content.eyebrow,

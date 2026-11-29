@@ -10,17 +10,18 @@ import { getPostsByPillar } from "@/content/blog";
 import { buildFaqJsonLd, SITE_BASE_URL } from "@/lib/seo";
 import { escapeMap } from "@/lib/utils";
 
-const PAGE_URL = `${SITE_BASE_URL}/wsparcie-it/wyszkow-zabrodzie`;
+const PAGE_URL = `${SITE_BASE_URL}/wsparcie-it/powiat-wyszkowski-wolominski`;
 
 export const metadata: Metadata = {
-  title: "Wsparcie IT, komputery, serwery NAS i sieci — Zabrodzie i Wyszków",
+  title: "Wsparcie IT, komputery, serwery NAS i sieci — powiat wyszkowski i wołomiński",
   description:
-    "Pomoc IT dla firm i osób prywatnych w Zabrodziu, Wyszkowie i powiecie wyszkowskim: komputery, przyspieszanie laptopów, sieci Wi-Fi, serwery NAS, kopie zapasowe i poczta firmowa — po wcześniejszym umówieniu.",
-  alternates: { canonical: "/wsparcie-it/wyszkow-zabrodzie" },
+    "Pomoc IT dla firm i osób prywatnych w powiecie wyszkowskim i wołomińskim (Wyszków, Wołomin, Radzymin, Tłuszcz i okolice): komputery, przyspieszanie laptopów, sieci Wi-Fi, serwery NAS, kopie zapasowe i poczta firmowa — po wcześniejszym umówieniu.",
+  alternates: { canonical: "/wsparcie-it/powiat-wyszkowski-wolominski" },
   openGraph: {
-    title: "Wsparcie IT, komputery, serwery NAS i sieci — Zabrodzie i Wyszków | gotovalues",
+    title:
+      "Wsparcie IT, komputery, serwery NAS i sieci — powiat wyszkowski i wołomiński | gotovalues",
     description:
-      "Planowane wsparcie IT lokalnie po umówieniu (Zabrodzie, Wyszków, powiat wyszkowski) oraz zdalnie w całej Polsce: komputery, NAS, Wi-Fi, kopie zapasowe i poczta.",
+      "Planowane wsparcie IT lokalnie po umówieniu (powiat wyszkowski i wołomiński) oraz zdalnie w całej Polsce: komputery, NAS, Wi-Fi, kopie zapasowe i poczta.",
     url: PAGE_URL,
     siteName: "gotovalues",
     locale: "pl_PL",
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
         url: "/images/og.png",
         width: 1200,
         height: 630,
-        alt: "Wsparcie IT — Zabrodzie, Wyszków i powiat wyszkowski | gotovalues",
+        alt: "Wsparcie IT — powiat wyszkowski i wołomiński | gotovalues",
       },
     ],
   },
@@ -38,7 +39,8 @@ export const metadata: Metadata = {
 
 const localFaq = [
   {
-    question: "Czy pomagasz zarówno firmom, jak i osobom prywatnym z okolic Zabrodzia i Wyszkowa?",
+    question:
+      "Czy pomagasz zarówno firmom, jak i osobom prywatnym z powiatu wyszkowskiego i wołomińskiego?",
     answer:
       "Tak. Wspieram małe firmy, jednoosobowe działalności i biura (komputery, poczta firmowa, serwery NAS, sieć, kopie zapasowe) oraz osoby prywatne (przyspieszanie laptopów, instalacja systemu, bezpieczne archiwum zdjęć, domowe Wi-Fi).",
   },
@@ -50,7 +52,7 @@ const localFaq = [
   {
     question: "Jakie miejscowości obejmuje wsparcie lokalne?",
     answer:
-      "Dojazd po wcześniejszym umówieniu obejmuje gminę Zabrodzie, Wyszków oraz pobliskie miejscowości powiatu wyszkowskiego i okolic. Sprawy systemowe, pocztę firmową, konfigurację kopii zapasowych oraz doradztwo realizuję również zdalnie w całej Polsce.",
+      "Dojazd po wcześniejszym umówieniu obejmuje powiat wyszkowski i powiat wołomiński (m.in. Wyszków, Wołomin, Radzymin, Tłuszcz, Kobyłka, Zielonka i okolice). Sprawy systemowe, pocztę firmową, konfigurację kopii zapasowych oraz doradztwo realizuję również zdalnie w całej Polsce.",
   },
   {
     question: "Czy zajmujesz się lutowaniem płyt głównych lub wymianą zbitych ekranów telefonów?",
@@ -63,9 +65,9 @@ const localServiceJsonLd = {
   "@context": "https://schema.org",
   "@type": "Service",
   "@id": `${PAGE_URL}#service`,
-  name: "Wsparcie IT, komputery, serwery NAS i sieci — Zabrodzie i Wyszków | gotovalues",
+  name: "Wsparcie IT, komputery, serwery NAS i sieci — powiat wyszkowski i wołomiński | gotovalues",
   description:
-    "Planowane wsparcie IT dla firm i osób prywatnych w Zabrodziu, Wyszkowie i powiecie wyszkowskim: komputery, dyski SSD, sieci Wi-Fi, serwery NAS, kopie zapasowe i poczta firmowa.",
+    "Planowane wsparcie IT dla firm i osób prywatnych w powiecie wyszkowskim i wołomińskim: komputery, dyski SSD, sieci Wi-Fi, serwery NAS, kopie zapasowe i poczta firmowa.",
   provider: {
     "@type": "Organization",
     "@id": `${SITE_BASE_URL}/#org`,
@@ -73,16 +75,18 @@ const localServiceJsonLd = {
     url: SITE_BASE_URL,
   },
   areaServed: [
-    { "@type": "City", name: "Zabrodzie" },
-    { "@type": "City", name: "Wyszków" },
     { "@type": "AdministrativeArea", name: "powiat wyszkowski" },
+    { "@type": "AdministrativeArea", name: "powiat wołomiński" },
+    { "@type": "City", name: "Wyszków" },
+    { "@type": "City", name: "Wołomin" },
+    { "@type": "City", name: "Radzymin" },
     { "@type": "AdministrativeArea", name: "województwo mazowieckie" },
   ],
   serviceType: "Wsparcie IT i infrastruktura lokalna",
   url: PAGE_URL,
 };
 
-export default function LocalItSupportWyszkowZabrodziePage() {
+export default function LocalItSupportPowiatWyszkowskiWolominskiPage() {
   const itPosts = getPostsByPillar("/wsparcie-it", 3);
   const faqJsonLd = buildFaqJsonLd(localFaq);
 
@@ -94,18 +98,21 @@ export default function LocalItSupportWyszkowZabrodziePage() {
         items={[
           { name: "Strona główna", href: "/" },
           { name: "Wsparcie IT", href: "/wsparcie-it" },
-          { name: "Zabrodzie i Wyszków", href: "/wsparcie-it/wyszkow-zabrodzie" },
+          {
+            name: "Powiat wyszkowski i wołomiński",
+            href: "/wsparcie-it/powiat-wyszkowski-wolominski",
+          },
         ]}
       />
 
       <section className="hero surface">
         <div className="hero-copy">
-          <p className="eyebrow">Wsparcie IT · Zabrodzie, Wyszków i powiat wyszkowski</p>
+          <p className="eyebrow">Wsparcie IT · powiat wyszkowski i wołomiński</p>
           <h1>Komputery, sieci Wi-Fi, serwery NAS i kopie zapasowe — lokalnie po umówieniu.</h1>
           <p className="lede">
-            Spokojna, rzeczowa pomoc IT dla firm i osób prywatnych z okolic Zabrodzia i Wyszkowa
-            (oraz zdalnie w całej Polsce). Bez zbędnego żargonu, z jasnym zakresem i wyceną przed
-            rozpoczęciem prac.
+            Spokojna, rzeczowa pomoc IT dla firm i osób prywatnych z powiatu wyszkowskiego i
+            wołomińskiego (Wyszków, Wołomin, Radzymin, Tłuszcz i okolice) oraz zdalnie w całej
+            Polsce. Bez zbędnego żargonu, z jasnym zakresem i wyceną przed rozpoczęciem prac.
           </p>
           <div className="hero-actions">
             <a className="button button-primary" href="#kontakt">
@@ -122,14 +129,14 @@ export default function LocalItSupportWyszkowZabrodziePage() {
             <span className="hero-panel-label">W czym pomagam najczęściej</span>
             <ul>
               <li>przyspieszanie wolnych komputerów (SSD, RAM, porządek w systemie)</li>
-              <li>domowe i firmowe serwery plików (NAS) + kopia zapasowa 3–2–1</li>
+              <li>domowe i firmowe serwery plików (NAS) + kopia zapasowa 3-2-1</li>
               <li>stabilne Wi-Fi w domu i biurze oraz poczta we własnej domenie</li>
             </ul>
           </div>
           <div className="hero-panel-grid">
-            <div className="hero-chip">Zabrodzie</div>
-            <div className="hero-chip">Wyszków</div>
             <div className="hero-chip">powiat wyszkowski</div>
+            <div className="hero-chip">powiat wołomiński</div>
+            <div className="hero-chip">Wyszków · Wołomin</div>
             <div className="hero-chip">zdalnie (PL)</div>
           </div>
         </div>
@@ -153,7 +160,7 @@ export default function LocalItSupportWyszkowZabrodziePage() {
             <h3>Serwery NAS i automatyczne kopie zapasowe</h3>
             <p>
               Dobór i uruchomienie dysku sieciowego (np. Synology), wspólne foldery dla biura lub
-              zdjęć rodzinnych oraz automatyczny backup 3–2–1 z zaszyfrowaną kopią w chmurze.
+              zdjęć rodzinnych oraz automatyczny backup 3-2-1 z zaszyfrowaną kopią w chmurze.
             </p>
           </article>
           <article className="surface pillar-card">
@@ -240,7 +247,7 @@ export default function LocalItSupportWyszkowZabrodziePage() {
       <section className="section" id="kontakt">
         <SectionHeading
           eyebrow="Kontakt"
-          heading="Umów wsparcie IT w Zabrodziu, Wyszkowie lub zdalnie"
+          heading="Umów wsparcie IT w powiecie wyszkowskim, wołomińskim lub zdalnie"
         />
         <div className="surface contact-card">
           <div className="contact-copy">
@@ -250,7 +257,7 @@ export default function LocalItSupportWyszkowZabrodziePage() {
               i terminem.
             </p>
             <ul className="contact-points">
-              <li>lokalnie po umówieniu: Zabrodzie, Wyszków i powiat wyszkowski</li>
+              <li>lokalnie po umówieniu: powiat wyszkowski i wołomiński (Wyszków, Wołomin, Radzymin, Tłuszcz i okolice)</li>
               <li>zdalnie w całej Polsce (system, poczta, kopie zapasowe, doradztwo)</li>
               <li>dla firm (JDG, MŚP) i osób prywatnych</li>
             </ul>
@@ -258,7 +265,7 @@ export default function LocalItSupportWyszkowZabrodziePage() {
           </div>
           <ContactForm
             messageLabel="Z czym mogę pomóc?"
-            messagePlaceholder="Np. wolny laptop w biurze, słabe Wi-Fi na piętrze, konfiguracja dysku NAS i kopii zapasowych w okolicy Wyszkowa / Zabrodzia..."
+            messagePlaceholder="Np. wolny laptop w biurze, słabe Wi-Fi na piętrze, konfiguracja dysku NAS i kopii zapasowych (powiat wyszkowski / wołomiński lub zdalnie)..."
           />
         </div>
       </section>

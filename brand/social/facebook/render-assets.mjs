@@ -253,7 +253,7 @@ function coverHtml() {
         </div>
 
         <div class="sheet-foot">
-          <span>Zdalnie w całej Polsce · lokalnie po umówieniu (Zabrodzie, powiat wyszkowski)</span>
+          <span>Zdalnie w całej Polsce · lokalnie po umówieniu (powiat wyszkowski i wołomiński)</span>
           <span class="foot-accent">kontakt@gotovalues.com</span>
         </div>
       </div>

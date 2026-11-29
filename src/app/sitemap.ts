@@ -38,7 +38,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
-      url: `${BASE_URL}/wsparcie-it/wyszkow-zabrodzie`,
+      url: `${BASE_URL}/wsparcie-it/powiat-wyszkowski-wolominski`,
       lastModified: SITE_UPDATED,
       changeFrequency: "monthly",
       priority: 0.85,

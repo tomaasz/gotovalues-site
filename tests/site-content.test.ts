@@ -98,7 +98,9 @@ describe("site content", () => {
     assert.equal(siteContent.contact.signals[0]?.value, "kontakt@gotovalues.com");
     assert.match(siteContent.contact.signals[1]?.value ?? "", /dni robocze/i);
     assert.equal(/24h/i.test(siteContent.contact.signals[1]?.value ?? ""), false);
-    assert.match(siteContent.contact.signals[2]?.value ?? "", /Zabrodzie/i);
+    assert.match(siteContent.contact.signals[2]?.value ?? "", /wyszkowski/i);
+    assert.match(siteContent.contact.signals[2]?.value ?? "", /wołomiński/i);
+    assert.equal(/zabrodzi/i.test(JSON.stringify(siteContent)), false);
     assert.equal(/600\s*468\s*473/.test(JSON.stringify(siteContent)), false);
   });
 

@@ -356,7 +356,7 @@ export const blogPostsV2: BlogPostV2[] = [
 
 <h2>Jak mogę pomóc</h2>
 
-<p>Pomagam dobrać sprzęt (bez przepłacania za funkcje, których nie użyjesz), skonfigurować serwer NAS, automatyczne kopie zapasowe komputerów oraz szyfrowaną kopię w chmurze — zdalnie w całej Polsce oraz lokalnie po umówieniu w okolicy Zabrodzia i Wyszkowa. Szczegóły znajdziesz na <a href="/wsparcie-it">Infrastruktura i wsparcie IT</a> oraz na stronie lokalnej <a href="/wsparcie-it/wyszkow-zabrodzie">Wsparcie IT — Zabrodzie i Wyszków</a>.</p>`,
+<p>Pomagam dobrać sprzęt (bez przepłacania za funkcje, których nie użyjesz), skonfigurować serwer NAS, automatyczne kopie zapasowe komputerów oraz szyfrowaną kopię w chmurze — zdalnie w całej Polsce oraz lokalnie po umówieniu w powiecie wyszkowskim i wołomińskim. Szczegóły znajdziesz na <a href="/wsparcie-it">Infrastruktura i wsparcie IT</a> oraz na stronie lokalnej <a href="/wsparcie-it/powiat-wyszkowski-wolominski">Wsparcie IT — powiat wyszkowski i wołomiński</a>.</p>`,
   },
   {
     slug: "wolny-komputer-i-slabe-wifi-diagnostyka",
@@ -399,7 +399,7 @@ export const blogPostsV2: BlogPostV2[] = [
 
 <h2>Kiedy warto zlecić przegląd</h2>
 
-<p>Jeśli przed zakupem nowego laptopa chcesz uczciwie sprawdzić, czy obecny sprzęt da się tanio przyspieszyć, albo chcesz raz na zawsze uporządkować domową lub firmową sieć Wi-Fi — sprawdź stronę <a href="/wsparcie-it">Wsparcie IT</a> lub ofertę lokalną dla okolic <a href="/wsparcie-it/wyszkow-zabrodzie">Zabrodzia i Wyszkowa</a> (po wcześniejszym umówieniu, a w sprawach systemowych również zdalnie w całej Polsce).</p>`,
+<p>Jeśli przed zakupem nowego laptopa chcesz uczciwie sprawdzić, czy obecny sprzęt da się tanio przyspieszyć, albo chcesz raz na zawsze uporządkować domową lub firmową sieć Wi-Fi — sprawdź stronę <a href="/wsparcie-it">Wsparcie IT</a> lub ofertę lokalną dla <a href="/wsparcie-it/powiat-wyszkowski-wolominski">powiatu wyszkowskiego i wołomińskiego</a> (po wcześniejszym umówieniu, a w sprawach systemowych również zdalnie w całej Polsce).</p>`,
   },
   {
     slug: "poczta-firmowa-we-wlasnej-domenie-spf-dkim-dmarc",

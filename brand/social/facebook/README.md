@@ -48,7 +48,7 @@ Pomagam, gdy sprzęt, programy albo arkusze zaczynają przeszkadzać w codzienne
 
 Pracuję planowo po umówieniu:
 • zdalnie w całej Polsce,
-• lokalnie na miejscu (sprzęt, sieci, serwery NAS): Zabrodzie i okolice (powiat wyszkowski).
+• lokalnie na miejscu (sprzęt, sieci, serwery NAS): powiat wyszkowski i wołomiński (Wyszków, Wołomin, Radzymin, Tłuszcz i okolice).
 
 Pełny zakres i blog: https://gotovalues.com
 Kontakt: kontakt@gotovalues.com
@@ -57,7 +57,7 @@ Kontakt: kontakt@gotovalues.com
 ### Dane kontaktowe i zasady prywatności
 - **Strona internetowa:** `https://gotovalues.com`
 - **E-mail:** `kontakt@gotovalues.com`
-- **Lokalizacja / obszar działania:** `Zabrodzie, województwo mazowieckie` + obszar `Polska` (usługi zdalne)
+- **Lokalizacja / obszar działania:** `powiat wyszkowski i wołomiński (woj. mazowieckie)` + obszar `Polska` (usługi zdalne)
 - **Godziny pracy:** `Po wcześniejszym umówieniu (dni robocze)` — **bez** deklaracji 24/7 ani „pogotowia od ręki”.
 - **Prywatność i zgodność ze stroną:**
   - nie podawaj nazwiska właściciela ani prywatnego linku LinkedIn w opisie strony,
@@ -81,7 +81,7 @@ Kontakt: kontakt@gotovalues.com
    > Własne, lekkie narzędzia w przeglądarce dla zespołów i firm — kiedy arkusze i gotowe programy zaczynają blokować codzienną pracę. Szczegóły: https://gotovalues.com/aplikacje
 
 4. **Infrastruktura i wsparcie IT**
-   > Pomoc z komputerami, pocztą, sieciami Wi-Fi, dyskami sieciowymi (NAS) i kopiami zapasowymi. Zdalnie w całej Polsce oraz lokalnie po umówieniu (Zabrodzie, powiat wyszkowski). Szczegóły: https://gotovalues.com/wsparcie-it
+   > Pomoc z komputerami, pocztą, sieciami Wi-Fi, dyskami sieciowymi (NAS) i kopiami zapasowymi. Zdalnie w całej Polsce oraz lokalnie po umówieniu (powiat wyszkowski i wołomiński). Szczegóły: https://gotovalues.com/wsparcie-it
 
 ---
 
@@ -94,7 +94,7 @@ W czym dokładnie pomagam (firmom i osobom prywatnym):
 01. Automatyzacja i integracje — mniej ręcznego przepisywania między pocztą, Excelem i programami.
 02. Dane i analityka — porządek w Excelu, Power Query, Power Pivot, Power BI, VBA, MS Access i SQL.
 03. Aplikacje — własne narzędzia w przeglądarce, gdy zwykły arkusz przestaje wystarczać.
-04. Wsparcie IT — komputery, sieci, serwery plików (NAS) i automatyczne kopie zapasowe (zdalnie w całej Polsce oraz lokalnie po umówieniu w okolicy Zabrodzia / powiatu wyszkowskiego).
+04. Wsparcie IT — komputery, sieci, serwery plików (NAS) i automatyczne kopie zapasowe (zdalnie w całej Polsce oraz lokalnie po umówieniu w powiecie wyszkowskim i wołomińskim).
 
 Na blogu publikuję praktyczne poradniki bez marketingowego lania wody — nowe wpisy będą pojawiać się też tutaj.
 

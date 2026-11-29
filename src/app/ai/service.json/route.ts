@@ -6,9 +6,9 @@ export async function GET() {
     name: "gotovalues",
     url: "https://gotovalues.com",
     language: "pl",
-    areaServed: ["PL", "Zabrodzie", "Wyszków", "powiat wyszkowski"],
+    areaServed: ["PL", "powiat wyszkowski", "powiat wołomiński"],
     contact: "kontakt@gotovalues.com",
-    localItPage: "https://gotovalues.com/wsparcie-it/wyszkow-zabrodzie",
+    localItPage: "https://gotovalues.com/wsparcie-it/powiat-wyszkowski-wolominski",
     services: siteContent.offer.pillars.map((pillar) => ({
       name: pillar.title,
       url: `https://gotovalues.com${pillar.href}`,

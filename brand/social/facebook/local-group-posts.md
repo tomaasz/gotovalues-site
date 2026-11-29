@@ -1,4 +1,4 @@
-# 3 nienachalne posty do grup lokalnych (Zabrodzie, Wyszków, powiat wyszkowski)
+# 3 nienachalne posty do grup lokalnych (powiat wyszkowski i wołomiński)
 
 > Zasada, która działa najlepiej na grupach lokalnych: **najpierw realna pomoc za darmo (checklista / porada), a dopiero na końcu jedno spokojne zdanie o `gotovalues`** — bez agresywnej reklamy, bez podawania prywatnego nazwiska ani numeru telefonu i bez obietnic 24/7.
 >
@@ -18,7 +18,7 @@ Jeśli masz na komputerze lub telefonie zdjęcia rodzinne albo ważne dokumenty,
 
 Najczęstszy błąd to pojedynczy dysk USB w szufladzie, który był ostatnio podłączany w 2023 roku — albo zdjęcia trzymane wyłącznie w jednym telefonie.
 
-Jeśli ktoś z okolic Zabrodzia, Wyszkowa lub powiatu wyszkowskiego chce raz na zawsze poukładać kopie zapasowe, domowy dysk sieciowy (NAS) albo przyspieszyć komputer — pomagam w takich sprawach po umówieniu (lokalnie lub zdalnie). Więcej na stronie gotovalues.com albo w wiadomości na profilu gotovalues.
+Jeśli ktoś z powiatu wyszkowskiego lub wołomińskiego (Wyszków, Wołomin, Radzymin, Tłuszcz i okolice) chce raz na zawsze poukładać kopie zapasowe, domowy dysk sieciowy (NAS) albo przyspieszyć komputer — pomagam w takich sprawach po umówieniu (lokalnie lub zdalnie). Więcej na stronie gotovalues.com albo w wiadomości na profilu gotovalues.
 ```
 
 ---
@@ -34,7 +34,7 @@ Zanim kupisz nowy laptop, bo stary „muli i się wiesza” — w większości p
 
 To samo z domowym Wi-Fi: bardzo często nie trzeba droższego abonamentu u operatora, tylko lepszego ustawienia routera albo jednego dodatkowego punktu dostępowego po kablu.
 
-Gdyby ktoś w okolicy Zabrodzia / Wyszkowa potrzebował spokojnego przeglądu komputera, porządku z Wi-Fi albo pocztą — działam lokalnie po umówieniu i zdalnie w całej Polsce (gotovalues.com).
+Gdyby ktoś w powiecie wyszkowskim lub wołomińskim potrzebował spokojnego przeglądu komputera, porządku z Wi-Fi albo pocztą — działam lokalnie po umówieniu i zdalnie w całej Polsce (gotovalues.com).
 ```
 
 ---

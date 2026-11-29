@@ -11,7 +11,7 @@ export async function GET() {
     title: summary.title,
     description: summary.positioning,
     language: "pl",
-    areaServed: ["PL", "Zabrodzie", "Wyszków", "powiat wyszkowski"],
+    areaServed: ["PL", "powiat wyszkowski", "powiat wołomiński"],
     bestFor: summary.bestFor,
     notFor: summary.notFor,
     blogPostCount: blogPosts.length,

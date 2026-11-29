@@ -146,10 +146,11 @@ describe("Blog and Facebook integration", () => {
       new URL("../brand/social/facebook/local-group-posts.md", import.meta.url),
       "utf-8",
     );
-    assert.match(localPosts, /Zabrodzi/i);
+    assert.match(localPosts, /wyszkowski/i);
+    assert.match(localPosts, /wołomiński/i);
     assert.match(localPosts, /gotovalues\.com/);
     assert.equal(
-      /gołaszew|golaszew|600\s*468\s*473|cavi\.gotova|akta\.gotova/i.test(localPosts),
+      /zabrodzi|gołaszew|golaszew|600\s*468\s*473|cavi\.gotova|akta\.gotova/i.test(localPosts),
       false,
     );
   });

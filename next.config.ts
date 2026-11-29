@@ -114,6 +114,11 @@ const nextConfig: NextConfig = {
         destination: "/blog/automatyzacja-procesow-w-firmie-przewodnik",
         permanent: true,
       },
+      {
+        source: "/wsparcie-it/wyszkow-zabrodzie",
+        destination: "/wsparcie-it/powiat-wyszkowski-wolominski",
+        permanent: true,
+      },
     ];
   },
 };

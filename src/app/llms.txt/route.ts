@@ -25,7 +25,7 @@ ${services}
 
 ## Service Area & Working Model
 - Remote across Poland (automation, Excel/Power BI/VBA/Access/SQL, custom web apps, remote IT support, email & backups).
-- Local by appointment: Zabrodzie, Wyszków, powiat wyszkowski (computers, laptops, Wi-Fi networks, NAS servers, backups).
+- Local by appointment: powiat wyszkowski i wołomiński (computers, laptops, Wi-Fi networks, NAS servers, backups).
 - Planned work in business days with clear upfront scope — no 24/7 emergency SLA.
 
 ## Best fit
@@ -40,7 +40,7 @@ ${list(summary.notFor)}
 - [Dane i analityka](https://gotovalues.com/dane-i-analityka): Excel, Power Query, Power Pivot, Power BI, VBA, MS Access, SQL i raporty
 - [Aplikacje i oprogramowanie](https://gotovalues.com/aplikacje): dedykowane aplikacje webowe i narzędzia wewnętrzne
 - [Infrastruktura i wsparcie IT](https://gotovalues.com/wsparcie-it): komputery, serwery (NAS), sieci, poczta i kopie zapasowe
-- [Wsparcie IT — Zabrodzie i Wyszków](https://gotovalues.com/wsparcie-it/wyszkow-zabrodzie): lokalna pomoc IT, komputery, NAS i Wi-Fi po umówieniu (powiat wyszkowski)
+- [Wsparcie IT — powiat wyszkowski i wołomiński](https://gotovalues.com/wsparcie-it/powiat-wyszkowski-wolominski): lokalna pomoc IT, komputery, NAS i Wi-Fi po umówieniu (powiat wyszkowski i wołomiński)
 - [Jak pracuję](https://gotovalues.com/jak-pracuje): podejście do doboru rozwiązania
 - [Blog](https://gotovalues.com/blog): ${blogPosts.length} praktycznych artykułów o automatyzacji, Excel/BI, aplikacjach i wsparciu IT
 - [RSS Feed](https://gotovalues.com/feed.xml)

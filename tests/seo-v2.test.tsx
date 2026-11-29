@@ -37,7 +37,7 @@ describe("Milestone v2.0 SEO, Content Pillars & Local/GEO Growth", () => {
     const entries = sitemap();
     const urls = entries.map((e) => e.url);
 
-    assert.ok(urls.includes("https://gotovalues.com/wsparcie-it/wyszkow-zabrodzie"));
+    assert.ok(urls.includes("https://gotovalues.com/wsparcie-it/powiat-wyszkowski-wolominski"));
     assert.equal(blogPosts.length, 22);
     for (const post of blogPostsV2) {
       assert.ok(
@@ -148,22 +148,21 @@ describe("Milestone v2.0 SEO, Content Pillars & Local/GEO Growth", () => {
 
   test("local IT page, AI feeds, and SEO launch pack uphold local coverage and strict privacy", async () => {
     const localPageSrc = readFileSync(
-      new URL("../src/app/wsparcie-it/wyszkow-zabrodzie/page.tsx", import.meta.url),
+      new URL("../src/app/wsparcie-it/powiat-wyszkowski-wolominski/page.tsx", import.meta.url),
       "utf-8",
     );
-    assert.match(localPageSrc, /Zabrodzie/);
-    assert.match(localPageSrc, /Wyszków/);
     assert.match(localPageSrc, /powiat wyszkowski/);
-    assert.equal(/gołaszew|golaszew|600\s*468\s*473|cavi\.gotova|akta\.gotova/i.test(localPageSrc), false);
+    assert.match(localPageSrc, /powiat wołomiński|wołomińskim/);
+    assert.equal(/zabrodzi|gołaszew|golaszew|600\s*468\s*473|cavi\.gotova|akta\.gotova/i.test(localPageSrc), false);
 
     const llms = await (await llmsTxt()).text();
-    assert.match(llms, /https:\/\/gotovalues\.com\/wsparcie-it\/wyszkow-zabrodzie/);
+    assert.match(llms, /https:\/\/gotovalues\.com\/wsparcie-it\/powiat-wyszkowski-wolominski/);
     assert.match(llms, /22 praktycznych artykułów/);
-    assert.equal(/gołaszew|golaszew|600\s*468\s*473/i.test(llms), false);
+    assert.equal(/zabrodzi|gołaszew|golaszew|600\s*468\s*473/i.test(llms), false);
 
     const serviceData = await (await serviceJson()).json();
     const summaryData = await (await summaryJson()).json();
-    assert.equal(serviceData.localItPage, "https://gotovalues.com/wsparcie-it/wyszkow-zabrodzie");
+    assert.equal(serviceData.localItPage, "https://gotovalues.com/wsparcie-it/powiat-wyszkowski-wolominski");
     assert.equal(summaryData.blogPostCount, 22);
 
     const launchPack = readFileSync(
@@ -172,6 +171,6 @@ describe("Milestone v2.0 SEO, Content Pillars & Local/GEO Growth", () => {
     );
     assert.match(launchPack, /Google Search Console/);
     assert.match(launchPack, /Profil Firmy w Google/);
-    assert.equal(/gołaszew|golaszew|600\s*468\s*473/i.test(launchPack), false);
+    assert.equal(/zabrodzi|gołaszew|golaszew|600\s*468\s*473/i.test(launchPack), false);
   });
 });

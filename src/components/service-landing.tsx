@@ -64,13 +64,13 @@ export function ServiceLanding({ content }: { content: ServiceLandingContent }) 
           <div className="surface local-callout">
             <div>
               <p className="eyebrow">Obsługa lokalna po umówieniu</p>
-              <h2>Wsparcie IT w Zabrodziu, Wyszkowie i powiecie wyszkowskim</h2>
+              <h2>Wsparcie IT w powiecie wyszkowskim i wołomińskim</h2>
               <p>
-                Potrzebujesz pomocy ze sprzętem, komputerem, dyskiem sieciowym (NAS) albo siecią Wi-Fi na miejscu w okolicy Zabrodzia i Wyszkowa? Zobacz szczegóły pracy lokalnej po umówieniu.
+                Potrzebujesz pomocy ze sprzętem, komputerem, dyskiem sieciowym (NAS) albo siecią Wi-Fi na miejscu (Wyszków, Wołomin, Radzymin, Tłuszcz i okolice)? Zobacz szczegóły pracy lokalnej po umówieniu.
               </p>
             </div>
-            <Link className="button button-secondary" href="/wsparcie-it/wyszkow-zabrodzie">
-              Wsparcie IT: Zabrodzie i Wyszków →
+            <Link className="button button-secondary" href="/wsparcie-it/powiat-wyszkowski-wolominski">
+              Powiat wyszkowski i wołomiński →
             </Link>
           </div>
         </section>

@@ -15,7 +15,7 @@ export const faqs = [
   },
   {
     q: 'Jak wygląda współpraca — zdalnie czy na miejscu?',
-    a: 'Większość spraw — od pomocy z komputerem, pocztą i Excelem po raporty, integracje i aplikacje — załatwiamy wygodnie zdalnie w całej Polsce. Prace sprzętowe i instalacje na miejscu (Zabrodzie, powiat wyszkowski i okolice) umawiamy indywidualnie na konkretny termin. Nie prowadzę dyżurów awaryjnych 24/7.',
+    a: 'Większość spraw — od pomocy z komputerem, pocztą i Excelem po raporty, integracje i aplikacje — załatwiamy wygodnie zdalnie w całej Polsce. Prace sprzętowe i instalacje na miejscu (powiat wyszkowski, wołomiński i okolice) umawiamy indywidualnie na konkretny termin. Nie prowadzę dyżurów awaryjnych 24/7.',
     badge: 'Zdalnie i po umówieniu',
     category: 'Współpraca i Koszty' as const,
   },
