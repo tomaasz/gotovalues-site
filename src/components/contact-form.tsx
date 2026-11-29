@@ -18,7 +18,7 @@ const initialState = {
 
 const DEFAULT_MESSAGE_LABEL = 'W czym mogę pomóc';
 const DEFAULT_MESSAGE_PLACEHOLDER =
-  'Opisz krótko temat — np. ręczne przepisywanie danych, raporty, narzędzie webowe, instalacja lub konfiguracja komputera, serwera, poczty albo wsparcie IT.';
+  'Napisz własnymi słowami, w czym pomóc — np. ręczne przepisywanie danych, raporty w Excelu lub Power BI, prosty program w przeglądarce, konfiguracja komputera, serwera albo poczty.';
 const DEFAULT_SUBMIT_LABEL = 'Wyślij wiadomość';
 
 export function ContactForm({

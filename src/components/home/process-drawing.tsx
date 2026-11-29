@@ -73,14 +73,14 @@ const REVISIONS: Revision[] = [
   {
     id: 'A',
     name: 'Wsparcie IT i sprzęt',
-    when: 'instalacja i konfiguracja komputerów, serwerów, sieci, poczty i backupu',
-    dimension: 'rewizja A: sprawny sprzęt, serwery, poczta i automatyczne kopie zapasowe',
+    when: 'konfiguracja komputerów, serwerów plików (NAS), sieci, poczty i kopii zapasowych',
+    dimension: 'wariant A: sprawny sprzęt, poczta i automatyczne kopie zapasowe',
     reachesValue: true,
     nodes: [
       { id: 'hw', label: 'Komputery / sprzęt', x: 15, y: 30, w: 150, kind: 'source' },
       { id: 'srv', label: 'Serwery / NAS', x: 235, y: 30, w: 130, kind: 'source' },
-      { id: 'backup', label: 'Poczta / backup', x: 430, y: 30, w: 135, kind: 'source' },
-      { id: 'infra', label: 'sprawne środowisko IT', x: 195, y: 160, w: 210, kind: 'tool' },
+      { id: 'backup', label: 'Poczta / kopie', x: 430, y: 30, w: 135, kind: 'source' },
+      { id: 'infra', label: 'sprawny sprzęt i IT', x: 195, y: 160, w: 210, kind: 'tool' },
       DECISION,
     ],
     edges: [
@@ -92,15 +92,15 @@ const REVISIONS: Revision[] = [
   },
   {
     id: 'B',
-    name: 'Integracje i dane',
-    when: 'połączone arkusze, poczta i systemy oraz czytelny widok danych',
-    dimension: 'rewizja B: automatyczny przepływ danych i jeden uzgodniony widok',
+    name: 'Integracje i raporty',
+    when: 'połączone arkusze Excela, poczta i programy oraz automatyczne zestawienia',
+    dimension: 'wariant B: dane przepływają same, a raporty odświeżają się jednym kliknięciem',
     reachesValue: true,
     nodes: [
       { id: 'mail', label: 'Poczta / pliki', x: 30, y: 30, kind: 'source' },
-      { id: 'sheets', label: 'Arkusze', x: 240, y: 30, kind: 'source' },
-      { id: 'systems', label: 'Systemy', x: 440, y: 30, kind: 'source' },
-      { id: 'sync', label: 'integracje i raporty', x: 195, y: 200, w: 210, kind: 'tool' },
+      { id: 'sheets', label: 'Excel / dane', x: 240, y: 30, kind: 'source' },
+      { id: 'systems', label: 'Programy', x: 440, y: 30, kind: 'source' },
+      { id: 'sync', label: 'łączenie i raporty', x: 195, y: 200, w: 210, kind: 'tool' },
       DECISION,
     ],
     edges: [
@@ -114,15 +114,15 @@ const REVISIONS: Revision[] = [
   },
   {
     id: 'C',
-    name: 'Narzędzia i AI',
-    when: 'dedykowana aplikacja albo automatyzacja dla jednego procesu',
-    dimension: 'rewizja C: lekka aplikacja webowa lub automatyzacja pod konkretny proces',
+    name: 'Własne narzędzie i AI',
+    when: 'prosty program w przeglądarce albo automatyzacja dokumentów pod Twoje potrzeby',
+    dimension: 'wariant C: program dopasowany do pracy i punktowa pomoc AI',
     reachesValue: true,
     nodes: [
-      { id: 'data', label: 'Dane / pliki', x: 30, y: 30, kind: 'source' },
-      { id: 'process', label: 'Twój proces', x: 240, y: 30, kind: 'source' },
+      { id: 'data', label: 'Pliki / dokumenty', x: 20, y: 30, w: 140, kind: 'source' },
+      { id: 'process', label: 'Codzienna praca', x: 235, y: 30, w: 135, kind: 'source' },
       { id: 'auto', label: 'automatyzacja / AI', x: 30, y: 160, w: 155, kind: 'tool' },
-      { id: 'app', label: 'lekka aplikacja', x: 245, y: 150, w: 175, h: 60, kind: 'app' },
+      { id: 'app', label: 'program na miarę', x: 245, y: 150, w: 175, h: 60, kind: 'app' },
       DECISION,
     ],
     edges: [
@@ -234,11 +234,11 @@ export function ProcessDrawing() {
       </div>
 
       <fieldset className="gv-revisions">
-        <legend>Tabela zmian — kliknij wiersz, aby przełączyć schemat</legend>
+        <legend>Zobacz przykłady zmian — kliknij wiersz, aby przełączyć schemat</legend>
         <div className="gv-revisions-head" aria-hidden="true">
-          <span>Rew.</span>
+          <span>Wariant</span>
           <span>Rozwiązanie</span>
-          <span>Kiedy</span>
+          <span>Kiedy to wybieramy</span>
         </div>
         {REVISIONS.map((item) => (
           <label key={item.id} className="gv-revision-row">

@@ -106,7 +106,7 @@ describe("site content", () => {
     const offerText = siteContent.offer.pillars
       .map((pillar) => `${pillar.title} ${pillar.description} ${pillar.bullets.join(" ")}`)
       .join(" ");
-    assert.match(offerText, /integracje|dashboardy|aplikacje|komputerów|serwerów|kopie zapasowe/i);
+    assert.match(offerText, /Excel|Power BI|Power Query|komputerów|serwerów|kopie zapasowe/i);
     assert.equal(/24\/7|od ręki/i.test(offerText), false);
   });
 });

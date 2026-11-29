@@ -69,10 +69,10 @@ export const siteContent = {
     name: brandName,
     angle:
       "Niezależny partner technologiczny: automatyzacja i integracje, dane i analityka, aplikacje oraz infrastruktura i wsparcie IT.",
-    eyebrow: "Dla firm i klientów indywidualnych · zdalnie i lokalnie po umówieniu",
+    eyebrow: "Dla firm i osób prywatnych · zdalnie i lokalnie po umówieniu",
     headline: "Automatyzacja, aplikacje, dane i wsparcie IT.",
     intro:
-      "Od uporządkowania sprzętu, serwerów i kopii zapasowych po integracje systemów, analitykę danych i dedykowane oprogramowanie.",
+      "Pomagam, gdy sprzęt, programy albo arkusze zaczynają przeszkadzać w pracy — od spraw z komputerem i kopii zapasowych po automatyczne raporty i narzędzia dopasowane do Twoich potrzeb.",
     cta: {
       primary: {
         label: "Opisz swój temat",
@@ -86,17 +86,17 @@ export const siteContent = {
     audiencePaths: [
       {
         eyebrow: "Dla firm",
-        title: "Procesy, dane i oprogramowanie",
+        title: "Mniej ręcznej pracy, porządek w danych i własne narzędzia",
         description:
-          "Integracje między systemami, automatyzacja pracy, raportowanie danych, dedykowane aplikacje webowe i infrastruktura IT.",
+          "Koniec z przepisywaniem danych między Excelami, pocztą i programami. Automatyczne raporty, narzędzia w przeglądarce i uporządkowane IT.",
         linkLabel: "Zobacz 4 obszary usług",
         href: "#oferta",
       },
       {
         eyebrow: "Wsparcie IT i osoby prywatne",
-        title: "Komputery, serwery, sieci i konfiguracja",
+        title: "Komputery, sieci, serwery plików i bieżąca pomoc",
         description:
-          "Instalacja i modernizacja sprzętu, serwery (NAS), poczta i automatyczne kopie zapasowe — zdalnie lub lokalnie po umówieniu.",
+          "Instalacja i przyspieszanie komputerów, dyski sieciowe (NAS), Wi-Fi, poczta i automatyczne kopie zapasowe — zdalnie lub lokalnie po umówieniu.",
         linkLabel: "Szczegóły wsparcia IT",
         href: "/wsparcie-it",
       },
@@ -109,11 +109,11 @@ export const siteContent = {
         href: "/automatyzacja",
         ctaLabel: "Więcej o automatyzacji",
         description:
-          "Eliminuję ręczne przepisywanie informacji między pocztą, arkuszami, ERP, CRM i zewnętrznymi systemami.",
+          "Łączę programy, pocztę i arkusze tak, żeby nie trzeba było przepisywać tych samych informacji ręcznie.",
         bullets: [
-          "automatyczne przepływy danych między programami i bazami (API, skrypty, workflow)",
-          "automatyzacja obiegu dokumentów, zgłoszeń i powtarzalnych zadań operacyjnych",
-          "punktowe wdrożenia AI i OCR tam, gdzie skracają pracę i mają jasną kontrolę jakości",
+          "automatyczne przenoszenie danych między pocztą, Excelem i programami firmowymi",
+          "uporządkowany obieg dokumentów, zamówień, zgłoszeń i powtarzalnych zadań",
+          "automatyczne odczytywanie dokumentów (PDF/skany) i pomoc AI tam, gdzie realnie oszczędza czas",
         ],
       },
       {
@@ -121,11 +121,11 @@ export const siteContent = {
         href: "/dane-i-analityka",
         ctaLabel: "Więcej o danych",
         description:
-          "Porządkuję rozproszone pliki i bazy w jedno wiarygodne źródło danych oraz automatyczne raporty do codziennych decyzji.",
+          "Zamieniam rozproszone pliki Excela i bazy w czytelne zestawienia, które odświeżają się same.",
         bullets: [
-          "automatyzacja raportów i modeli danych w Excelu (Power Query, Power Pivot, makra VBA)",
-          "czytelne dashboardy w Power BI oraz łączenie danych z arkuszy, systemów i baz SQL",
-          "tworzenie, porządkowanie, naprawa i modernizacja baz MS Access",
+          "raporty w Excelu odświeżane jednym kliknięciem (Power Query, Power Pivot, makra VBA)",
+          "czytelne wykresy i zestawienia na żywo (Power BI) oraz porządkowanie baz danych (SQL)",
+          "tworzenie, naprawa i rozbudowa istniejących baz MS Access",
         ],
       },
       {
@@ -133,11 +133,11 @@ export const siteContent = {
         href: "/aplikacje",
         ctaLabel: "Więcej o aplikacjach",
         description:
-          "Projektuję i buduję dedykowane aplikacje webowe oraz narzędzia wewnętrzne wtedy, gdy gotowe programy ograniczają sposób pracy.",
+          "Buduję proste w obsłudze programy działające w przeglądarce wtedy, gdy Excel albo gotowe programy już nie wystarczają.",
         bullets: [
-          "panele operacyjne, formularze, obiegi dokumentów, wyszukiwarki i narzędzia webowe",
+          "własne panele do obsługi zleceń, dokumentów, klientów i wyszukiwania informacji",
           "szybkie, przejrzyste strony internetowe dopasowane do realnej oferty",
-          "czytelna architektura, dokumentacja i przekazanie kodu oraz kont na uzgodnionych zasadach",
+          "wszystkie konta, pliki i dostęp do stworzonego narzędzia zostają po Twojej stronie",
         ],
       },
       {
@@ -145,11 +145,11 @@ export const siteContent = {
         href: "/wsparcie-it",
         ctaLabel: "Więcej o wsparciu IT",
         description:
-          "Zapewniam uporządkowane środowisko sprzętowe i programowe dla firm oraz klientów indywidualnych — zdalnie i lokalnie po umówieniu.",
+          "Pomagam firmom i osobom prywatnym ze sprzętem, siecią, pocztą i kopiami zapasowymi — zdalnie i lokalnie po umówieniu.",
         bullets: [
-          "instalacja, konfiguracja i modernizacja komputerów, serwerów (w tym NAS) oraz sieci",
-          "poczta we własnej domenie, Microsoft 365, Google Workspace i automatyczne kopie zapasowe",
-          "dobór i diagnostyka sprzętu, porządek w uprawnieniach oraz planowane wsparcie techniczne",
+          "instalacja, konfiguracja i modernizacja komputerów, serwerów plików (NAS) oraz sieci Wi-Fi",
+          "poczta we własnej domenie (Microsoft 365, Google Workspace) i automatyczne kopie zapasowe",
+          "doradztwo przy zakupie sprzętu, porządek w hasłach i planowane wsparcie IT",
         ],
       },
     ] satisfies OfferPillar[],
@@ -234,31 +234,31 @@ export const siteContent = {
   },
   about: {
     title: "O gotovalues",
-    headline: "Perspektywa biznesowa, analityczna i inżynierska w jednym kontakcie.",
-    role: "Niezależny partner technologiczny — automatyzacja, dane, oprogramowanie i wsparcie IT.",
+    headline: "Technologia wytłumaczona prostym językiem — bez pośredników.",
+    role: "Jedna osoba od diagnozy problemu po działające rozwiązanie — w IT, danych i oprogramowaniu.",
     summary:
-      "gotovalues łączy analizę procesów i danych z tworzeniem oprogramowania oraz praktycznym wsparciem IT. Dzięki temu jeden partner pomaga przejść całą drogę spójnie — od diagnozy problemu, przez dobór narzędzi lub sprzętu, po działające wdrożenie.",
+      "Nie musisz znać nazw programów ani technicznych skrótów. Wystarczy opisać własnymi słowami, co zajmuje za dużo czasu albo sprawia problem — dobieram najprostsze rozwiązanie: od konfiguracji sprzętu i Excela po własny program w przeglądarce.",
     points: [
       {
-        label: "Procesy i dane",
+        label: "Excel, raporty i dane",
         value:
-          "mapowanie obiegu informacji, Excel (Power Query, Power Pivot, VBA), Power BI, MS Access, SQL oraz raportowanie decyzyjne.",
+          "porządkowanie arkuszy i baz, raporty odświeżane automatycznie (Power Query, Power Pivot, makra VBA, Power BI, MS Access, SQL).",
       },
       {
-        label: "Oprogramowanie i IT",
+        label: "Programy i wsparcie IT",
         value:
-          "aplikacje webowe i integracje (TypeScript/Next.js, Python, SQL), OCR/AI oraz konfiguracja serwerów, NAS, sieci i komputerów.",
+          "narzędzia w przeglądarce i łączenie programów (Next.js, Python) oraz konfiguracja komputerów, serwerów (NAS), sieci i kopii zapasowych.",
       },
       {
         label: "Obszar działania",
         value:
-          "zdalnie w całej Polsce; wybrane prace sprzętowe i instalacyjne lokalnie po umówieniu (Zabrodzie, powiat wyszkowski).",
+          "zdalnie w całej Polsce; sprawy sprzętowe i instalacyjne lokalnie po umówieniu (Zabrodzie, powiat wyszkowski).",
       },
     ],
   },
   contact: {
     intro:
-      "Napisz kilka zdań zwykłym językiem — czy chodzi o automatyzację, dane, aplikację webową, czy o komputer, serwer lub wsparcie IT. Jeśli temat wykracza poza mój zakres, powiem to wprost na początku.",
+      "Nie musisz znać technicznych nazw — napisz kilka zdań zwykłym językiem, co chcesz usprawnić albo z czym masz kłopot (Excel, raporty, powtarzalna praca, strona, komputer, serwer czy poczta). Jeśli temat wykracza poza mój zakres, powiem to wprost na początku.",
     signals: [
       {
         label: "E-mail",
@@ -333,302 +333,302 @@ export const siteContent = {
       slug: "/automatyzacja",
       title: "Automatyzacja procesów i integracje systemów",
       metaDescription:
-        "Automatyzacja powtarzalnej pracy i integracje między pocztą, arkuszami, ERP, CRM oraz dokumentami. Punktowe wdrożenia AI i OCR z kontrolą jakości.",
+        "Automatyzacja powtarzalnej pracy i łączenie programów (poczta, Excel, systemy firmowe, dokumenty PDF) — bez ręcznego przepisywania danych.",
       eyebrow: "Automatyzacja i integracje",
-      headline: "Automatyzacja i integracje, które zdejmują ręczne przepisywanie danych.",
+      headline: "Koniec z ręcznym przepisywaniem tych samych danych między programami.",
       intro:
-        "Łączę pocztę, arkusze, CRM, ERP i zewnętrzne narzędzia w jeden spójny przepływ — z kontrolą wyjątków i punktowym użyciem AI tam, gdzie ma to uzasadnienie.",
-      ctaLabel: "Opisz proces do automatyzacji",
+        "Łączę pocztę, arkusze Excela i programy, z których już korzystasz, żeby dokumenty, zamówienia i informacje przepływały same — a Ty lub zespół oszczędzali godziny każdego tygodnia.",
+      ctaLabel: "Opisz, co chcesz zautomatyzować",
       panelLabel: "Typowe zastosowania",
       panelItems: [
-        "synchronizacja zamówień, statusów i danych między systemami",
-        "automatyczny obieg dokumentów, zgłoszeń i powiadomień",
-        "odczyt dokumentów (OCR/AI) z obowiązkową walidacją wyjątków",
+        "automatyczne przenoszenie danych między pocztą, Excelem i programami firmowymi",
+        "uporządkowany obieg dokumentów, zgłoszeń, faktur i powiadomień",
+        "automatyczne odczytywanie PDF-ów i skanów (OCR/AI) z kontrolą człowieka",
       ],
-      chips: ["API", "workflow", "OCR", "AI", "integracje"],
+      chips: ["łączenie programów", "automatyzacja", "odczyt PDF / OCR", "AI", "poczta i Excel"],
       whenHeading: "Kiedy automatyzacja daje realny zwrot",
       whenItems: [
         {
           title: "Te same dane w kilku miejscach",
           description:
-            "Informacje z maila, PDF-ów i arkuszy są ręcznie przepisywane do kolejnego programu, co generuje pomyłki i stratę godzin.",
+            "Informacje z maila, PDF-ów i arkuszy są ręcznie przepisywane do kolejnego programu, co zabiera czas i powoduje przypadkowe pomyłki.",
         },
         {
           title: "Statusy trzeba dopytywać ręcznie",
           description:
-            "Ustalenie, na jakim etapie jest sprawa lub zlecenie, wymaga przeszukiwania skrzynek i wykonywania telefonów.",
+            "Ustalenie, na jakim etapie jest sprawa lub zlecenie, wymaga przeszukiwania skrzynek mailowych i wykonywania telefonów.",
         },
         {
-          title: "Gotowe narzędzia blokują się na wyjątkach",
+          title: "Gotowe narzędzia przestają wystarczać",
           description:
-            "Proste automatyzacje przestają wystarczać, gdy pojawiają się niestandardowe dokumenty, reguły walidacji albo rosnące opłaty za operacje.",
+            "Proste automatyzacje zacinają się na nietypowych dokumentach, wymagają ręcznego poprawiania albo generują coraz wyższe opłaty.",
         },
       ],
       scopeHeading: "Jakie rozwiązania wdrażam",
       scopeItems: [
         {
-          title: "Integracje systemów i API",
+          title: "Łączenie programów i arkuszy",
           description:
-            "Łączenie istniejących baz danych, arkuszy, poczty, ERP i CRM bez wymiany całego środowiska.",
+            "Spinam istniejące programy, pocztę, bazy i arkusze (integracje i API) — bez wyrzucania narzędzi, które już dobrze znasz.",
         },
         {
           title: "Obieg dokumentów i zgłoszeń",
           description:
-            "Porządkowanie przepływu dokumentów, klasyfikacji spraw i generowania powtarzalnych plików w firmowych szablonach.",
+            "Automatyczne tworzenie powtarzalnych dokumentów z firmowych szablonów, porządkowanie załączników i kierowanie spraw do właściwych osób.",
         },
         {
-          title: "Punktowe AI i OCR z nadzorem",
+          title: "Praktyczne AI i odczyt dokumentów",
           description:
-            "Wykorzystanie modeli językowych i OCR wyłącznie w konkretnych krokach z weryfikacją jakości danych przez człowieka.",
+            "Wykorzystanie AI i odczytu tekstu (OCR) wyłącznie tam, gdzie realnie skraca pracę — zawsze z możliwością szybkiego sprawdzenia wyniku przez człowieka.",
         },
       ],
       processHeading: "Jak przebiega realizacja",
       processSteps: [
         {
-          title: "1. Mapa realnego obiegu",
+          title: "1. Rozmowa prostym językiem",
           description:
-            "Spisujemy rzeczywisty przebieg pracy i liczymy, gdzie znika najwięcej czasu oraz skąd biorą się błędy.",
+            "Pokazujesz, jak praca wygląda dzisiaj i gdzie znika najwięcej czasu — nie potrzebujesz żadnej dokumentacji technicznej.",
         },
         {
-          title: "2. Wybór najprostszego poziomu",
+          title: "2. Wybór najprostszej drogi",
           description:
-            "Dobieram rozwiązanie: konfiguracja obecnych narzędzi, lekki skrypt/integracja API albo dedykowany moduł.",
+            "Sprawdzam, czy wystarczy konfiguracja obecnych programów, proste połączenie automatyczne czy mały dedykowany moduł.",
         },
         {
           title: "3. Pierwszy zamknięty etap",
           description:
-            "Wdrażamy usprawnienie dla jednego wybranego procesu, weryfikujemy wynik w praktyce i przekazujemy dokumentację.",
+            "Uruchamiamy usprawnienie dla jednej wybranej czynności, sprawdzamy jak działa w praktyce i przekazuję prostą instrukcję.",
         },
       ],
-      contactHeading: "Opisz proces, który zabiera zbyt dużo ręcznej pracy",
+      contactHeading: "Opisz czynność, która zabiera zbyt dużo ręcznej pracy",
       contactIntro:
-        "Wystarczy kilka zdań o tym, skąd przychodzą dane i dokąd muszą trafić. Sprawdzę, czy wystarczy prosta integracja, czy potrzebny jest osobny przepływ.",
+        "Wystarczy kilka zdań własnymi słowami: skąd przychodzą dane i dokąd trzeba je dziś przepisywać. Powiem wprost, czy da się to zautomatyzować i ile to zajmie.",
       contactPoints: [
-        "nie potrzebujesz gotowej specyfikacji technicznej",
+        "nie potrzebujesz wiedzy technicznej ani gotowej specyfikacji",
         "przed startem ustalamy jasny zakres, termin i wycenę",
-        "jeśli automatyzacja nie ma sensu biznesowego — powiem to wprost",
+        "jeśli automatyzacja się nie opłaca — powiem to wprost",
       ],
-      formLabel: "Opisz proces do automatyzacji",
+      formLabel: "Opisz powtarzalną pracę",
       formPlaceholder:
-        "Np. jakie programy lub pliki biorą udział w procesie (poczta, Excel, ERP, PDF) i co dziś trzeba robić ręcznie?",
+        "Np. przychodzą zamówienia mailem albo faktury w PDF i trzeba je ręcznie przepisywać do Excela lub innego programu...",
     },
     dane: {
       slug: "/dane-i-analityka",
-      title: "Dane i analityka — Power BI, Power Query, Power Pivot, VBA, Access i SQL",
+      title: "Dane i analityka — Excel, Power Query, Power Pivot, Power BI, VBA, Access i SQL",
       metaDescription:
-        "Porządkowanie danych i automatyzacja raportowania: Power Query, Power Pivot, Power BI, makra VBA w Excelu, bazy MS Access oraz SQL.",
+        "Porządkowanie arkuszy i automatyczne raporty: Excel (Power Query, Power Pivot, makra VBA), czytelne wykresy w Power BI, bazy MS Access i SQL.",
       eyebrow: "Dane i analityka",
-      headline: "Jedno źródło danych i raporty, które odświeżają się same.",
+      headline: "Raporty i zestawienia, które odświeżają się same — bez ręcznego sklejania plików.",
       intro:
-        "Pomagam przejść od ręcznego sklejania arkuszy Excel do automatycznych zapytań Power Query, modeli Power Pivot, dashboardów Power BI, makr VBA oraz uporządkowanych baz MS Access i SQL.",
-      ctaLabel: "Opisz swoje dane i raporty",
-      panelLabel: "Narzędzia i obszary prac",
+        "Pomagam uporządkować rozproszone arkusze Excela i bazy danych tak, żeby aktualne wyniki były dostępne jednym kliknięciem — w Excelu (Power Query, Power Pivot, makra VBA), w Power BI, w MS Access lub w bazie SQL.",
+      ctaLabel: "Opisz swoje arkusze lub raport",
+      panelLabel: "W czym pomagam najczęściej",
       panelItems: [
-        "automatyczne pobieranie i łączenie plików w Power Query oraz modele w Power Pivot",
-        "interaktywne raporty i dashboardy w Power BI oraz uporządkowane bazy SQL",
-        "makra VBA w Excelu oraz tworzenie, naprawa i modernizacja baz MS Access",
+        "automatyczne łączenie plików i czyszczenie danych w Excelu (Power Query, Power Pivot)",
+        "czytelne wykresy i zestawienia na żywo w Power BI oraz uporządkowane bazy SQL",
+        "makra VBA (przyciski wykonujące powtarzalne kroki) oraz naprawa i budowa baz MS Access",
       ],
-      chips: ["Power BI", "Power Query", "Power Pivot", "Excel / VBA", "MS Access", "SQL"],
-      whenHeading: "Kiedy warto uporządkować warstwę danych",
+      chips: ["Excel / Power Query", "Power BI", "Power Pivot", "makra VBA", "MS Access", "SQL"],
+      whenHeading: "Kiedy warto uporządkować arkusze i raporty",
       whenItems: [
         {
           title: "Zestawienia powstają ręcznie co tydzień",
           description:
-            "Pobieranie eksportów CSV, kopiowanie kolumn, poprawianie formuł i łączenie plików zabiera godziny — choć Power Query lub makro VBA potrafią robić to jednym kliknięciem.",
+            "Pobieranie plików z programów, kopiowanie kolumn i poprawianie formuł zajmuje godziny — choć Power Query albo makro VBA potrafią zrobić to w kilka sekund.",
         },
         {
-          title: "Arkusze Excel albo baza Access zaczynają się zacinać",
+          title: "Plik Excela albo baza Access zaczyna sprawiać kłopoty",
           description:
-            "Plik ma dziesiątki zakładek, stare makra przestają działać albo baza MS Access wymaga uporządkowania, przyspieszenia lub połączenia z bazą SQL.",
+            "Arkusz ma dziesiątki zakładek i wolno działa, stare makra przestały działać albo baza MS Access wymaga naprawy, przyspieszenia lub unowocześnienia.",
         },
         {
-          title: "Brak jednego, wiarygodnego widoku liczb",
+          title: "W różnych plikach wychodzą różne liczby",
           description:
-            "Różne wersje arkuszy dają różne wyniki, zamiast jednego modelu danych (Power Pivot / SQL) i czytelnego dashboardu w Power BI do codziennych decyzji.",
+            "Zamiast kilku rozbieżnych wersji arkusza tworzę jedno wiarygodne źródło danych i czytelny raport (w Excelu lub Power BI) do codziennych decyzji.",
         },
       ],
-      scopeHeading: "Co przygotowuję w obszarze danych",
+      scopeHeading: "Co mogę dla Ciebie przygotować",
       scopeItems: [
         {
-          title: "Power Query, Power Pivot i Power BI",
+          title: "Excel na wyższym poziomie (Power Query, Power Pivot) i Power BI",
           description:
-            "Automatyczne pobieranie, czyszczenie i łączenie danych z plików, folderów, baz i systemów (Power Query), budowa modeli danych (Power Pivot) oraz przejrzystych dashboardów w Power BI i Excelu.",
+            "Automatyczne pobieranie i łączenie plików z folderów, arkuszy i programów (Power Query), uporządkowane modele danych (Power Pivot) oraz przejrzyste wykresy i raporty w Power BI i Excelu.",
         },
         {
           title: "Makra VBA i bazy MS Access",
           description:
-            "Pisanie, poprawianie i dokumentowanie makr VBA w Excelu oraz budowa, utrzymanie i modernizacja baz MS Access — w tym przygotowanie do migracji na SQL lub aplikację webową, gdy skala rośnie.",
+            "Pisanie, naprawianie i opisywanie makr VBA w Excelu oraz tworzenie, porządkowanie i modernizacja baz MS Access — a gdy baza rośnie, bezpieczne przeniesienie jej do SQL lub programu w przeglądarce.",
         },
         {
-          title: "Porządkowanie danych, SQL i kontrola jakości",
+          title: "Porządkowanie danych i bazy SQL",
           description:
-            "Ujednolicanie źródeł danych, zapytania i widoki SQL oraz reguły walidacji wyłapujące braki, duplikaty i rozbieżności przed publikacją raportu.",
+            "Czyszczenie niespójnych tabel, wyłapywanie duplikatów i błędów oraz łączenie danych w przejrzyste bazy SQL gotowe do dalszego raportowania.",
         },
       ],
       processHeading: "Jak pracuję z danymi",
       processSteps: [
         {
-          title: "1. Decyzje i obecne pliki",
+          title: "1. Rozmowa o obecnych plikach",
           description:
-            "Sprawdzam, z jakich plików, arkuszy Excel, baz Access lub eksportów korzystasz dziś i na jakie konkretne pytania raport ma odpowiadać.",
+            "Pokazujesz, z jakich arkuszy Excela, baz Access lub eksportów korzystasz dziś i na jakie pytania raport ma odpowiadać — prostym językiem.",
         },
         {
-          title: "2. Dobór właściwego narzędzia",
+          title: "2. Dobór najprostszego narzędzia",
           description:
-            "Jeśli wystarczy Power Query, Power Pivot lub makro VBA w Excelu — nie dokładam ciężkiego systemu. Gdy potrzebny jest wspólny widok lub większa skala, sięgam po Power BI, MS Access albo SQL.",
+            "Jeśli wystarczy Power Query, Power Pivot lub makro VBA w Excelu, który już masz — nie dokładam drogich systemów. Gdy potrzebny jest szerszy widok, sięgam po Power BI, Access lub SQL.",
         },
         {
-          title: "3. Działający raport i dokumentacja",
+          title: "3. Gotowy raport i krótka instrukcja",
           description:
-            "Dostarczam gotowy, odświeżany raport, model lub narzędzie wraz z krótką instrukcją obsługi i pełnym dostępem do plików oraz kodu po Twojej stronie.",
+            "Dostajesz gotowe, odświeżane zestawienie lub naprawioną bazę wraz z krótką instrukcją obsługi i pełnym dostępem do wszystkich plików.",
         },
       ],
       contactHeading: "Opisz swoje arkusze, bazę lub raport",
       contactIntro:
-        "Napisz krótko, z jakimi plikami Excel, bazą MS Access albo raportami pracujesz dziś i co zajmuje najwięcej czasu. Zaproponuję najprostszy pierwszy etap usprawnienia.",
+        "Nie musisz wiedzieć, czy lepszy będzie Power Query, Power BI, makro VBA czy Access — opisz po prostu, z jakimi plikami pracujesz i co zajmuje najwięcej czasu.",
       contactPoints: [
-        "pracuję na istniejących plikach (Excel, CSV, MS Access, SQL, eksporty ERP/CRM)",
-        "wykorzystuję narzędzia, które firma często już posiada (Microsoft 365, Power Query, Power BI)",
+        "pracuję na plikach, które już masz (Excel, CSV, MS Access, eksporty z programów)",
+        "wykorzystuję narzędzia często już opłacone w firmie (Excel / Microsoft 365)",
         "jasny zakres, termin i zasady poufności ustalone przed startem",
       ],
-      formLabel: "Opisz dane, arkusz lub raport",
+      formLabel: "Opisz arkusz, bazę lub raport",
       formPlaceholder:
-        "Np. ręczne łączenie plików w Excelu (Power Query / VBA), budowa raportu Power BI lub modelu Power Pivot, naprawa albo rozbudowa bazy MS Access czy zapytań SQL.",
+        "Np. co tydzień ręcznie łączę kilka plików w Excelu, chcę czytelny raport w Power BI, zepsuło się makro VBA albo trzeba naprawić bazę MS Access...",
     },
     aplikacje: {
       slug: "/aplikacje",
       title: "Dedykowane aplikacje webowe i oprogramowanie",
       metaDescription:
-        "Projektowanie i budowa dedykowanych aplikacji webowych, paneli operacyjnych, wyszukiwarek dokumentów i szybkich stron internetowych.",
+        "Proste w obsłudze programy w przeglądarce i przejrzyste strony internetowe dopasowane do realnego sposobu pracy — bez zbędnych abonamentów.",
       eyebrow: "Aplikacje i oprogramowanie",
-      headline: "Dedykowane aplikacje webowe dopasowane do realnego sposobu pracy.",
+      headline: "Programy dopasowane do Twojej pracy — zamiast wiecznego obchodzenia ograniczeń.",
       intro:
-        "Gdy gotowe oprogramowanie wymusza ręczne obejścia albo płacisz za dziesiątki zbędnych funkcji, buduję lekką aplikację webową dokładnie pod Twój proces.",
+        "Gdy rozrośnięty Excel przestaje wystarczać, a gotowe programy z abonamentem są zbyt skomplikowane lub drogie, buduję proste w obsłudze narzędzie działające w przeglądarce.",
       ctaLabel: "Opisz potrzebne narzędzie",
       panelLabel: "Co buduję",
       panelItems: [
-        "panele operacyjne, formularze i obiegi dokumentów w przeglądarce",
-        "wyszukiwarki i bazy danych z walidacją oraz funkcjami AI",
-        "szybkie, przejrzyste strony internetowe i narzędzia klienckie",
+        "wygodne panele do obsługi zleceń, klientów, dokumentów i formularzy",
+        "wyszukiwarki i bazy informacji z kontrolą poprawności danych",
+        "szybkie, przejrzyste strony internetowe dopasowane do oferty",
       ],
-      chips: ["Next.js", "TypeScript", "Python", "PostgreSQL", "web app"],
-      whenHeading: "Kiedy własne oprogramowanie ma sens",
+      chips: ["program w przeglądarce", "strona internetowa", "panel zleceń", "Next.js", "Python"],
+      whenHeading: "Kiedy własny program ma sens",
       whenItems: [
         {
           title: "Arkusz Excel przestał wystarczać",
           description:
-            "Plik ma wiele wersji, łatwo w nim o przypadkowy błąd, a kilka osób musi pracować na tych samych danych równocześnie.",
+            "Plik ma wiele wersji, łatwo w nim przypadkiem skasować formułę, a kilka osób musi wprowadzać i sprawdzać dane równocześnie.",
         },
         {
-          title: "Gotowy SaaS nie pasuje do procesu",
+          title: "Gotowy program z abonamentem nie pasuje",
           description:
-            "Narzędzia z półki wymagają ciągłego obchodzenia ograniczeń albo wysokich opłat abonamentowych za każdego użytkownika.",
+            "Płacisz za dziesiątki nieużywanych funkcji, a najważniejsze rzeczy i tak trzeba robić naokoło w mailach lub kartkach.",
         },
         {
-          title: "Potrzebujesz cienkiej warstwy nad obecnym systemem",
+          title: "Nie chcesz wymieniać obecnych systemów",
           description:
-            "Nie trzeba wymieniać ERP ani księgowości — wystarczy prosty interfejs webowy spinający brakujący fragment pracy.",
+            "Nie trzeba zmieniać programu księgowego ani magazynowego — wystarczy prosty panel w przeglądarce spinający brakujący kawałek pracy.",
         },
       ],
-      scopeHeading: "Zakres prac programistycznych",
+      scopeHeading: "Co mogę zbudować",
       scopeItems: [
         {
           title: "Narzędzia wewnętrzne i panele",
           description:
-            "Dedykowane aplikacje do obsługi zleceń, dokumentów, statusów, walidacji danych i pracy zespołowej.",
+            "Dedykowane programy w przeglądarce do obsługi zleceń, dokumentów, statusów, rozliczeń i codziennej pracy zespołu.",
         },
         {
-          title: "Strony internetowe i portale",
+          title: "Strony internetowe i formularze",
           description:
-            "Przejrzyste, szybkie strony ofertowe i lekkie portale zbudowane w nowoczesnym stacku bez ciężkich kreatorów.",
+            "Szybkie, czytelne strony firmowe i wizytówki, które jasno tłumaczą ofertę i dobrze działają na telefonie oraz komputerze.",
         },
         {
-          title: "Architektura i przekazanie",
+          title: "Przejrzyste przekazanie i brak uzależnienia",
           description:
-            "Czytelny kod, dokumentacja wdrożeniowa i jasne zasady własności kont, repozytorium oraz hostingu.",
+            "Wszystkie konta, domena, dokumentacja i kod źródłowy przekazywane są na jasnych zasadach ustalonych przed startem.",
         },
       ],
       processHeading: "Od pomysłu do działającej wersji",
       processSteps: [
         {
-          title: "1. Weryfikacja gotowców",
+          title: "1. Sprawdzenie gotowych opcji",
           description:
-            "Najpierw sprawdzam, czy problemu nie da się rozwiązać taniej istniejącym narzędziem lub prostą integracją.",
+            "Najpierw sprawdzam, czy problemu nie da się rozwiązać taniej gotowym programem albo prostym usprawnieniem tego, co już masz.",
         },
         {
-          title: "2. Wąski zakres pierwszej wersji",
+          title: "2. Pierwsza prosta wersja",
           description:
-            "Ustalamy minimalny zestaw funkcji, który rozwiązuje główny problem i pozwala szybko przetestować narzędzie w praktyce.",
+            "Zaczynamy od najważniejszych funkcji, które od razu ułatwiają pracę — bez rozbudowywania projektu o zbędne dodatki.",
         },
         {
-          title: "3. Wdrożenie i przekazanie",
+          title: "3. Uruchomienie i przekazanie",
           description:
-            "Publikacja, testy, dokumentacja i przekazanie pełnej kontroli nad środowiskiem po Twojej stronie.",
+            "Testujemy narzędzie na realnych przykładach, wprowadzamy poprawki i przekazuję pełny dostęp wraz z prostą instrukcją.",
         },
       ],
       contactHeading: "Opisz narzędzie lub stronę, której potrzebujesz",
       contactIntro:
-        "Napisz własnymi słowami, co aplikacja ma ułatwić i z czego korzystasz obecnie. Wrócę z propozycją najprostszego zakresu albo uczciwą informacją, jeśli lepiej sprawdzi się gotowiec.",
+        "Napisz własnymi słowami, co program lub strona ma ułatwić i z czego korzystasz obecnie. Powiem szczerze, czy warto go budować, czy lepiej sprawdzi się gotowiec.",
       contactPoints: [
-        "nowoczesny, sprawdzony stack (TypeScript/Next.js, Python, PostgreSQL)",
+        "sprawdzone, nowoczesne technologie (Next.js, Python, PostgreSQL)",
         "realizacja etapami z jasną wyceną przed startem",
-        "pełna przejrzystość kont, kodu i dokumentacji",
+        "pełna przejrzystość kont, dostępu i dokumentacji",
       ],
-      formLabel: "Opisz potrzebną aplikację lub stronę",
+      formLabel: "Opisz potrzebne narzędzie lub stronę",
       formPlaceholder:
-        "Np. jaką czynność miałaby uprościć aplikacja, kto będzie z niej korzystać i z jakimi danymi ma współpracować?",
+        "Np. potrzebuję prostego panelu do pilnowania zleceń zamiast Excela albo przejrzystej strony internetowej dla mojej firmy...",
     },
     wsparcieIt: {
       slug: "/wsparcie-it",
-      title: "Wsparcie IT, serwery, sieci i sprzęt — zdalnie i lokalnie",
+      title: "Wsparcie IT, komputery, serwery, sieci i kopie zapasowe",
       metaDescription:
-        "Wsparcie IT dla firm i klientów indywidualnych: instalacja i konfiguracja komputerów, serwerów (NAS), sieci, poczty i automatycznych kopii zapasowych.",
+        "Zrozumiałe wsparcie IT dla firm i osób prywatnych: instalacja i konfiguracja komputerów, serwerów plików (NAS), sieci Wi-Fi, poczty i kopii zapasowych.",
       eyebrow: "Infrastruktura i wsparcie IT",
-      headline: "Wsparcie IT, sprzęt i serwery — dla firm i klientów indywidualnych.",
+      headline: "Wsparcie IT, komputery i serwery — po ludzku i bez żargonu.",
       intro:
-        "Pomagam uporządkować środowisko sprzętowe i programowe: od komputerów, serwerów (NAS) i sieci po pocztę we własnej domenie oraz automatyczne kopie zapasowe.",
+        "Pomagam firmom i osobom prywatnym w codziennych sprawach technicznych: od przyspieszenia i konfiguracji komputera, sieci Wi-Fi i dysków na wspólne pliki (NAS) po pocztę we własnej domenie i automatyczne kopie zapasowe.",
       ctaLabel: "Zapytaj o wsparcie IT",
-      panelLabel: "Tryb realizacji",
+      panelLabel: "Jak działam",
       panelItems: [
-        "zdalnie w całej Polsce (konfiguracja, poczta, backup, diagnostyka)",
+        "zdalnie w całej Polsce (konfiguracja programów, poczta, kopie zapasowe, pomoc techniczna)",
         "lokalnie po wcześniejszym umówieniu (Zabrodzie, powiat wyszkowski i okolice)",
         "planowana praca na konkretny termin — bez dyżurów awaryjnych 24/7",
       ],
-      chips: ["komputery", "serwery / NAS", "sieci", "poczta", "backup"],
+      chips: ["komputery", "serwery / NAS", "Wi-Fi i sieci", "poczta", "kopie zapasowe"],
       whenHeading: "W jakich sytuacjach pomagam",
       whenItems: [
         {
-          title: "Nowy sprzęt, modernizacja lub instalacja",
+          title: "Nowy komputer, przyspieszenie lub instalacja",
           description:
-            "Trzeba dobrać, złożyć, zainstalować albo skonfigurować komputer, serwer plików (NAS) lub sieć bez tracenia całego dnia.",
+            "Trzeba dobrać sprzęt, przenieść dane, zainstalować system i programy albo skonfigurować domową czy biurową sieć bez tracenia całego dnia.",
         },
         {
-          title: "Brak pewnych kopii zapasowych i porządku w kontach",
+          title: "Obawa o utratę ważnych plików i zdjęć",
           description:
-            "Kluczowe pliki leżą tylko na jednym dysku, a dostęp do poczty, domeny i haseł nie jest spójnie uporządkowany.",
+            "Dokumenty firmowe lub prywatne są zapisane tylko w jednym miejscu, a nikt nie ustawił automatycznej kopii zapasowej (backupu) ani bezpiecznych haseł.",
         },
         {
-          title: "Potrzeba jednego, konkretnego wsparcia bez abonamentu",
+          title: "Potrzebna konkretna pomoc bez wiążącej umowy",
           description:
-            "Szukasz pomocy przy konfiguracji oprogramowania, poczty firmowej lub sprzętu bez podpisywania sztywnej umowy serwisowej.",
+            "Szukasz jednej zaufanej osoby do konfiguracji poczty, dysku sieciowego (NAS), drukarki czy programu — bez płacenia za korporacyjny abonament.",
         },
       ],
-      scopeHeading: "Zakres wsparcia IT i hardware",
+      scopeHeading: "W czym mogę pomóc",
       scopeItems: [
         {
-          title: "Komputery, serwery i sieci",
+          title: "Komputery, serwery plików i sieci",
           description:
-            "Dobór, instalacja, konfiguracja i modernizacja komputerów, serwerów (w tym NAS), routerów, Wi-Fi oraz urządzeń biurowych.",
+            "Dobór, instalacja, konfiguracja i modernizacja komputerów, serwerów oraz dysków sieciowych (NAS), routerów, Wi-Fi i drukarek.",
         },
         {
-          title: "Poczta, chmura i kopie zapasowe",
+          title: "Poczta firmowa, chmura i kopie zapasowe",
           description:
-            "Konfiguracja poczty we własnej domenie (Microsoft 365, Google Workspace), automatyczny backup i porządek w uprawnieniach.",
+            "Konfiguracja poczty we własnej domenie (Microsoft 365, Google Workspace), automatyczne kopie zapasowe ważnych plików oraz porządek w hasłach i dostępach.",
         },
         {
           title: "Planowane wsparcie techniczne",
           description:
-            "Zdalna diagnostyka, konfiguracja programów i bieżąca pomoc techniczna dla firm oraz klientów indywidualnych.",
+            "Zdalna pomoc przy problemach z systemem i oprogramowaniem oraz spokojne wytłumaczenie, jak korzystać ze sprzętu bezpiecznie na co dzień.",
         },
       ],
       processHeading: "Jak wygląda współpraca",
@@ -636,30 +636,30 @@ export const siteContent = {
         {
           title: "1. Krótki opis sprawy",
           description:
-            "Piszesz, czego potrzebujesz — nowy komputer, konfiguracja serwera/NAS, poczta, backup czy pomoc z oprogramowaniem.",
+            "Piszesz swoimi słowami, co nie działa albo co chcesz ustawić — komputer, sieć, poczta, kopie zapasowe czy serwer plików.",
         },
         {
           title: "2. Ustalenie zakresu i terminu",
           description:
-            "Oceniam, czy sprawę załatwimy w pełni zdalnie, czy umawiamy konkretny termin na miejscu (powiat wyszkowski i okolice).",
+            "Oceniam, czy załatwimy to w pełni zdalnie, czy umawiamy konkretny termin na miejscu (Zabrodzie, powiat wyszkowski i okolice).",
         },
         {
-          title: "3. Realizacja i przekazanie dostępów",
+          title: "3. Wykonanie i jasne podsumowanie",
           description:
-            "Po zakończeniu prac wszystkie konta, hasła i konfiguracja pozostają po Twojej stronie z krótkim podsumowaniem zmian.",
+            "Wszystkie konta, hasła i ustawienia zostają po Twojej stronie wraz z krótkim, zrozumiałym opisem wprowadzonych zmian.",
         },
       ],
-      contactHeading: "Opisz krótko, w czym potrzebujesz wsparcia IT",
+      contactHeading: "Opisz krótko, w czym potrzebujesz pomocy",
       contactIntro:
-        "Napisz zwykłym językiem, co chcesz skonfigurować, zainstalować albo uporządkować. Odpowiem w dni robocze z propozycją rozwiązania i wyceny.",
+        "Nie musisz znać nazw technicznych — napisz po prostu, co chcesz zainstalować, przyspieszyć albo uporządkować. Odpowiem w dni robocze z propozycją rozwiązania i wyceny.",
       contactPoints: [
-        "obsługa firm i klientów indywidualnych",
+        "pomoc dla firm oraz osób prywatnych",
         "bez wymogu stałego abonamentu",
-        "zdalnie w całej Polsce · sprzęt lokalnie po umówieniu (Zabrodzie, pow. wyszkowski)",
+        "zdalnie w całej Polsce · sprawy sprzętowe lokalnie po umówieniu (Zabrodzie, pow. wyszkowski)",
       ],
       formLabel: "W czym potrzebujesz wsparcia IT?",
       formPlaceholder:
-        "Np. konfiguracja komputera, serwera lub NAS, instalacja oprogramowania, poczta w domenie, kopie zapasowe albo pomoc ze sprzętem.",
+        "Np. komputer wolno działa, potrzebuję skonfigurować pocztę lub automatyczną kopię zapasową, ustawić dysk sieciowy (NAS) albo sieć Wi-Fi...",
     },
   } satisfies Record<string, ServiceLandingContent>,
 } as const;
