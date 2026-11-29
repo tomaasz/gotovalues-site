@@ -1,20 +1,16 @@
 ---
 gsd_state_version: "1.0"
-current_phase: 09
-current_phase_name: Blog ↔ Facebook integration, dynamic OG cards & GitHub Radar automation
-current_plan: 1
-status: complete
-stopped_at: Archived Milestone v1.5 (Phases 5–9) cleanly and prepared ready state for optional Milestone v2
-last_updated: "2026-11-29T22:07:00.000Z"
+milestone: v2.0
+milestone_name: SEO, Content Pillars & Local/GEO Growth
+status: planning
+last_updated: "2026-11-29T22:12:53.507Z"
 last_activity: 2026-11-29
-last_activity_desc: Archived Milestone v1.5 including Facebook integration, dynamic OG cards, RSS sync, and GitHub Radar twice-weekly publisher
-state_head: main
 progress:
-  total_phases: 9
-  completed_phases: 9
-  total_plans: 13
-  completed_plans: 13
-  percent: 100
+  total_phases: 0
+  completed_phases: 0
+  total_plans: 0
+  completed_plans: 0
+  percent: 0
 ---
 
 # Project State
@@ -28,11 +24,10 @@ See: `.planning/PROJECT.md` (updated 2026-11-29) and `.planning/milestones/v1.5-
 
 ## Current Position
 
-Phase: 09 of 09 (Blog ↔ Facebook integration, dynamic OG cards & GitHub Radar automation) — COMPLETE & ARCHIVED
-Status: Milestone v1.5 archived (100%); awaiting owner direction for Milestone v2
-Last activity: 2026-11-29 — Archived Milestone v1.5 with full Facebook integration & GitHub Radar automation
-
-Progress: [██████████] 100%
+Phase: Not started (defining requirements)
+Plan: —
+Status: Defining requirements
+Last activity: 2026-11-29 — Milestone v2.0 started
 
 ## Accumulated Context
 

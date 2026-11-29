@@ -1,59 +1,35 @@
 {
   "contract": "1.0.0",
   "flavor": "core",
-  "milestone": "v1.5",
-  "milestone_status": "archived",
+  "milestone": "v2.0",
+  "milestone_name": "SEO, Content Pillars & Local/GEO Growth",
+  "milestone_status": "planning",
   "phases": [
     {
-      "number": "1",
-      "name": "Homepage positioning and trust (v1 archived)",
-      "status": "complete"
+      "number": "10",
+      "name": "Technical SEO, Internal Linking & Structured Data",
+      "status": "pending"
     },
     {
-      "number": "2",
-      "name": "Contact conversion (v1 archived)",
-      "status": "complete"
+      "number": "11",
+      "name": "Content Cluster — Excel, Power Query, Power BI, VBA, Access & SQL",
+      "status": "pending"
     },
     {
-      "number": "3",
-      "name": "Brand and product proof (v1 archived)",
-      "status": "complete"
+      "number": "12",
+      "name": "Local SEO & Content Cluster — IT Support, Hardware, NAS & Backups",
+      "status": "pending"
     },
     {
-      "number": "4",
-      "name": "Production acquisition (v1 archived)",
-      "status": "complete"
-    },
-    {
-      "number": "5",
-      "name": "Content audit & offer refocus",
-      "status": "complete"
-    },
-    {
-      "number": "6",
-      "name": "Owner privacy & single contact funnel",
-      "status": "complete"
-    },
-    {
-      "number": "7",
-      "name": "4-pillar architecture, P0 SEO/security & Excel/BI",
-      "status": "complete"
-    },
-    {
-      "number": "8",
-      "name": "Plain Polish, UX polish & GSD/docs sync",
-      "status": "complete"
-    },
-    {
-      "number": "9",
-      "name": "Blog ↔ Facebook integration, dynamic OG cards & GitHub Radar automation",
-      "status": "complete"
+      "number": "13",
+      "name": "AI Search (GEO), Authoritative Citations & Google Launch Pack",
+      "status": "pending"
     }
   ],
   "next": {
-    "command": "optional: open Milestone v2 (Phase 10 blog/SEO expansion or Phase 11 external GSC cleanup)",
-    "label": "Milestone v1.5 archived and live on production",
-    "reason": "All 9 phases complete (100%) — verified live on https://gotovalues.com/ and https://www.facebook.com/gotovalues"
+    "command": "$gsd-discuss-phase 10 (or $gsd-plan-phase 10)",
+    "label": "Start Phase 10: Technical SEO, Internal Linking & Structured Data",
+    "reason": "Milestone v2.0 initialized (4 phases, 16 requirements mapped)"
   },
-  "updated_at": "2026-11-29T22:07:00.000Z"
+  "updated_at": "2026-11-29T22:14:30.000Z"
 }
