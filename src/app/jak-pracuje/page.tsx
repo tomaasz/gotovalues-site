@@ -21,6 +21,14 @@ export const metadata: Metadata = {
     siteName: "gotovalues",
     locale: "pl_PL",
     type: "website",
+    images: [
+      {
+        url: "/images/og.png",
+        width: 1200,
+        height: 630,
+        alt: "Jak pracuję — od diagnozy problemu do rozwiązania | gotovalues",
+      },
+    ],
   },
 };
 

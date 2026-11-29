@@ -14,7 +14,20 @@ Dokument opisuje architekturę połączenia bloga na stronie `gotovalues.com` z 
 
 ## 2. Automatyczna publikacja nowych wpisów przez RSS
 
-### Opcja A: n8n (zalecana — self-hosted)
+### Opcja domyślna (aktywna na `debianovh`): skrypt + `cron`
+
+W repozytorium znajduje się bezserwerowy skrypt [`scripts/sync-blog-to-facebook.mjs`](../scripts/sync-blog-to-facebook.mjs), który:
+- pobiera `https://gotovalues.com/feed.xml`,
+- deduplikuje wpisy w lokalnym pliku stanu (`/home/tomaasz/.local/state/gotovalues-fb-sync.json`),
+- odświeża podgląd `og:image` w Meta (`scrape=true`) przed publikacją każdego nowego wpisu,
+- publikuje wpis na `facebook.com/gotovalues` przez Meta Graph API v22.0, korzystając z bezterminowego tokenu strony w prywatnym pliku `~/.config/gotovalues-fb.env` (`chmod 600`, poza repozytorium).
+
+Harmonogram (`crontab` na `debianovh`, co godzinę o `:17` z pominięciem 02:xx):
+```cron
+17 0,1,3-23 * * * /home/tomaasz/.local/bin/node /home/tomaasz/projekty/gotovalues-site/scripts/sync-blog-to-facebook.mjs >> /home/tomaasz/.local/state/gotovalues-fb-sync.log 2>&1
+```
+
+### Opcja A: n8n (alternatywa)
 
 Gotowy plik workflow do zaimportowania jednym kliknięciem: [`brand/social/facebook/n8n-blog-to-facebook.json`](../brand/social/facebook/n8n-blog-to-facebook.json).
 
