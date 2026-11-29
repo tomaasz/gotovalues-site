@@ -27,6 +27,19 @@ Harmonogram (`crontab` na `debianovh`, co godzinę o `:17` z pominięciem 02:xx)
 17 0,1,3-23 * * * /home/tomaasz/.local/bin/node /home/tomaasz/projekty/gotovalues-site/scripts/sync-blog-to-facebook.mjs >> /home/tomaasz/.local/state/gotovalues-fb-sync.log 2>&1
 ```
 
+### Seria „GitHub Radar” (darmowe projekty open-source dla firm, 2× w tygodniu)
+
+Skrypt [`scripts/publish-github-radar.mjs`](../scripts/publish-github-radar.mjs) publikuje regularnie (wtorki i piątki o `10:00`) kolejne darmowe, topowe projekty open-source z katalogu [`brand/social/facebook/github-radar.json`](../brand/social/facebook/github-radar.json):
+- pobiera na żywo aktualną liczbę gwiazdek z GitHub REST API,
+- renderuje kwadratową grafikę `1080 × 1080` w stylu „The Working Drawing” (`brand/social/facebook/render-github-card.mjs`) do `/home/tomaasz/.local/state/gotovalues-github-radar-cards/`,
+- publikuje zdjęcie z krótkim postem po polsku **bez zewnętrznego linku w treści** (większy zasięg organiczny),
+- natychmiast dodaje **1. komentarz** z linkiem do GitHuba oraz pasującej podstrony `gotovalues.com`.
+
+Harmonogram (`crontab` na `debianovh`, wtorki i piątki o `10:00`):
+```cron
+0 10 * * 2,5 /home/tomaasz/.local/bin/node /home/tomaasz/projekty/gotovalues-site/scripts/publish-github-radar.mjs >> /home/tomaasz/.local/state/gotovalues-github-radar.log 2>&1
+```
+
 ### Opcja A: n8n (alternatywa)
 
 Gotowy plik workflow do zaimportowania jednym kliknięciem: [`brand/social/facebook/n8n-blog-to-facebook.json`](../brand/social/facebook/n8n-blog-to-facebook.json).

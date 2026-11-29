@@ -104,4 +104,53 @@ describe("Blog and Facebook integration", () => {
     );
     assert.equal(/EAAG|EAA[A-Za-z0-9]{20,}/.test(workflowRaw), false, "Must not contain Meta tokens");
   });
+
+  test("GitHub Radar catalog and local group posts uphold 4-pillar scope and privacy rules", () => {
+    const catalogRaw = readFileSync(
+      new URL("../brand/social/facebook/github-radar.json", import.meta.url),
+      "utf-8",
+    );
+    const catalog = JSON.parse(catalogRaw) as Array<{
+      id: string;
+      name: string;
+      repo: string;
+      pillarUrl: string;
+      whatItIs: string;
+      businessUse: string;
+      howGotovaluesHelps: string;
+    }>;
+
+    assert.equal(catalog.length, 20);
+    const uniqueRepos = new Set(catalog.map((item) => item.repo));
+    assert.equal(uniqueRepos.size, 20, "All 20 GitHub Radar repos must be unique");
+
+    for (const item of catalog) {
+      assert.match(item.repo, /^[^/\s]+\/[^/\s]+$/);
+      assert.match(
+        item.pillarUrl,
+        /^https:\/\/gotovalues\.com\/(automatyzacja|dane-i-analityka|aplikacje|wsparcie-it)$/,
+      );
+      assert.ok(item.whatItIs.length > 20);
+      assert.ok(item.businessUse.length > 20);
+      assert.ok(item.howGotovaluesHelps.length > 20);
+    }
+
+    assert.equal(
+      /gołaszew|golaszew|600\s*468\s*473|cavi\.gotova|akta\.gotova|24\/7|od ręki|faktur[aęy]\s+vat/i.test(
+        catalogRaw,
+      ),
+      false,
+    );
+
+    const localPosts = readFileSync(
+      new URL("../brand/social/facebook/local-group-posts.md", import.meta.url),
+      "utf-8",
+    );
+    assert.match(localPosts, /Zabrodzi/i);
+    assert.match(localPosts, /gotovalues\.com/);
+    assert.equal(
+      /gołaszew|golaszew|600\s*468\s*473|cavi\.gotova|akta\.gotova/i.test(localPosts),
+      false,
+    );
+  });
 });
