@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ContactFormLazy as ContactForm } from "@/components/contact-form-lazy";
 import { ContactSignals } from "@/components/contact-signals";
 import { SectionHeading } from "@/components/section-heading";
@@ -52,6 +53,13 @@ export default function HowIWorkPage() {
   return (
     <main id="main" className="page-shell" tabIndex={-1}>
       <SiteHeader />
+
+      <Breadcrumbs
+        items={[
+          { name: "Strona główna", href: "/" },
+          { name: "Jak pracuję", href: "/jak-pracuje" },
+        ]}
+      />
 
       <section className="hero surface">
         <div className="hero-copy">

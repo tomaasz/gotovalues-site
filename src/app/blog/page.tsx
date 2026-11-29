@@ -1,28 +1,55 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { blogPosts } from "@/content/blog";
-import { socialLinks } from "@/content/site";
+import { BlogFilterGrid } from "@/components/blog-filter-grid";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { SectionHeading } from "@/components/section-heading";
 import { SiteHeader } from "@/components/site-header";
+import { blogPosts, estimateReadingMinutes, getPostPillar } from "@/content/blog";
+import { socialLinks } from "@/content/site";
+import { PILLAR_LABELS } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Blog — automatyzacja, dane, aplikacje i wsparcie IT",
+  title: "Blog — automatyzacja, Excel i Power BI, aplikacje oraz wsparcie IT",
   alternates: { canonical: "/blog" },
   description:
-    "Praktyczne artykuły o automatyzacji pracy, danych i raportowaniu (Excel, Power BI), dedykowanych aplikacjach webowych oraz porządkowaniu środowiska IT.",
+    "Praktyczne poradniki po polsku: automatyzacja procesów, Excel i Power Query/Power BI, makra VBA, dedykowane aplikacje, serwery NAS, kopie zapasowe i poczta firmowa.",
   openGraph: {
-    title: "Blog — automatyzacja, dane, aplikacje i wsparcie IT | gotovalues",
+    title: "Blog — automatyzacja, Excel i Power BI, aplikacje oraz wsparcie IT | gotovalues",
     description:
-      "Praktyczne artykuły o automatyzacji pracy, danych i raportowaniu (Excel, Power BI), dedykowanych aplikacjach webowych oraz porządkowaniu środowiska IT.",
+      "Praktyczne poradniki po polsku: automatyzacja pracy, Excel i raporty BI, aplikacje webowe oraz wsparcie IT, NAS i kopie zapasowe.",
+    url: "https://gotovalues.com/blog",
+    siteName: "gotovalues",
+    locale: "pl_PL",
     type: "website",
   },
 };
 
 export default function BlogPage() {
+  const cardItems = blogPosts.map((post) => {
+    const pillar = getPostPillar(post);
+    return {
+      slug: post.slug,
+      title: post.title,
+      description: post.description,
+      date: post.date,
+      tags: post.tags,
+      pillar,
+      pillarLabel: PILLAR_LABELS[pillar],
+      readingMinutes: estimateReadingMinutes(post.body),
+    };
+  });
+
   return (
     <main id="main" className="page-shell" tabIndex={-1}>
       <SiteHeader />
+
+      <Breadcrumbs
+        items={[
+          { name: "Strona główna", href: "/" },
+          { name: "Blog", href: "/blog" },
+        ]}
+      />
 
       <section className="hero surface">
         <div className="hero-copy">
@@ -63,15 +90,15 @@ export default function BlogPage() {
             <span className="hero-panel-label">O czym piszę</span>
             <ul>
               <li>jak ograniczyć ręczne przepisywanie danych i łączyć programy</li>
-              <li>kiedy Excel i gotowe narzędzia wystarczą, a kiedy warto postawić własny system</li>
-              <li>realne koszty wdrożeń, raportowania i porządkowania IT</li>
+              <li>Excel, Power Query, Power BI, makra VBA, bazy MS Access i SQL</li>
+              <li>serwery NAS, kopie zapasowe 3–2–1, sieci Wi-Fi, poczta i własne aplikacje</li>
             </ul>
           </div>
           <div className="hero-panel-grid">
-            <div className="hero-chip">automatyzacja</div>
-            <div className="hero-chip">dane i raporty</div>
-            <div className="hero-chip">aplikacje webowe</div>
-            <div className="hero-chip">wsparcie IT</div>
+            <Link className="hero-chip" href="/automatyzacja">automatyzacja</Link>
+            <Link className="hero-chip" href="/dane-i-analityka">Excel i Power BI</Link>
+            <Link className="hero-chip" href="/aplikacje">aplikacje webowe</Link>
+            <Link className="hero-chip" href="/wsparcie-it">wsparcie IT i NAS</Link>
           </div>
         </div>
       </section>
@@ -79,39 +106,9 @@ export default function BlogPage() {
       <section className="section">
         <SectionHeading
           eyebrow="Wpisy"
-          heading="Najnowsze artykuły"
+          heading={`Wszystkie artykuły (${cardItems.length})`}
         />
-        <div className="pillar-grid">
-          {blogPosts.map((post) => (
-            <article className="surface pillar-card blog-card" key={post.slug}>
-              <time className="eyebrow" dateTime={post.date}>
-                {new Date(post.date).toLocaleDateString("pl-PL", {
-                  year: "numeric",
-                  month: "long",
-                  day: "numeric",
-                })}
-              </time>
-
-              <h3>
-                <Link href={`/blog/${post.slug}`}>
-                  {post.title}
-                </Link>
-              </h3>
-
-              <p>{post.description}</p>
-
-              <ul className="tag-list" aria-label={`Tagi: ${post.tags.join(", ")}`}>
-                {post.tags.map((tag) => (
-                  <li key={tag}>{tag}</li>
-                ))}
-              </ul>
-
-              <Link className="text-link" href={`/blog/${post.slug}`}>
-                Czytaj dalej →
-              </Link>
-            </article>
-          ))}
-        </div>
+        <BlogFilterGrid posts={cardItems} />
       </section>
     </main>
   );

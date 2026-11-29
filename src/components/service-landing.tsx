@@ -1,33 +1,30 @@
 import Link from "next/link";
 
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ContactFormLazy as ContactForm } from "@/components/contact-form-lazy";
 import { ContactSignals } from "@/components/contact-signals";
 import { SectionHeading } from "@/components/section-heading";
 import { SiteHeader } from "@/components/site-header";
+import { getPostsByPillar } from "@/content/blog";
 import { siteContent, type ServiceLandingContent } from "@/content/site";
+import { buildServiceJsonLd } from "@/lib/seo";
 import { escapeMap } from "@/lib/utils";
 
 export function ServiceLanding({ content }: { content: ServiceLandingContent }) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: `${content.title} — gotovalues`,
-    description: content.metaDescription,
-    provider: {
-      "@type": "Organization",
-      name: "gotovalues",
-      url: "https://gotovalues.com",
-    },
-    areaServed: "PL",
-    serviceType: content.eyebrow,
-    url: `https://gotovalues.com${content.slug}`,
-  };
-
+  const jsonLd = buildServiceJsonLd(content);
+  const relatedPosts = getPostsByPillar(content.slug, 3);
   const otherServices = siteContent.offer.pillars.filter((p) => p.href !== content.slug);
 
   return (
     <main id="main" className="page-shell" tabIndex={-1}>
       <SiteHeader />
+
+      <Breadcrumbs
+        items={[
+          { name: "Strona główna", href: "/" },
+          { name: content.eyebrow, href: content.slug },
+        ]}
+      />
 
       <section className="hero surface">
         <div className="hero-copy">
@@ -61,6 +58,23 @@ export function ServiceLanding({ content }: { content: ServiceLandingContent }) 
           </div>
         </div>
       </section>
+
+      {content.slug === "/wsparcie-it" ? (
+        <section className="section">
+          <div className="surface local-callout">
+            <div>
+              <p className="eyebrow">Obsługa lokalna po umówieniu</p>
+              <h2>Wsparcie IT w Zabrodziu, Wyszkowie i powiecie wyszkowskim</h2>
+              <p>
+                Potrzebujesz pomocy ze sprzętem, komputerem, dyskiem sieciowym (NAS) albo siecią Wi-Fi na miejscu w okolicy Zabrodzia i Wyszkowa? Zobacz szczegóły pracy lokalnej po umówieniu.
+              </p>
+            </div>
+            <Link className="button button-secondary" href="/wsparcie-it/wyszkow-zabrodzie">
+              Wsparcie IT: Zabrodzie i Wyszków →
+            </Link>
+          </div>
+        </section>
+      ) : null}
 
       <section className="section">
         <SectionHeading eyebrow="Sytuacje" heading={content.whenHeading} />
@@ -97,6 +111,35 @@ export function ServiceLanding({ content }: { content: ServiceLandingContent }) 
           ))}
         </div>
       </section>
+
+      {relatedPosts.length > 0 ? (
+        <section className="section">
+          <SectionHeading
+            eyebrow="Z bloga"
+            heading="Praktyczne poradniki z tego obszaru"
+          />
+          <div className="pillar-grid">
+            {relatedPosts.map((post) => (
+              <article className="surface pillar-card blog-card" key={post.slug}>
+                <time className="eyebrow" dateTime={post.date}>
+                  {new Date(post.date).toLocaleDateString("pl-PL", {
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric",
+                  })}
+                </time>
+                <h3>
+                  <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+                </h3>
+                <p>{post.description}</p>
+                <Link className="text-link" href={`/blog/${post.slug}`}>
+                  Czytaj poradnik →
+                </Link>
+              </article>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <section className="section" id="kontakt">
         <SectionHeading eyebrow="Kontakt" heading={content.contactHeading} />

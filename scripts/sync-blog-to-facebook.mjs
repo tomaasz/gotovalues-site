@@ -171,9 +171,11 @@ async function main() {
     return;
   }
 
-  const queue = singleSlug
+  const maxPerRun = Number(process.env.FB_SYNC_MAX_PER_RUN || "1");
+  const fullQueue = singleSlug
     ? items.filter((item) => item.link.endsWith(`/blog/${singleSlug}`))
     : items.filter((item) => !seen.has(item.link)).reverse();
+  const queue = singleSlug ? fullQueue : fullQueue.slice(0, Math.max(1, maxPerRun));
 
   if (queue.length === 0) {
     state.lastCheckedAt = new Date().toISOString();

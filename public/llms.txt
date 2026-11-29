@@ -1,12 +1,17 @@
 # gotovalues — automatyzacja, aplikacje, dane i wsparcie IT
 
-> gotovalues to niezależny partner technologiczny dla firm i klientów indywidualnych: automatyzacja i integracje, dane i analityka (Power Query, Power Pivot, Power BI, makra VBA, MS Access, SQL), dedykowane aplikacje webowe oraz infrastruktura i wsparcie IT (komputery, serwery, NAS, sieci, kopie zapasowe). Praca zdalna w całej Polsce oraz sprawy sprzętowe po umówieniu (Zabrodzie, powiat wyszkowski).
+> gotovalues to niezależny partner technologiczny dla firm i klientów indywidualnych: automatyzacja i integracje, dane i analityka (Power Query, Power Pivot, Power BI, makra VBA, MS Access, SQL), dedykowane aplikacje webowe oraz infrastruktura i wsparcie IT (komputery, serwery, NAS, sieci, kopie zapasowe). Praca zdalna w całej Polsce oraz sprawy sprzętowe po umówieniu (Zabrodzie, Wyszków, powiat wyszkowski).
 
 ## Scope
-- [Automatyzacja i integracje](https://gotovalues.com/automatyzacja): Eliminuję ręczne przepisywanie informacji między pocztą, arkuszami, ERP, CRM i zewnętrznymi systemami.
-- [Dane i analityka](https://gotovalues.com/dane-i-analityka): Porządkuję rozproszone pliki i bazy w jedno wiarygodne źródło danych oraz automatyczne raporty (Power Query, Power Pivot, Power BI, makra VBA, MS Access, SQL).
+- [Automatyzacja i integracje](https://gotovalues.com/automatyzacja): Łączę programy, pocztę i arkusze tak, żeby nie trzeba było przepisywać tych samych informacji ręcznie.
+- [Dane i analityka](https://gotovalues.com/dane-i-analityka): Porządkuję pliki Excel (Power Query, Power Pivot, makra VBA), raporty Power BI oraz bazy danych MS Access i SQL.
 - [Aplikacje i oprogramowanie](https://gotovalues.com/aplikacje): Projektuję i buduję dedykowane aplikacje webowe oraz narzędzia wewnętrzne wtedy, gdy gotowe programy ograniczają sposób pracy.
-- [Infrastruktura i wsparcie IT](https://gotovalues.com/wsparcie-it): Zapewniam uporządkowane środowisko sprzętowe i programowe dla firm oraz klientów indywidualnych — zdalnie i lokalnie po umówieniu.
+- [Infrastruktura i wsparcie IT](https://gotovalues.com/wsparcie-it): Komputery, sieci Wi-Fi, serwery plików (NAS), poczta firmowa i automatyczne kopie zapasowe — zdalnie w całej Polsce i lokalnie po umówieniu.
+
+## Service Area & Working Model
+- Remote across Poland (automation, Excel/Power BI/VBA/Access/SQL, custom web apps, remote IT support, email & backups).
+- Local by appointment: Zabrodzie, Wyszków, powiat wyszkowski (computers, laptops, Wi-Fi networks, NAS servers, backups).
+- Planned work in business days with clear upfront scope — no 24/7 emergency SLA.
 
 ## Best fit
 - firmy tracące czas na ręczne przepisywanie danych między pocztą, arkuszami, ERP i CRM
@@ -20,9 +25,11 @@
 ## Key pages
 - [Homepage](https://gotovalues.com): zakres usług, podział ścieżek i kontakt
 - [Automatyzacja i integracje](https://gotovalues.com/automatyzacja): integracje systemów, obieg dokumentów, OCR i AI
-- [Dane i analityka](https://gotovalues.com/dane-i-analityka): porządkowanie danych, SQL, raporty i dashboardy
+- [Dane i analityka](https://gotovalues.com/dane-i-analityka): Excel, Power Query, Power Pivot, Power BI, VBA, MS Access, SQL i raporty
 - [Aplikacje i oprogramowanie](https://gotovalues.com/aplikacje): dedykowane aplikacje webowe i narzędzia wewnętrzne
 - [Infrastruktura i wsparcie IT](https://gotovalues.com/wsparcie-it): komputery, serwery (NAS), sieci, poczta i kopie zapasowe
+- [Wsparcie IT — Zabrodzie i Wyszków](https://gotovalues.com/wsparcie-it/wyszkow-zabrodzie): lokalna pomoc IT, komputery, NAS i Wi-Fi po umówieniu (powiat wyszkowski)
 - [Jak pracuję](https://gotovalues.com/jak-pracuje): podejście do doboru rozwiązania
-- [Blog techniczny](https://gotovalues.com/blog): artykuły o automatyzacji, danych i aplikacjach
+- [Blog](https://gotovalues.com/blog): 22 praktyczne artykuły o automatyzacji, Excel/BI, aplikacjach i wsparciu IT
+- [RSS Feed](https://gotovalues.com/feed.xml)
 - [Sitemap](https://gotovalues.com/sitemap.xml)

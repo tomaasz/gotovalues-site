@@ -3,33 +3,33 @@
   "flavor": "core",
   "milestone": "v2.0",
   "milestone_name": "SEO, Content Pillars & Local/GEO Growth",
-  "milestone_status": "planning",
+  "milestone_status": "archived",
   "phases": [
     {
       "number": "10",
       "name": "Technical SEO, Internal Linking & Structured Data",
-      "status": "pending"
+      "status": "complete"
     },
     {
       "number": "11",
       "name": "Content Cluster — Excel, Power Query, Power BI, VBA, Access & SQL",
-      "status": "pending"
+      "status": "complete"
     },
     {
       "number": "12",
       "name": "Local SEO & Content Cluster — IT Support, Hardware, NAS & Backups",
-      "status": "pending"
+      "status": "complete"
     },
     {
       "number": "13",
       "name": "AI Search (GEO), Authoritative Citations & Google Launch Pack",
-      "status": "pending"
+      "status": "complete"
     }
   ],
   "next": {
-    "command": "$gsd-discuss-phase 10 (or $gsd-plan-phase 10)",
-    "label": "Start Phase 10: Technical SEO, Internal Linking & Structured Data",
-    "reason": "Milestone v2.0 initialized (4 phases, 16 requirements mapped)"
+    "command": "optional: run docs/seo-launch-pack.md in Google Search Console & Google Business Profile, or start v2.1",
+    "label": "Milestone v2.0 complete, archived, and live on production",
+    "reason": "All 4 phases (16/16 requirements) shipped and verified (103/103 tests, 67/67 pages)"
   },
-  "updated_at": "2026-11-29T22:14:30.000Z"
+  "updated_at": "2026-11-29T22:24:00.000Z"
 }

@@ -6,10 +6,12 @@ export async function GET() {
     name: "gotovalues",
     url: "https://gotovalues.com",
     language: "pl",
-    areaServed: "PL",
+    areaServed: ["PL", "Zabrodzie", "Wyszków", "powiat wyszkowski"],
     contact: "kontakt@gotovalues.com",
+    localItPage: "https://gotovalues.com/wsparcie-it/wyszkow-zabrodzie",
     services: siteContent.offer.pillars.map((pillar) => ({
       name: pillar.title,
+      url: `https://gotovalues.com${pillar.href}`,
       description: pillar.description,
       capabilities: pillar.bullets,
     })),

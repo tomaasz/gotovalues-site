@@ -1,15 +1,24 @@
 import type { Metadata } from "next";
 
+import type { ServiceRoute } from "@/content/site";
+import { blogPostsV2, type BlogSource } from "@/content/blog-v2";
+
+export type { BlogSource };
+
 export type BlogPost = {
   slug: string;
   title: string;
   description: string;
   date: string;
+  updatedAt?: string;
   tags: string[];
+  pillar?: ServiceRoute;
+  quickAnswer?: string;
+  sources?: BlogSource[];
   body: string; // HTML content
 };
 
-export const blogPosts: BlogPost[] = [
+const legacyBlogPosts: BlogPost[] = [
   {
     slug: "automatyzacja-procesow-w-firmie-przewodnik",
     title: "Automatyzacja procesów w firmie — praktyczny przewodnik od czego zacząć",
@@ -2274,8 +2283,128 @@ export const blogPosts: BlogPost[] = [
   }
 ];
 
+const legacyPostEnrichments: Record<
+  string,
+  Pick<BlogPost, "pillar" | "quickAnswer" | "sources" | "updatedAt">
+> = {
+  "automatyzacja-procesow-w-firmie-przewodnik": {
+    pillar: "/automatyzacja",
+    updatedAt: "2026-11-29",
+    quickAnswer:
+      "Automatyzacja ma sens dopiero tam, gdzie proces jest powtarzalny, stabilny i kosztuje zespół realny czas lub błędy. Zacznij od jednego najbardziej uciążliwego przepływu danych między pocztą, arkuszem a programem firmowym — zamiast kupować wielkie narzędzia przed uporządkowaniem procesu.",
+    sources: [
+      { label: "n8n — Oficjalna dokumentacja workflow automation", url: "https://docs.n8n.io/" },
+    ],
+  },
+  "workflow-automation-narzedzia-strategie": {
+    pillar: "/automatyzacja",
+    updatedAt: "2026-11-29",
+    quickAnswer:
+      "Zapier i Make wygrywają przy szybkich, prostych połączeniach o małej liczbie uruchomień miesięcznie. Przy dużej skali zdarzeń, wrażliwych danych lub bardziej złożonej logice lepiej sprawdza się self-hosted n8n albo prosty dedykowany skrypt bez abonamentu za każdą operację.",
+    sources: [
+      { label: "n8n — Dokumentacja i self-hosting", url: "https://docs.n8n.io/" },
+    ],
+  },
+  "kpi-dashboard-firma-jakie-dane-sledzic": {
+    pillar: "/dane-i-analityka",
+    updatedAt: "2026-11-29",
+    quickAnswer:
+      "Dobry dashboard firmowy ma 5–8 kluczowych wskaźników, z których każdy prowadzi do konkretnej decyzji (sprzedaż, marża, płynność, opóźnienia, reklamacje). Nadmiar wykresów sprawia, że po miesiącu nikt do raportu nie zagląda.",
+    sources: [
+      {
+        label: "Microsoft Learn — Podstawy projektowania raportów Power BI",
+        url: "https://learn.microsoft.com/pl-pl/power-bi/fundamentals/power-bi-overview",
+      },
+    ],
+  },
+  "integracja-systemow-it-w-firmie": {
+    pillar: "/automatyzacja",
+    updatedAt: "2026-11-29",
+    quickAnswer:
+      "W większości firm nie trzeba wymieniać sprawdzonych programów — wystarczy połączyć je przez API, webhooki lub pośrednią bazę danych, żeby wyeliminować ręczne przepisywanie między pocztą, Excelem, CRM i magazynem.",
+  },
+  "aplikacje-webowe-dla-firm-przewodnik": {
+    pillar: "/aplikacje",
+    updatedAt: "2026-11-29",
+    quickAnswer:
+      "Własna aplikacja webowa ma sens wtedy, gdy gotowe programy zmuszają zespół do obejść w Excelu, a koszty licencji lub błędów ręcznej pracy przewyższają koszt prostego narzędzia dopasowanego do firmy.",
+  },
+};
+
+export function inferPostPillar(post: Pick<BlogPost, "slug" | "tags" | "pillar">): ServiceRoute {
+  if (post.pillar) return post.pillar;
+  const hay = `${post.slug} ${post.tags.join(" ")}`.toLowerCase();
+  if (/wsparcie|nas|backup|kopia|wifi|poczta|komputer/.test(hay)) {
+    return "/wsparcie-it";
+  }
+  if (/dashboard|analityk|kpi|excel|power|vba|access|sql|dane/.test(hay)) {
+    return "/dane-i-analityka";
+  }
+  if (/aplikacj|customow/.test(hay)) {
+    return "/aplikacje";
+  }
+  return "/automatyzacja";
+}
+
+export const blogPosts: BlogPost[] = [
+  ...blogPostsV2,
+  ...legacyBlogPosts.map((post) => {
+    const extra = legacyPostEnrichments[post.slug];
+    return {
+      ...post,
+      ...extra,
+      pillar: extra?.pillar ?? inferPostPillar(post),
+    };
+  }),
+].sort((a, b) => b.date.localeCompare(a.date));
+
 export function getPost(slug: string): BlogPost | undefined {
   return blogPosts.find((p) => p.slug === slug);
+}
+
+export function getPostPillar(post: BlogPost): ServiceRoute {
+  return inferPostPillar(post);
+}
+
+export function getPostsByPillar(pillar: ServiceRoute, limit?: number): BlogPost[] {
+  const matched = blogPosts.filter((post) => getPostPillar(post) === pillar);
+  return typeof limit === "number" ? matched.slice(0, limit) : matched;
+}
+
+export function getRelatedPosts(slug: string, limit = 3): BlogPost[] {
+  const current = getPost(slug);
+  if (!current) return blogPosts.slice(0, limit);
+
+  const currentPillar = getPostPillar(current);
+  const currentTags = new Set(current.tags.map((tag) => tag.toLowerCase()));
+
+  return blogPosts
+    .filter((candidate) => candidate.slug !== slug)
+    .map((candidate) => {
+      const samePillar = getPostPillar(candidate) === currentPillar ? 3 : 0;
+      const sharedTags = candidate.tags.filter((tag) =>
+        currentTags.has(tag.toLowerCase()),
+      ).length;
+      return { candidate, score: samePillar + sharedTags };
+    })
+    .sort((a, b) => b.score - a.score || b.candidate.date.localeCompare(a.candidate.date))
+    .slice(0, limit)
+    .map((entry) => entry.candidate);
+}
+
+export function countWords(html: string): number {
+  const plain = html
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&[a-z#0-9]+;/gi, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!plain) return 0;
+  return plain.split(" ").length;
+}
+
+export function estimateReadingMinutes(html: string): number {
+  const words = countWords(html);
+  return Math.max(1, Math.round(words / 210));
 }
 
 export function getPostMetadata(slug: string): Metadata {
@@ -2293,6 +2422,7 @@ export function getPostMetadata(slug: string): Metadata {
       locale: "pl_PL",
       type: "article",
       publishedTime: post.date,
+      modifiedTime: post.updatedAt || post.date,
       tags: post.tags,
     },
     twitter: {

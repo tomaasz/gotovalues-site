@@ -545,6 +545,241 @@ h3 {
   margin-top: 0;
 }
 
+/* ── breadcrumbs, blog filters, GEO quick-answer, sources & local callout ── */
+.breadcrumbs {
+  margin: 0 0 18px;
+}
+
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.78rem;
+  color: var(--gv-ink-soft);
+}
+
+.breadcrumbs li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.breadcrumbs li + li::before {
+  content: "/";
+  color: var(--gv-ink-soft);
+}
+
+.breadcrumbs a {
+  color: var(--gv-sage-deep);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.breadcrumbs a:hover,
+.breadcrumbs a:focus-visible {
+  color: var(--gv-ink);
+}
+
+.blog-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 24px;
+}
+
+.blog-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: var(--gv-line) solid var(--gv-ink);
+  border-radius: var(--gv-radius);
+  background: var(--gv-paper);
+  color: var(--gv-ink);
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.blog-filter-btn:hover,
+.blog-filter-btn:focus-visible {
+  background: var(--gv-sage-wash);
+}
+
+.blog-filter-btn.is-active {
+  background: var(--gv-sage-deep);
+  border-color: var(--gv-sage-deep);
+  color: var(--gv-paper);
+}
+
+.blog-filter-count {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.76rem;
+  opacity: 0.85;
+}
+
+.blog-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.blog-card-read {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: var(--gv-ink-soft);
+}
+
+.blog-post-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-bottom: 12px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.8rem;
+  color: var(--gv-ink-soft);
+}
+
+.blog-post-meta-row .blog-post-date {
+  margin-bottom: 0;
+  font-size: inherit;
+}
+
+.blog-post-pillar-link {
+  color: var(--gv-sage-deep);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.blog-post-pillar-link:hover,
+.blog-post-pillar-link:focus-visible {
+  color: var(--gv-ink);
+}
+
+.blog-quick-answer {
+  margin: 0 0 28px;
+  padding: 18px 20px;
+  border: var(--gv-line-thin) solid var(--gv-ink);
+  border-left: 4px solid var(--gv-sage-deep);
+  background: var(--gv-sage-wash);
+}
+
+.blog-quick-answer-label {
+  margin: 0 0 6px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gv-sage-deep);
+}
+
+.blog-quick-answer p:last-child {
+  margin: 0;
+  color: var(--gv-ink);
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+.blog-sources {
+  margin-top: 32px;
+  padding-top: 22px;
+  border-top: var(--gv-line-thin) solid var(--gv-ink);
+}
+
+.blog-sources ul {
+  margin: 10px 0 0;
+  padding-left: 1.2rem;
+}
+
+.blog-sources li {
+  margin: 6px 0;
+}
+
+.blog-sources a {
+  color: var(--gv-sage-deep);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.blog-sources a:hover,
+.blog-sources a:focus-visible {
+  color: var(--gv-ink);
+}
+
+.blog-related-service {
+  margin-top: 32px;
+  padding: 22px 24px;
+  border: var(--gv-line) solid var(--gv-ink);
+  background: var(--gv-paper);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.blog-related-service h2 {
+  margin: 6px 0 6px;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  line-height: 1.15;
+}
+
+.blog-related-service p:last-child {
+  margin: 0;
+  color: var(--gv-ink-soft);
+}
+
+.blog-related-service-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.local-callout {
+  padding: clamp(20px, 3vw, 28px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: var(--gv-sage-wash);
+}
+
+.local-callout h2 {
+  margin: 6px 0 8px;
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  line-height: 1.15;
+}
+
+.local-callout p {
+  margin: 0;
+  max-width: 64ch;
+  color: var(--gv-ink-soft);
+}
+
+.blog-content ol {
+  margin: 0 0 16px;
+  padding-left: 1.4rem;
+}
+
+.blog-content code {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.9em;
+  padding: 1px 5px;
+  border: var(--gv-line-thin) solid var(--gv-line);
+  background: var(--gv-paper);
+}
+
 /* ── kalkulator ROI ─────────────────────────────────────────────────────── */
 .roi-calc {
   display: grid;
