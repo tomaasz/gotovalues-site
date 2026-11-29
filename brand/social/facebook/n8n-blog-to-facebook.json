@@ -1,0 +1,110 @@
+{
+  "name": "gotovalues — Blog RSS to Facebook Page",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "schedule-trigger",
+      "name": "Co godzinę sprawdź bloga",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://gotovalues.com/feed.xml"
+      },
+      "id": "rss-read",
+      "name": "Pobierz RSS gotovalues",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.1,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Deduplikacja wpisów w pamięci statycznej workflow n8n.\n// Pierwsze uruchomienie zapisuje obecne linki bez publikowania archiwum\n// (żeby nie wrzucić 15 starych artykułów naraz).\nconst staticData = $getWorkflowStaticData('global');\nconst items = $input.all();\n\nif (!Array.isArray(staticData.seenLinks)) {\n  staticData.seenLinks = items\n    .map((item) => item.json.link)\n    .filter(Boolean);\n  return [];\n}\n\nconst seen = new Set(staticData.seenLinks);\nconst freshItems = [];\n\nfor (const item of items) {\n  const link = item.json.link;\n  if (!link || seen.has(link)) continue;\n\n  const title = (item.json.title || '').trim();\n  const description = (item.json.contentSnippet || item.json.content || '').trim();\n  const categories = Array.isArray(item.json.categories)\n    ? item.json.categories\n        .slice(0, 3)\n        .map((tag) => '#' + String(tag).toLowerCase().replace(/[^a-ząćęłńóśźż0-9]+/gi, ''))\n        .filter((tag) => tag.length > 1)\n        .join(' ')\n    : '';\n\n  const lines = [\n    `Nowy wpis na blogu gotovalues: ${title}`,\n    '',\n    description,\n    '',\n    `Czytaj całość: ${link}`,\n  ];\n  if (categories) {\n    lines.push('', categories);\n  }\n\n  freshItems.push({\n    json: {\n      link,\n      title,\n      message: lines.join('\\n'),\n    },\n  });\n\n  seen.add(link);\n}\n\nstaticData.seenLinks = Array.from(seen).slice(-100);\nreturn freshItems;"
+      },
+      "id": "dedupe-and-format",
+      "name": "Odfiltruj nowe wpisy i ułóż post",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [720, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v22.0/YOUR_FACEBOOK_PAGE_ID/feed",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "message",
+              "value": "={{ $json.message }}"
+            },
+            {
+              "name": "link",
+              "value": "={{ $json.link }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "facebook-publish",
+      "name": "Opublikuj na facebook.com/gotovalues",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1000, 300],
+      "notes": "1. Zamień YOUR_FACEBOOK_PAGE_ID na ID strony gotovalues.\n2. Podłącz poświadczenie HTTP Header Auth: Header Name = Authorization, Value = Bearer <PAGE_ACCESS_TOKEN>.\n3. Facebook sam pobierze kartę graficzną 1200x630 (og:image) z linku wpisu."
+    }
+  ],
+  "connections": {
+    "Co godzinę sprawdź bloga": {
+      "main": [
+        [
+          {
+            "node": "Pobierz RSS gotovalues",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pobierz RSS gotovalues": {
+      "main": [
+        [
+          {
+            "node": "Odfiltruj nowe wpisy i ułóż post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Odfiltruj nowe wpisy i ułóż post": {
+      "main": [
+        [
+          {
+            "node": "Opublikuj na facebook.com/gotovalues",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

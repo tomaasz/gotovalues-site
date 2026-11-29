@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { brandName } from "@/content/site";
+import { brandName, socialLinks } from "@/content/site";
 import { CookieSettingsButton } from "@/components/cookie-settings-button";
 
 export function Footer() {
@@ -19,6 +19,14 @@ export function Footer() {
           <Link href="/wsparcie-it">Wsparcie IT</Link>
           <Link href="/jak-pracuje">Jak pracuję</Link>
           <Link href="/blog">Blog</Link>
+          <a
+            href={socialLinks.facebook}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Facebook ↗
+          </a>
+          <a href={socialLinks.rss}>RSS</a>
           <Link href="/polityka-prywatnosci">Polityka prywatności</Link>
           <CookieSettingsButton />
           <a href="mailto:kontakt@gotovalues.com">kontakt@gotovalues.com</a>

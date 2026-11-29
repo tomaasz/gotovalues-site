@@ -1,5 +1,11 @@
 export const brandName = "gotovalues";
 
+export const socialLinks = {
+  facebook: "https://www.facebook.com/gotovalues",
+  github: "https://github.com/gotovalues",
+  rss: "/feed.xml",
+} as const;
+
 export type ServiceRoute =
   | "/automatyzacja"
   | "/dane-i-analityka"

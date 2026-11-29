@@ -4,6 +4,7 @@ import Script from "next/script";
 import { notFound } from "next/navigation";
 
 import { blogPosts, getPost, getPostMetadata } from "@/content/blog";
+import { BlogShareBar } from "@/components/blog-share-bar";
 import { SiteHeader } from "@/components/site-header";
 import { escapeMap } from "@/lib/utils";
 
@@ -32,12 +33,15 @@ export default async function BlogPostPage({
     notFound();
   }
 
+  const postUrl = `https://gotovalues.com/blog/${post.slug}`;
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: post.title,
     description: post.description,
     datePublished: post.date,
+    image: `${postUrl}/opengraph-image`,
     author: {
       "@type": "Organization",
       name: "gotovalues",
@@ -48,10 +52,10 @@ export default async function BlogPostPage({
       name: "gotovalues",
       url: "https://gotovalues.com",
     },
-    url: `https://gotovalues.com/blog/${post.slug}`,
+    url: postUrl,
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `https://gotovalues.com/blog/${post.slug}`,
+      "@id": postUrl,
     },
     keywords: post.tags.join(", "),
     inLanguage: "pl",
@@ -96,6 +100,8 @@ export default async function BlogPostPage({
           className="blog-content"
           dangerouslySetInnerHTML={{ __html: post.body }}
         />
+
+        <BlogShareBar slug={post.slug} title={post.title} url={postUrl} />
       </article>
     </main>
   );
