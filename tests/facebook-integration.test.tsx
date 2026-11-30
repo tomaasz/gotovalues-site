@@ -1,7 +1,7 @@
 import "global-jsdom/register";
 
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { afterEach, describe, test } from "node:test";
 import React from "react";
 import { cleanup, render } from "@testing-library/react";
@@ -151,6 +151,35 @@ describe("Blog and Facebook integration", () => {
     assert.match(localPosts, /gotovalues\.com/);
     assert.equal(
       /zabrodzi|gołaszew|golaszew|600\s*468\s*473|cavi\.gotova|akta\.gotova/i.test(localPosts),
+      false,
+    );
+  });
+
+  test("Multiplatform social kit (LinkedIn, Instagram, TikTok) ships assets and privacy-safe copy", () => {
+    const requiredAssets = [
+      "linkedin-banner-2256x382.png",
+      "linkedin-logo-dark-800x800.png",
+      "linkedin-logo-light-800x800.png",
+      "instagram-avatar-dark-1080x1080.png",
+      "tiktok-avatar-dark-1080x1080.png",
+    ];
+    for (const file of requiredAssets) {
+      assert.equal(
+        existsSync(new URL(`../brand/social/multiplatform/${file}`, import.meta.url)),
+        true,
+        `Missing multiplatform asset: ${file}`,
+      );
+    }
+
+    const guide = readFileSync(
+      new URL("../brand/social/multiplatform/README.md", import.meta.url),
+      "utf-8",
+    );
+    assert.match(guide, /linkedin\.com\/company\/gotovalues/);
+    assert.match(guide, /instagram_content_publish/);
+    assert.match(guide, /powiat wyszkowski i wołomiński/i);
+    assert.equal(
+      /zabrodzi|gołaszew|golaszew|600\s*468\s*473|cavi\.gotova|akta\.gotova/i.test(guide),
       false,
     );
   });
