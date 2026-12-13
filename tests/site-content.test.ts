@@ -47,10 +47,28 @@ describe("site content", () => {
   });
 
   test("keeps homepage CTA, H1-C, and audience paths without unverified absolutes", () => {
-    assert.equal(siteContent.brand.cta.primary.label, "Opisz swój temat");
-    assert.equal(siteContent.brand.headline, "Automatyzacja, aplikacje, dane i wsparcie IT.");
+    assert.equal(siteContent.brand.cta.primary.label, "Umów diagnozę");
+    assert.equal(siteContent.brand.cta.secondary.label, "Zobacz pakiety");
+    assert.equal(siteContent.brand.headline, "Aplikacja na miarę w dni, nie miesiące");
     assert.equal(siteContent.brand.audiencePaths.length, 2);
     assert.equal(/od ręki|24h/i.test(JSON.stringify(siteContent.brand)), false);
+  });
+
+  test("defines accepted packages with prices and no fabricated proof", () => {
+    assert.deepEqual(
+      siteContent.packages.items.map((item) => [item.name, item.price]),
+      [
+        ["Diagnoza i prototyp", "cena ustalana przed startem"],
+        ["Narzędzie wewnętrzne", "wycena po diagnozie"],
+        ["Aplikacja z automatyzacją i AI", "wycena po diagnozie"],
+        ["Ratunek po vibe codingu", "audyt — wycena po rozmowie"],
+        ["Opieka miesięczna", "wycena indywidualna"],
+      ],
+    );
+    const packagesText = JSON.stringify(siteContent.packages);
+    assert.equal(/24\/7|faktur.*VAT|gołaszew|golaszew|600\s*468\s*473/i.test(packagesText.replace("bez dyżuru 24/7", "")), false);
+    assert.match(siteContent.toolCategories.intro, /ilustracyjny/);
+    assert.equal(/Cavi|Akta/.test(JSON.stringify(siteContent.toolCategories)), false);
   });
 
   test("defines complete service landing content for all four service pages", () => {

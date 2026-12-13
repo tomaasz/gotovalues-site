@@ -239,8 +239,8 @@ const legacyBlogPosts: BlogPost[] = [
 <p>
   Konkretny przykład, jaki widuję: proces przepisywania zamówień z maili do
   systemu &mdash; 200 zamówień miesięcznie, 4 minuty na każde, to ponad 13
-  godzin pracy. Przy realnym koszcie pracy to kilkaset do ponad tysiąca złotych
-  miesięcznie, plus błędy, których nikt nie wlicza, dopóki nie wyląduje zły
+  godzin pracy miesięcznie &mdash; i to tylko sam czas, bez błędów, których
+  nikt nie wlicza, dopóki nie wyląduje zły
   towar u klienta. Automat, który czyta maile i wpisuje dane sam, zwraca się
   zwykle w kilka miesięcy. To rachunek, który warto zrobić zanim zlecisz
   wdrożenie &mdash; i którego brak jest najczęstszą przyczyną rozczarowań.
@@ -549,8 +549,8 @@ const legacyBlogPosts: BlogPost[] = [
   Potrzebuje przestać tracić dwie godziny dziennie na przeklejanie danych
   z maili do arkusza. Automatyzacja procesów z AI brzmi poważnie, ale start
   jest banalny &mdash; wybierasz jeden wąski, nudny proces i go upraszczasz.
-  Poniżej pokazuję, jak to zrobić krok po kroku, bez budżetu na wdrożenie
-  za 200 tysięcy i bez ryzyka, że zatrzymasz firmę.
+  Poniżej pokazuję, jak to zrobić krok po kroku, bez wielkiego budżetu na wdrożenie
+  i bez ryzyka, że zatrzymasz firmę.
 </p>
 
 <h2>Najpierw zrozum, czym AI różni się od zwykłej automatyzacji</h2>
@@ -672,7 +672,7 @@ const legacyBlogPosts: BlogPost[] = [
   {
     slug: "dashboardy-analityczne-dla-firm-przewodnik",
     title: "Dashboardy analityczne dla firm — kompletny przewodnik po danych, które naprawdę pomagają",
-    description: "Dashboardy analityczne dla firm: rodzaje, jakie dane śledzić, integracja z ERP/CRM, kiedy real-time, widełki kosztów i jak analityka ujawnia ukryte koszty.",
+    description: "Dashboardy analityczne dla firm: rodzaje, jakie dane śledzić, integracja z ERP/CRM, kiedy real-time, od czego zależy koszt i jak analityka ujawnia ukryte koszty.",
     date: "2026-06-14",
     tags: ["Dashboardy", "Analityka", "Procesy"],
     body: `<p>
@@ -882,32 +882,32 @@ const legacyBlogPosts: BlogPost[] = [
   najtańsze, co działa, najpierw.
 </p>
 
-<h2>Ile to kosztuje &mdash; realne widełki</h2>
+<h2>Od czego zależy koszt dashboardu</h2>
 
 <p>
   Koszt dashboardu zależy głównie od dwóch rzeczy: ile jest źródeł danych i jak
   bardzo trzeba je posprzątać przed pokazaniem. Sama wizualizacja to zwykle
-  najmniejsza część pracy. Poniżej orientacyjne widełki dla polskiego rynku MŚP,
-  żeby było od czego zacząć rozmowę.
+  najmniejsza część pracy. Poniżej trzy typowe scenariusze, od najprostszego
+  do najbardziej złożonego.
 </p>
 
 <ul>
   <li><strong>Konfiguracja gotowego BI</strong> (Power BI / Looker Studio na
-  jednym, czystym źródle) &mdash; zwykle kilka tysięcy złotych. Najszybszy zwrot,
-  jeśli dane są w porządku.</li>
+  jednym, czystym źródle) &mdash; najszybszy i najtańszy start, jeśli dane
+  są w porządku.</li>
   <li><strong>Dashboard na kilku źródłach z automatycznym zasilaniem</strong>
-  (np. ERP + CRM + arkusz, integracja i czyszczenie danych) &mdash; rząd
-  kilkunastu do kilkudziesięciu tysięcy złotych, zależnie od liczby integracji.</li>
+  (np. ERP + CRM + arkusz, integracja i czyszczenie danych) &mdash; koszt
+  rośnie głównie wraz z liczbą integracji i bałaganem w danych.</li>
   <li><strong>Dedykowany dashboard w aplikacji</strong> (własna logika, role,
-  dane na żywo, dla wielu działów) &mdash; od kilkudziesięciu tysięcy w górę,
-  to już projekt aplikacyjny.</li>
+  dane na żywo, dla wielu działów) &mdash; to już projekt aplikacyjny
+  i odpowiednio większy budżet.</li>
   <li><strong>Utrzymanie</strong> &mdash; warto z góry założyć budżet na
   zmiany, bo źródła danych i potrzeby ewoluują; to zwykle niewielki, ale stały
   koszt.</li>
 </ul>
 
 <p>
-  To są przedziały, nie wyceny &mdash; każdy projekt jest inny. Zanim cokolwiek
+  Konkretny koszt zależy od zakresu &mdash; każdy projekt jest inny. Zanim cokolwiek
   zaczniemy, najpierw szacujemy, czy w ogóle się to zwróci. Do wstępnej oceny warto policzyć prosty bilans: jeśli dashboard
   oszczędza dwa dni pracy miesięcznie i pozwala wcześniej wyłapać jeden
   kosztowny błąd, zwrot bywa szybki. Jeśli nie &mdash; powiem to wprost i nie
@@ -1358,10 +1358,10 @@ const legacyBlogPosts: BlogPost[] = [
 <p>n8n jest open-source i można go hostować u siebie. To zmienia ekonomię: przy dużych wolumenach płacisz za serwer, a nie za każde wykonanie. Pozwala wstawiać kod inline, więc logikę robisz praktycznie dowolną. <strong>Słaba strona:</strong> próg wejścia. Ktoś musi to postawić, utrzymać i ogarnąć aktualizacje. Dla firmy bez zaplecza technicznego &bdquo;darmowy&rdquo; n8n potrafi okazać się droższy w godzinach niż płatny Make.</p>
 
 <h2>Pułapka cenowa: dlaczego &bdquo;tanie&rdquo; no-code drożeje przy skali</h2>
-<p>To najczęstsze zaskoczenie u moich klientów. Model per-operacja wygląda świetnie na starcie: kilkadziesiąt złotych miesięcznie. Ale jeden przepływ z 6 krokami to 6 operacji na jedno zdarzenie. Przy 5000 zdarzeń miesięcznie to już 30&nbsp;000 operacji &ndash; i nagle jesteś w wyższym, droższym planie.</p>
+<p>To najczęstsze zaskoczenie u moich klientów. Model per-operacja wygląda świetnie na starcie: niski miesięczny rachunek. Ale jeden przepływ z 6 krokami to 6 operacji na jedno zdarzenie. Przy 5000 zdarzeń miesięcznie to już 30&nbsp;000 operacji &ndash; i nagle jesteś w wyższym, droższym planie.</p>
 <ul>
 <li><strong>Policz operacje, nie zdarzenia.</strong> Pomnóż liczbę kroków przez przewidywany wolumen, zanim wybierzesz plan.</li>
-<li><strong>Sprawdź próg, przy którym custom się zwraca.</strong> Gdy miesięczny rachunek za no-code przekracza ok. 500&ndash;800&nbsp;zł i nadal rośnie i rośnie, warto policzyć alternatywę na realnym wolumenie operacji.</li>
+<li><strong>Sprawdź próg, przy którym custom się zwraca.</strong> Gdy miesięczny rachunek za no-code rośnie wraz z wolumenem i zaczyna boleć, warto policzyć alternatywę na realnej liczbie operacji.</li>
 <li><strong>Dolicz ukryte koszty.</strong> Czas na obchodzenie ograniczeń narzędzia też kosztuje.</li>
 </ul>
 
@@ -1499,7 +1499,7 @@ const legacyBlogPosts: BlogPost[] = [
     description: "AI dla firm bez hype: co realnie potrafi dziś, jak zbudować strategię, koszty wdrożenia, AI vs automatyzacja, checklist gotowości i przegląd narzędzi.",
     date: "2026-06-07",
     tags: ["AI dla firm", "Wdrożenia", "Strategia"],
-    body: `<p>Przez ostatni rok rozmawiałem z kilkudziesięcioma właścicielami małych i średnich firm w Polsce o sztucznej inteligencji. Powtarzał się ten sam schemat: ktoś przeczytał o &bdquo;przełomie&rdquo;, zobaczył ofertę na kilkadziesiąt tysięcy złotych za &bdquo;AI Design Sprint&rdquo; albo &bdquo;AI MVP&rdquo;, i utknął &mdash; bo nie wiedział, czy to mu się w ogóle opłaci. Ten przewodnik jest po to, żeby odpowiedzieć na to pytanie uczciwie. Nie sprzedaję tu wizji. Pokazuję, co AI realnie robi w firmie MŚP dziś, ile to kosztuje, kiedy lepiej sięgnąć po zwykłą automatyzację, i jak sprawdzić, czy Twoja firma jest gotowa.</p>
+    body: `<p>Przez ostatni rok rozmawiałem z kilkudziesięcioma właścicielami małych i średnich firm w Polsce o sztucznej inteligencji. Powtarzał się ten sam schemat: ktoś przeczytał o &bdquo;przełomie&rdquo;, zobaczył drogą ofertę na &bdquo;AI Design Sprint&rdquo; albo &bdquo;AI MVP&rdquo;, i utknął &mdash; bo nie wiedział, czy to mu się w ogóle opłaci. Ten przewodnik jest po to, żeby odpowiedzieć na to pytanie uczciwie. Nie sprzedaję tu wizji. Pokazuję, co AI realnie robi w firmie MŚP dziś, ile to kosztuje, kiedy lepiej sięgnąć po zwykłą automatyzację, i jak sprawdzić, czy Twoja firma jest gotowa.</p>
 
 <p>Zastrzeżenie na wstępie: prowadzę boutique konsulting, który wdraża dedykowane aplikacje webowe, AI i automatyzację dla MŚP. Mam więc interes w tym, żebyś coś u mnie zamówił. Dlatego od razu mówię, jak pracuję &mdash; <strong>najpierw sprawdzam, czy prostsza automatyzacja albo gotowiec wystarczy, a AI dokładam tam, gdzie realnie zarabia</strong>. Jeśli ten tekst przekona Cię, że na razie AI Ci się nie opłaca, uznam go za udany.</p>
 
@@ -1542,13 +1542,13 @@ const legacyBlogPosts: BlogPost[] = [
 
 <h2>Jak zbudować strategię AI w firmie</h2>
 
-<p>&bdquo;Strategia AI&rdquo; brzmi jak coś, za co duże studio policzy Ci pięciocyfrową kwotę. W praktyce dla MŚP da się ją sprowadzić do czterech kroków, które możesz przejść samodzielnie, zanim z kimkolwiek podpiszesz umowę.</p>
+<p>&bdquo;Strategia AI&rdquo; brzmi jak coś, za co duże studio policzy Ci duże pieniądze. W praktyce dla MŚP da się ją sprowadzić do czterech kroków, które możesz przejść samodzielnie, zanim z kimkolwiek podpiszesz umowę.</p>
 
 <h3>1. Znajdź proces, który boli i jest powtarzalny</h3>
 <p>Nie pytaj &bdquo;gdzie wykorzystam AI&rdquo;. Pytaj &bdquo;co w mojej firmie zjada najwięcej godzin na zadaniach, które się powtarzają&rdquo;. Najlepsi kandydaci to procesy wykonywane codziennie lub kilka razy dziennie, przez kilka osób, na danych z zewnątrz (maile, dokumenty, formularze).</p>
 
 <h3>2. Policz, ile ten proces kosztuje dziś</h3>
-<p>Liczba godzin miesięcznie razy koszt godziny pracownika. To Twoja linia bazowa. Bez niej nie da się ocenić, czy wdrożenie się opłaca &mdash; a większość &bdquo;strategii AI&rdquo; pomija ten krok, bo wtedy trudniej sprzedać drogi projekt. Wystarczy prosty arkusz, który zamienia te godziny i koszt błędów na konkretne złotówki.</p>
+<p>Liczba godzin miesięcznie razy koszt godziny pracownika. To Twoja linia bazowa. Bez niej nie da się ocenić, czy wdrożenie się opłaca &mdash; a większość &bdquo;strategii AI&rdquo; pomija ten krok, bo wtedy trudniej sprzedać drogi projekt. Wystarczy prosty arkusz, który zamienia te godziny i koszt błędów na konkretny koszt miesięczny.</p>
 
 <h3>3. Zacznij od jednego, wąsko zdefiniowanego pilota</h3>
 <p>Jeden proces, jeden zespół, jasno określony sukces (&bdquo;skrócimy czas obsługi faktury z 8 do 2 minut&rdquo;). Pilot, który trwa tygodnie, nie miesiące. Jeśli ktoś proponuje Ci wielomiesięczny &bdquo;program transformacji AI&rdquo; na start &mdash; to droga przez najgrubszy las.</p>
@@ -1577,16 +1577,16 @@ const legacyBlogPosts: BlogPost[] = [
 
 <h2>Ile kosztuje wdrożenie AI w firmie</h2>
 
-<p>Tu zaczyna się rozjazd między tym, co słyszysz na rynku, a tym, co naprawdę jest potrzebne. Średnie studia (tzw. Tier 2) potrafią sprzedać MŚP &bdquo;AI Design Sprint&rdquo; albo &bdquo;AI MVP&rdquo; za kilkadziesiąt tysięcy złotych, do tego sugerując zbudowanie wewnętrznego zespołu albo długi, otwarty projekt. Dla dużej korporacji to ma sens. Dla firmy na 30 osób &mdash; rzadko.</p>
+<p>Tu zaczyna się rozjazd między tym, co słyszysz na rynku, a tym, co naprawdę jest potrzebne. Średnie studia (tzw. Tier 2) potrafią sprzedać MŚP &bdquo;AI Design Sprint&rdquo; albo &bdquo;AI MVP&rdquo; za duże pieniądze, do tego sugerując zbudowanie wewnętrznego zespołu albo długi, otwarty projekt. Dla dużej korporacji to ma sens. Dla firmy na 30 osób &mdash; rzadko.</p>
 
 <p>Realne składowe kosztu wdrożenia AI w MŚP wyglądają tak:</p>
 <ul>
 <li><strong>Koszt wytworzenia</strong> &mdash; zaprojektowanie i wpięcie rozwiązania w Twój proces. Przy gotowym rozwiązaniu dopasowanym do firmy to jest ułamek kosztu projektu &bdquo;od zera&rdquo;.</li>
-<li><strong>Koszt użycia modeli AI</strong> &mdash; opłaty za zapytania do modelu, zwykle liczone w groszach za operację. Dla typowego MŚP to kwoty rzędu kilkudziesięciu do kilkuset złotych miesięcznie, zależnie od wolumenu.</li>
+<li><strong>Koszt użycia modeli AI</strong> &mdash; opłaty za zapytania do modelu, zwykle liczone w groszach za operację. Dla typowego MŚP to zwykle niewielka pozycja w budżecie, zależna od wolumenu.</li>
 <li><strong>Utrzymanie</strong> &mdash; drobne poprawki, monitoring jakości, aktualizacje.</li>
 </ul>
 
-<p>Moje pozycjonowanie jest tu świadomie inne niż drogich studiów: <strong>oferuję gotowe rozwiązanie dopasowane do firmy, za niższy koszt, bez konieczności budowania własnego zespołu i bez wymiany środowiska</strong>. Nie musisz zmieniać ERP, CRM ani sposobu pracy ludzi &mdash; AI dokłada się do tego, co już masz. Zanim zapłacisz pięciocyfrową kwotę za &bdquo;sprint&rdquo;, policz na swoich danych, ile czasu i pieniędzy faktycznie odzyskasz &mdash; to zweryfikuje każdą ofertę, także moją.</p>
+<p>Moje pozycjonowanie jest tu świadomie inne niż drogich studiów: <strong>oferuję gotowe rozwiązanie dopasowane do firmy, za niższy koszt, bez konieczności budowania własnego zespołu i bez wymiany środowiska</strong>. Nie musisz zmieniać ERP, CRM ani sposobu pracy ludzi &mdash; AI dokłada się do tego, co już masz. Zanim zapłacisz dużą kwotę za &bdquo;sprint&rdquo;, policz na swoich danych, ile czasu i pieniędzy faktycznie odzyskasz &mdash; to zweryfikuje każdą ofertę, także moją.</p>
 
 <h2>Checklist gotowości do wdrożenia AI</h2>
 
@@ -1617,7 +1617,7 @@ const legacyBlogPosts: BlogPost[] = [
 
 <h2>Podsumowanie &mdash; jak zacząć rozsądnie</h2>
 
-<p>Jeśli mam zostawić Cię z jedną myślą, to tą: AI dla firm to dziś nie wybór &bdquo;robimy wielką transformację albo nic&rdquo;. To pojedyncze, dobrze policzone usprawnienia, dokładane do procesów, które już masz, tam gdzie dane są w bałaganie i ludzie tracą godziny. Reszta &mdash; to marketing, który ktoś próbuje Ci sprzedać za pięciocyfrową kwotę.</p>
+<p>Jeśli mam zostawić Cię z jedną myślą, to tą: AI dla firm to dziś nie wybór &bdquo;robimy wielką transformację albo nic&rdquo;. To pojedyncze, dobrze policzone usprawnienia, dokładane do procesów, które już masz, tam gdzie dane są w bałaganie i ludzie tracą godziny. Reszta &mdash; to marketing, który ktoś próbuje Ci drogo sprzedać.</p>
 
 <p>Praktyczna ścieżka jest krótka: wybierz jeden bolesny, powtarzalny proces, policz jego koszt, zrób wąski pilot, zmierz efekt. Jeśli liczby się zgadzają &mdash; skalujesz. Jeśli nie &mdash; nic nie tracisz, bo nie wziąłeś na siebie wielkiego projektu.</p>
 
@@ -1710,7 +1710,7 @@ const legacyBlogPosts: BlogPost[] = [
 <li><strong>Tam, gdzie wystarczy zwykła reguła.</strong> Jeśli zadanie da się opisać jako &bdquo;jeśli pole X, to zrób Y&rdquo;, nie potrzebujesz modelu &ndash; potrzebujesz prostej automatyzacji. Będzie tańsza, szybsza i przewidywalna.</li>
 <li><strong>Procesy o zerowej tolerancji na błąd bez kontroli człowieka.</strong> Przelewy, korekty księgowe, decyzje prawne &ndash; AI może przygotować, ale nie zatwierdzać.</li>
 <li><strong>Gdy nie masz danych.</strong> Personalizacja czy prognozy bez historii to wróżenie z fusów.</li>
-<li><strong>Wdrożenie &bdquo;bo konkurencja ma&rdquo;.</strong> Jeśli nie umiesz wskazać godzin lub złotówek, które zaoszczędzisz &ndash; to jeszcze nie czas.</li>
+<li><strong>Wdrożenie &bdquo;bo konkurencja ma&rdquo;.</strong> Jeśli nie umiesz wskazać czasu lub pieniędzy, które zaoszczędzisz &ndash; to jeszcze nie czas.</li>
 </ul>
 
 <h3>Od czego zacząć &ndash; praktycznie</h3>
@@ -1918,12 +1918,12 @@ const legacyBlogPosts: BlogPost[] = [
   {
     slug: "aplikacje-webowe-dla-firm-przewodnik",
     title: "Aplikacje webowe dla firm: kiedy warto, ile kosztuje i jak nie przepłacić",
-    description: "Aplikacje webowe dla firm — kiedy Excel nie wystarcza, build vs buy, podejście MVP, widełki kosztów i integracja bez wymiany istniejących systemów.",
+    description: "Aplikacje webowe dla firm — kiedy Excel nie wystarcza, build vs buy, podejście MVP, od czego zależy koszt i integracja bez wymiany istniejących systemów.",
     date: "2026-06-04",
     tags: ["Aplikacje webowe", "Procesy", "MŚP"],
-    body: `<p>W większości firm, z którymi pracuję, nie zaczyna się od pytania &bdquo;potrzebujemy aplikacji&rdquo;. Zaczyna się od konkretnego bólu: arkusz, który ma piętnaście zakładek i nikt nie wie, która jest aktualna; raport robiony ręcznie co poniedziałek przez dwie godziny; cztery osoby wpisujące te same dane do czterech różnych miejsc. Dopiero później pojawia się myśl, że może da się to zrobić inaczej. Ten przewodnik ma pomóc Ci ocenić, kiedy dedykowana aplikacja webowa rzeczywiście ma sens, a kiedy to przerost formy &mdash; i jak podejść do tematu tak, żeby nie wydać 80 tysięcy na coś, co miało kosztować 20.</p>
+    body: `<p>W większości firm, z którymi pracuję, nie zaczyna się od pytania &bdquo;potrzebujemy aplikacji&rdquo;. Zaczyna się od konkretnego bólu: arkusz, który ma piętnaście zakładek i nikt nie wie, która jest aktualna; raport robiony ręcznie co poniedziałek przez dwie godziny; cztery osoby wpisujące te same dane do czterech różnych miejsc. Dopiero później pojawia się myśl, że może da się to zrobić inaczej. Ten przewodnik ma pomóc Ci ocenić, kiedy dedykowana aplikacja webowa rzeczywiście ma sens, a kiedy to przerost formy &mdash; i jak podejść do tematu tak, żeby nie przepłacić za coś, co dało się zrobić prościej.</p>
 
-<p>Od razu zaznaczę swoje podejście, bo różni mnie ono od typowego software house&rsquo;u: <strong>najpierw sprawdzam, czy gotowe narzędzie rozwiąże Twój problem. Custom buduję tylko wtedy, gdy to naprawdę konieczne.</strong> Jeśli istnieje gotowiec za 200 zł miesięcznie, który załatwi sprawę, powiem Ci o tym &mdash; nawet jeśli oznacza to, że nie wystawię Ci faktury za projekt.</p>
+<p>Od razu zaznaczę swoje podejście, bo różni mnie ono od typowego software house&rsquo;u: <strong>najpierw sprawdzam, czy gotowe narzędzie rozwiąże Twój problem. Custom buduję tylko wtedy, gdy to naprawdę konieczne.</strong> Jeśli istnieje niedrogi gotowiec w abonamencie, który załatwi sprawę, powiem Ci o tym &mdash; nawet jeśli oznacza to, że nie wystawię Ci faktury za projekt.</p>
 
 <h2>Kiedy Excel albo gotowiec przestaje wystarczać</h2>
 
@@ -1998,19 +1998,19 @@ const legacyBlogPosts: BlogPost[] = [
 
 <p>Do tego dochodzi <strong>hosting</strong> &mdash; gdzie aplikacja działa. Dla MŚP zwykle wystarczy dobrze dobrana chmura, gdzie płacisz za realne użycie i nie utrzymujesz własnego serwera. Najważniejsza rzecz, którą chcę tu przekazać: dobierany stack ma być adekwatny do skali. Aplikacja dla dziesięcioosobowej firmy nie potrzebuje architektury rozpisanej pod milion użytkowników &mdash; to tylko podnosi koszt i czas. Jeśli ktoś proponuje Ci ciężki, modny stack do prostego narzędzia, to znak ostrzegawczy.</p>
 
-<h2>Ile to kosztuje &mdash; realne widełki</h2>
+<h2>Od czego zależy koszt dashboardu</h2>
 
-<p>Najczęstsze pytanie i najtrudniejsza odpowiedź, bo zakres bywa wszystkim. Poniżej orientacyjne widełki dla typowych projektów MŚP. Pełną rozpiskę z czynnikami wpływającymi na cenę opisałem w tekście <a href="/blog/ile-kosztuje-aplikacja-webowa-dla-firmy">ile kosztuje aplikacja webowa</a>.</p>
+<p>Najczęstsze pytanie i najtrudniejsza odpowiedź, bo zakres bywa wszystkim, a koszt zależy od zakresu. Poniżej typowe projekty MŚP i orientacyjny czas realizacji. Pełną rozpiskę z czynnikami wpływającymi na cenę opisałem w tekście <a href="/blog/ile-kosztuje-aplikacja-webowa-dla-firmy">ile kosztuje aplikacja webowa</a>.</p>
 
 <table>
-<tr><th>Typ projektu</th><th>Orientacyjny koszt</th><th>Czas</th></tr>
-<tr><td>Małe narzędzie / MVP jednej funkcji</td><td>8&nbsp;000 &ndash; 20&nbsp;000 zł</td><td>3&ndash;6 tyg.</td></tr>
-<tr><td>Dashboard spinający kilka źródeł</td><td>15&nbsp;000 &ndash; 40&nbsp;000 zł</td><td>4&ndash;8 tyg.</td></tr>
-<tr><td>Mini-CRM / panel operacyjny</td><td>25&nbsp;000 &ndash; 70&nbsp;000 zł</td><td>2&ndash;4 mies.</td></tr>
-<tr><td>Portal klienta z integracjami</td><td>30&nbsp;000 &ndash; 90&nbsp;000 zł</td><td>2&ndash;5 mies.</td></tr>
+<tr><th>Typ projektu</th><th>Czas</th></tr>
+<tr><td>Małe narzędzie / MVP jednej funkcji</td><td>3&ndash;6 tyg.</td></tr>
+<tr><td>Dashboard spinający kilka źródeł</td><td>4&ndash;8 tyg.</td></tr>
+<tr><td>Mini-CRM / panel operacyjny</td><td>2&ndash;4 mies.</td></tr>
+<tr><td>Portal klienta z integracjami</td><td>2&ndash;5 mies.</td></tr>
 </table>
 
-<p>To widełki, nie cennik &mdash; konkretną wycenę da się podać dopiero po rozmowie o zakresie. Dwie rzeczy, które najmocniej ruszają cenę: liczba integracji z innymi systemami oraz to, jak nietypowa jest logika biznesowa. Warto też pamiętać o koszcie utrzymania: hosting, drobne poprawki i rozwój to zwykle kilkaset do paru tysięcy złotych miesięcznie, zależnie od skali. Aplikacja to nie zakup jednorazowy, tylko narzędzie, które żyje razem z firmą.</p>
+<p>Konkretny koszt zależy od zakresu, więc wycenę da się podać dopiero po rozmowie o procesie. Dwie rzeczy, które najmocniej ruszają cenę: liczba integracji z innymi systemami oraz to, jak nietypowa jest logika biznesowa. Warto też pamiętać o koszcie utrzymania: hosting, drobne poprawki i rozwój to stała pozycja w budżecie, zależna od skali. Aplikacja to nie zakup jednorazowy, tylko narzędzie, które żyje razem z firmą.</p>
 
 <h2>Integracja z istniejącymi systemami &mdash; bez wymiany środowiska</h2>
 
@@ -2066,7 +2066,7 @@ const legacyBlogPosts: BlogPost[] = [
 <p>Domyślnie zaczynam właśnie tutaj. Gotowiec jest racjonalnym wyborem, gdy spełniasz większość z poniższych:</p>
 <ul>
 <li><strong>Twój proces jest standardowy.</strong> Fakturowanie, prosty CRM, podpisy elektroniczne, helpdesk &mdash; tysiące firm robi to tak samo. Nie ma sensu wymyślać koła na nowo.</li>
-<li><strong>Budżet jest ograniczony.</strong> 80&ndash;300 zł/mc za narzędzie to inny rząd wielkości niż kilkadziesiąt tysięcy za dedykowaną aplikację.</li>
+<li><strong>Budżet jest ograniczony.</strong> Miesięczny abonament za narzędzie to inny rząd wielkości niż jednorazowy koszt dedykowanej aplikacji.</li>
 <li><strong>Potrzebujesz tego &bdquo;na wczoraj&rdquo;.</strong> Gotowiec wdrażasz w dni, nie w miesiące.</li>
 <li><strong>Skala jest mała.</strong> Kilku użytkowników, kilkaset rekordów &mdash; koszt licencji jest pomijalny.</li>
 <li><strong>Nie szukasz tu przewagi konkurencyjnej.</strong> Jeśli proces nie wyróżnia Cię na rynku, nie ma czego &bdquo;ukastomować&rdquo;.</li>
@@ -2078,7 +2078,7 @@ const legacyBlogPosts: BlogPost[] = [
 <ul>
 <li><strong>Proces jest specyficzny dla Twojej firmy</strong> i stanowi realną przewagę &mdash; np. autorski sposób wyceny, planowania produkcji albo obsługi klienta, którego żaden gotowiec nie odwzorowuje.</li>
 <li><strong>Gotowiec wymaga obejść.</strong> Eksporty do Excela, &bdquo;rób tak, ale to pole nazwij inaczej&rdquo;, kopiowanie danych między systemami. Każde obejście to ukryty koszt i miejsce na błąd.</li>
-<li><strong>Koszty licencji per-user rosną wraz ze skalą.</strong> 30 zł/użytkownik wygląda niewinnie, ale przy 60 osobach to 1800 zł/mc &mdash; 21 600 zł rocznie, w nieskończoność.</li>
+<li><strong>Koszty licencji per-user rosną wraz ze skalą.</strong> Opłata za użytkownika wygląda niewinnie przy kilku osobach, ale przy kilkudziesięciu rośnie co miesiąc &mdash; i płacisz ją w nieskończoność.</li>
 <li><strong>Potrzebujesz integracji i własnego UI.</strong> Gdy aplikacja ma spinać ERP, magazyn i sklep w jednym, sensownym ekranie, gotowce zwykle nie współpracują ze sobą tak, jak chcesz.</li>
 <li><strong>Pracujesz na danych wrażliwych.</strong> Czasem wymóg trzymania danych u siebie albo zgodności branżowej przeważa szalę.</li>
 </ul>
@@ -2092,7 +2092,7 @@ const legacyBlogPosts: BlogPost[] = [
 <li><strong>Integracje i konektory</strong> często w wyższym pakiecie albo przez płatny pośrednik.</li>
 <li><strong>Lock-in.</strong> Im głębiej wchodzisz, tym drożej i trudniej się wyprowadzić.</li>
 </ul>
-<p>Policz to uczciwie: koszt licencji w skali 3&ndash;5 lat plus czas tracony na obejścia. Czasem dedykowana aplikacja zwraca się szybciej, niż się wydaje. Pomocne będą tu <a href="/blog/ile-kosztuje-aplikacja-webowa-dla-firmy">widełki kosztów aplikacji webowej</a> oraz własne zestawienie godzin traconych w obecnym procesie.</p>
+<p>Policz to uczciwie: koszt licencji w skali 3&ndash;5 lat plus czas tracony na obejścia. Czasem dedykowana aplikacja zwraca się szybciej, niż się wydaje. Pomocny będzie tu tekst o <a href="/blog/ile-kosztuje-aplikacja-webowa-dla-firmy">czynnikach wpływających na koszt aplikacji webowej</a> oraz własne zestawienie godzin traconych w obecnym procesie.</p>
 
 <h2>Tabela: gotowiec vs custom w skrócie</h2>
 <table>
@@ -2123,14 +2123,14 @@ const legacyBlogPosts: BlogPost[] = [
   },
   {
     slug: "ile-kosztuje-aplikacja-webowa-dla-firmy",
-    title: "Ile kosztuje aplikacja webowa dla firmy? Realne widełki na 2026",
-    description: "Koszt aplikacji webowej w 2026: realne widełki dla MŚP, co składa się na cenę dedykowanej aplikacji, koszty utrzymania i jak nie przepłacić.",
+    title: "Ile kosztuje aplikacja webowa dla firmy? Od czego zależy koszt",
+    description: "Koszt aplikacji webowej dla MŚP: co składa się na cenę dedykowanej aplikacji, koszty utrzymania i jak nie przepłacić.",
     date: "2026-06-02",
     tags: ["Aplikacje webowe", "Koszty", "MŚP"],
-    body: `<p>&bdquo;Ile kosztuje zrobienie aplikacji webowej?&rdquo; &mdash; to pytanie dostaję chyba najczęściej. Uczciwa odpowiedź brzmi: zależy. Ale &bdquo;zależy&rdquo; nikomu nie pomaga zaplanować budżetu, więc w tym wpisie podaję konkretne rzędy wielkości w złotówkach, pokazuję co realnie napędza cenę i gdzie po obu stronach kryją się koszty, o których nikt nie mówi na pierwszym spotkaniu. Z góry zaznaczam: to widełki orientacyjne, a nie cennik &mdash; konkretną wycenę robię dopiero, gdy rozumiem Twój proces.</p>
+    body: `<p>&bdquo;Ile kosztuje zrobienie aplikacji webowej?&rdquo; &mdash; to pytanie dostaję chyba najczęściej. Uczciwa odpowiedź brzmi: zależy od zakresu. W tym wpisie pokazuję, co realnie napędza cenę i gdzie po obu stronach kryją się koszty, o których nikt nie mówi na pierwszym spotkaniu. Konkretną wycenę robię dopiero, gdy rozumiem Twój proces &mdash; po diagnozie, w zamkniętym etapie.</p>
 
-<h2>Dlaczego widełki są tak szerokie</h2>
-<p>Aplikacja webowa to nie produkt z półki. &bdquo;Panel do zarządzania zleceniami&rdquo; może oznaczać prostą tabelę z formularzem za kilka tysięcy złotych albo system z fakturowaniem, integracją z magazynem i aplikacją mobilną dla kierowców za grube dziesiątki tysięcy. To ta sama nazwa, dwa różne światy.</p>
+<h2>Dlaczego koszty tak się różnią</h2>
+<p>Aplikacja webowa to nie produkt z półki. &bdquo;Panel do zarządzania zleceniami&rdquo; może oznaczać prostą tabelę z formularzem albo rozbudowany system z fakturowaniem, integracją z magazynem i aplikacją mobilną dla kierowców. To ta sama nazwa, dwa różne światy &mdash; i zupełnie inny koszt.</p>
 <p>Dlatego każda wycena &bdquo;z głowy&rdquo; bez rozmowy o procesie jest albo zawyżona na zapas, albo zaniżona i kończy się aneksami. Zanim przejdziesz do liczb, warto przeczytać <a href="/blog/aplikacje-webowe-dla-firm-przewodnik">przewodnik po aplikacjach webowych</a> &mdash; tłumaczę tam, czym taka aplikacja w ogóle jest i kiedy ma sens.</p>
 
 <h2>Co składa się na koszt aplikacji webowej</h2>
@@ -2144,16 +2144,16 @@ const legacyBlogPosts: BlogPost[] = [
 <li><strong>Utrzymanie</strong> &mdash; hosting, poprawki, aktualizacje bezpieczeństwa i rozwój. To koszt, który zaczyna się dzień po wdrożeniu i nie znika.</li>
 </ul>
 
-<h2>Realne widełki dla typów aplikacji</h2>
-<p>Poniższe przedziały to orientacja dla polskiego MŚP, oparta na rynku i moich realizacjach. Traktuj je jako rząd wielkości, nie ofertę.</p>
+<h2>Typy aplikacji a złożoność</h2>
+<p>Poniżej trzy typowe poziomy złożoności projektów MŚP. Im wyższy poziom, tym większy zakres prac i koszt &mdash; konkretną wycenę ustalam po diagnozie.</p>
 <table>
 <thead>
-<tr><th>Typ aplikacji</th><th>Co zawiera</th><th>Orientacyjny koszt</th></tr>
+<tr><th>Typ aplikacji</th><th>Co zawiera</th></tr>
 </thead>
 <tbody>
-<tr><td><strong>Prosty panel / MVP</strong></td><td>1&ndash;2 role, kilka ekranów, podstawowy CRUD, jedna prosta integracja lub brak</td><td>8&nbsp;000 &ndash; 25&nbsp;000 zł</td></tr>
-<tr><td><strong>Aplikacja średnia z integracjami</strong></td><td>Kilka ról, logika biznesowa, 2&ndash;3 integracje (płatności, księgowość, kurier), raporty</td><td>30&nbsp;000 &ndash; 90&nbsp;000 zł</td></tr>
-<tr><td><strong>Złożona aplikacja</strong></td><td>Wiele ról, rozbudowane integracje, automatyzacje, część mobilna, wysokie wymagania na wydajność i bezpieczeństwo</td><td>100&nbsp;000 zł i więcej</td></tr>
+<tr><td><strong>Prosty panel / MVP</strong></td><td>1&ndash;2 role, kilka ekranów, podstawowy CRUD, jedna prosta integracja lub brak</td></tr>
+<tr><td><strong>Aplikacja średnia z integracjami</strong></td><td>Kilka ról, logika biznesowa, 2&ndash;3 integracje (płatności, księgowość, kurier), raporty</td></tr>
+<tr><td><strong>Złożona aplikacja</strong></td><td>Wiele ról, rozbudowane integracje, automatyzacje, część mobilna, wysokie wymagania na wydajność i bezpieczeństwo</td></tr>
 </tbody>
 </table>
 <p>Większość projektów MŚP, które prowadzę, mieści się w pierwszych dwóch wierszach. Trzeci wiersz to zwykle firmy, które już wiedzą, czego chcą, i mają policzone, że aplikacja zarobi na siebie.</p>
@@ -2161,7 +2161,7 @@ const legacyBlogPosts: BlogPost[] = [
 <h2>Koszt utrzymania &mdash; o czym łatwo zapomnieć</h2>
 <p>Wdrożenie to nie koniec wydatków, tylko ich początek. Realistyczny budżet utrzymania to zwykle <strong>15&ndash;25% wartości projektu rocznie</strong>, a składają się na niego:</p>
 <ul>
-<li><strong>Hosting i infrastruktura</strong> &mdash; od kilkudziesięciu do kilkuset złotych miesięcznie dla typowej aplikacji MŚP; więcej, gdy masz dużo użytkowników lub danych.</li>
+<li><strong>Hosting i infrastruktura</strong> &mdash; stały miesięczny koszt dla typowej aplikacji MŚP; rośnie, gdy masz dużo użytkowników lub danych.</li>
 <li><strong>Poprawki i drobne zmiany</strong> &mdash; coś się zmieni w przepisach, pojawi się nowy wyjątek w procesie, użytkownik znajdzie błąd. To normalne i trzeba to zaplanować.</li>
 <li><strong>Aktualizacje bezpieczeństwa</strong> &mdash; biblioteki się starzeją, podatności trzeba łatać. Pominięcie tego jest oszczędnością pozorną.</li>
 <li><strong>Rozwój</strong> &mdash; jeśli aplikacja jest dobra, szybko pojawią się pomysły na kolejne funkcje. To dobry problem, ale kosztuje.</li>
@@ -2193,7 +2193,7 @@ const legacyBlogPosts: BlogPost[] = [
 <p>Custom wyceniam po zrozumieniu procesu, nie z cennika. Dwie firmy z &bdquo;tym samym&rdquo; pomysłem dostają różne wyceny, bo mają różne procesy &mdash; i tak właśnie powinno być.</p>
 
 <h2>Podsumowanie</h2>
-<p>Koszt aplikacji webowej w 2026 dla polskiego MŚP to najczęściej przedział od kilkunastu do kilkudziesięciu tysięcy złotych za rozwiązanie z prawdziwą wartością, plus utrzymanie rzędu 15&ndash;25% rocznie. Szerokie widełki nie są wymówką &mdash; wynikają z tego, że płacisz za rozwiązanie swojego konkretnego problemu, a nie za produkt z półki.</p>
+<p>Koszt aplikacji webowej dla polskiego MŚP zależy od zakresu i złożoności, a do tego dochodzi utrzymanie rzędu 15&ndash;25% wartości projektu rocznie. To nie wymówka &mdash; płacisz za rozwiązanie swojego konkretnego problemu, a nie za produkt z półki, więc wycena ma sens dopiero po diagnozie procesu.</p>
 <p>Jeśli masz proces, który zżera czas albo generuje błędy, i chcesz wiedzieć, ile realnie kosztowałaby jego automatyzacja &mdash; <a href="/#kontakt">napisz do mnie</a>. Zacznę od pytań o Twój proces, nie od cennika, i uczciwie powiem, czy lepszy będzie custom, czy gotowiec.</p>`,
   },
   {
@@ -2215,8 +2215,8 @@ const legacyBlogPosts: BlogPost[] = [
 </ul>
 
 <h2>Ile naprawdę kosztuje brak integracji</h2>
-<p>Lubię liczby, więc policzmy. Załóżmy, że dwie osoby spędzają po godzinie dziennie na przeklejaniu danych między systemami. To 2 godziny dziennie, około 40 godzin miesięcznie. Przy stawce 60&ndash;80 zł za godzinę kosztu pracodawcy to 2400&ndash;3200 zł miesięcznie &ndash; samego czasu, bez liczenia błędów.</p>
-<p>A błędy są droższe niż czas. Źle przepisany stan magazynowy to sprzedaż czegoś, czego nie ma. Pominięta faktura to problem z księgowością. Literówka w adresie to zwrot przesyłki. Te koszty są rozproszone, więc rzadko ktoś je sumuje &ndash; ale w skali roku to często kilkadziesiąt tysięcy złotych ukrytych w &bdquo;tak się u nas pracuje&rdquo;.</p>
+<p>Lubię liczby, więc policzmy. Załóżmy, że dwie osoby spędzają po godzinie dziennie na przeklejaniu danych między systemami. To 2 godziny dziennie, około 40 godzin miesięcznie &ndash; samego czasu, bez liczenia błędów. Pomnóż to przez koszt godziny pracy w Twojej firmie, a zobaczysz miesięczny koszt tego przeklejania.</p>
+<p>A błędy są droższe niż czas. Źle przepisany stan magazynowy to sprzedaż czegoś, czego nie ma. Pominięta faktura to problem z księgowością. Literówka w adresie to zwrot przesyłki. Te koszty są rozproszone, więc rzadko ktoś je sumuje &ndash; ale w skali roku to często spore pieniądze ukryte w &bdquo;tak się u nas pracuje&rdquo;.</p>
 <p>Do tego dochodzi koszt, którego w ogóle nie widać w tabelce: brak wiarygodnych danych do decyzji. Jeśli liczby w trzech systemach się nie zgadzają, to żadnemu z nich do końca nie ufasz. O tym, jak z połączonych danych zbudować sensowny obraz firmy, pisałem osobno przy okazji <a href="/blog/dashboardy-analityczne-dla-firm-przewodnik">dashboardów analitycznych dla firm</a>.</p>
 
 <h2>Jak technicznie łączy się systemy &ndash; cztery podejścia po ludzku</h2>
@@ -2267,7 +2267,7 @@ const legacyBlogPosts: BlogPost[] = [
 <p>Po dedykowaną integrację sięgam dopiero wtedy, gdy gotowiec nie istnieje albo nie obejmuje Twojej logiki &ndash; bo masz nietypowy proces, starszy system bez API albo reguły, których żaden uniwersalny konektor nie zna. Wtedy custom ma sens, bo robi dokładnie to, co Twoja firma, a nie &bdquo;średnią dla wszystkich&rdquo;. Kolejność jest zawsze ta sama: <strong>najpierw sprawdzam, czy da się gotowcem, dopiero potem proponuję pisanie od zera</strong>.</p>
 
 <h2>Kiedy integrować, a kiedy wymienić system</h2>
-<p>Najważniejsza wiadomość całego wpisu: w większości przypadków <strong>nie musisz wymieniać niczego &ndash; wystarczy połączyć to, co już masz</strong>. Wymiana środowiska to projekt na miesiące, ryzyko paraliżu firmy i koszt liczony w dziesiątkach tysięcy. Integracja jest tańsza, szybsza i mniej ryzykowna, bo ludzie pracują dalej w narzędziach, które znają.</p>
+<p>Najważniejsza wiadomość całego wpisu: w większości przypadków <strong>nie musisz wymieniać niczego &ndash; wystarczy połączyć to, co już masz</strong>. Wymiana środowiska to projekt na miesiące, ryzyko paraliżu firmy i duży koszt. Integracja jest tańsza, szybsza i mniej ryzykowna, bo ludzie pracują dalej w narzędziach, które znają.</p>
 <p>Są jednak granice, gdzie uczciwie powiem &bdquo;tu integracja nie wystarczy&rdquo;:</p>
 <ul>
 <li><strong>Integruj</strong>, gdy systemy robią swoją robotę dobrze, a problemem jest tylko brak połączenia między nimi.</li>

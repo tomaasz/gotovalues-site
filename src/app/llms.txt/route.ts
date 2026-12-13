@@ -16,9 +16,16 @@ export async function GET() {
     .map((post) => `- [${post.title}](https://gotovalues.com/blog/${post.slug}): ${post.description}`)
     .join("\n");
 
+  const packages = siteContent.packages.items
+    .map((item) => `- ${item.name}: ${item.price}. ${item.summary}`)
+    .join("\n");
+
   const text = `# ${summary.title}
 
 > ${summary.positioning}
+
+## Packages (fixed scope, price agreed before start)
+${packages}
 
 ## Scope
 ${services}

@@ -2,6 +2,7 @@
 
 import { startTransition, useState } from 'react';
 
+import { siteContent } from '@/content/site';
 import { trackEvent } from '@/lib/analytics';
 import { logger } from '@/lib/logger';
 
@@ -9,6 +10,7 @@ export type ContactFormProps = {
   messageLabel?: string;
   messagePlaceholder?: string;
   submitLabel?: string;
+  showPackageSelect?: boolean;
 };
 
 const initialState = {
@@ -25,6 +27,7 @@ export function ContactForm({
   messageLabel = DEFAULT_MESSAGE_LABEL,
   messagePlaceholder = DEFAULT_MESSAGE_PLACEHOLDER,
   submitLabel = DEFAULT_SUBMIT_LABEL,
+  showPackageSelect = false,
 }: ContactFormProps) {
   const [state, setState] = useState(initialState);
   const [pending, setPending] = useState(false);
@@ -46,6 +49,9 @@ export function ContactForm({
       name: String(formData.get('name') ?? ''),
       email: String(formData.get('email') ?? ''),
       company: String(formData.get('company') ?? ''),
+      ...(showPackageSelect
+        ? { package: String(formData.get('package') ?? '') }
+        : {}),
       message: String(formData.get('message') ?? ''),
       // Sentinel: Pass the honeypot field to the server so it can be securely validated by the Zod schema.
       bot_field: String(formData.get('bot_field') ?? ''),
@@ -141,6 +147,23 @@ export function ContactForm({
           />
         </div>
       </div>
+
+      {showPackageSelect ? (
+        <div className="field">
+          <label htmlFor="package-input">
+            Pakiet <span className="optional-indicator">(opcjonalnie)</span>
+          </label>
+          <select id="package-input" name="package" defaultValue="">
+            <option value="">Nie wiem jeszcze — doradź mi</option>
+            {siteContent.packages.items.map((item) => (
+              <option key={item.id} value={`${item.name} (${item.price})`}>
+                {item.name} — {item.price}
+              </option>
+            ))}
+            <option value="Inny temat">Inny temat</option>
+          </select>
+        </div>
+      ) : null}
 
       <div className="field">
         <label htmlFor="message-input">

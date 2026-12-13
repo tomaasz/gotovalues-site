@@ -6,7 +6,7 @@ import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, describe, mock, test } from "node:test";
 import assert from "node:assert/strict";
 
-import { DrawingSheet, PartsListSheet } from "../src/components/home/home-sheets";
+import { DrawingSheet, PackagesSheet, PartsListSheet, ToolCategoriesSheet } from "../src/components/home/home-sheets";
 import { ContactForm } from "../src/components/contact-form";
 import { SiteHeader } from "../src/components/site-header";
 import { Footer } from "../src/components/footer";
@@ -22,13 +22,45 @@ describe("homepage copy", () => {
 
     assert.equal(
       screen.getByRole("heading", { level: 1 }).textContent,
-      "Automatyzacja, aplikacje, dane i wsparcie IT.",
+      "Aplikacja na miarę w dni, nie miesiące",
     );
     assert.equal(container.querySelectorAll("form").length, 0);
-    const cta = screen.getByRole("link", { name: "Opisz swój temat" });
+    const cta = screen.getByRole("link", { name: "Umów diagnozę" });
     assert.equal(cta.getAttribute("href"), "#kontakt");
     assert.ok(screen.getByText("Dla firm"));
     assert.ok(screen.getByText("Wsparcie IT i osoby prywatne"));
+    assert.ok(
+      screen
+        .getAllByRole("link", { name: /Zobacz pakiety/ })
+        .every((link) => link.getAttribute("href") === "#pakiety"),
+    );
+  });
+
+  test("renders accepted packages without prices and illustrative tool categories", () => {
+    render(
+      <>
+        <PackagesSheet />
+        <ToolCategoriesSheet />
+      </>,
+    );
+
+    for (const text of [
+      "Diagnoza i prototyp",
+      "cena ustalana przed startem",
+      "Narzędzie wewnętrzne",
+      "wycena po diagnozie",
+      "Aplikacja z automatyzacją i AI",
+      "audyt — wycena po rozmowie",
+      "Ratunek po vibe codingu",
+      "wycena indywidualna",
+      "Opieka miesięczna",
+      /Koszt diagnozy zaliczam na wdrożenie/,
+      "AI tak, ale bezpiecznie",
+    ]) {
+      assert.ok(screen.getAllByText(text).length > 0, String(text));
+    }
+    assert.match(document.body.textContent ?? "", /charakter ilustracyjny/);
+    assert.equal(/Cavi|Akta/.test(document.body.textContent ?? ""), false);
   });
 
   test("renders four offer pillars linking to dedicated service pages", () => {

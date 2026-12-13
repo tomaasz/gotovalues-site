@@ -27,9 +27,9 @@ const monoFont = JetBrains_Mono({
   preload: false,
 });
 
-const defaultTitle = `${brandName} — automatyzacja, aplikacje, dane i wsparcie IT`;
+const defaultTitle = `${brandName} — aplikacje na miarę, automatyzacja, dane i wsparcie IT`;
 const defaultDescription =
-  "Niezależny partner technologiczny dla firm i klientów indywidualnych: automatyzacja i integracje, dane i analityka, aplikacje webowe oraz infrastruktura i wsparcie IT.";
+  "Lekkie aplikacje i narzędzia wewnętrzne na miarę dla firm: diagnoza i prototyp, narzędzie wewnętrzne, aplikacja z automatyzacją i AI. Do tego automatyzacja, dane i wsparcie IT.";
 
 export const metadata: Metadata = {
   title: {
