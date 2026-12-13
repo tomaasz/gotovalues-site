@@ -57,6 +57,22 @@ export type ServiceLandingContent = {
   formPlaceholder: string;
 };
 
+export type OfferPackage = {
+  id: string;
+  name: string;
+  price: string;
+  audience: string;
+  summary: string;
+  items: string[];
+  note?: string;
+};
+
+export type ToolCategory = {
+  title: string;
+  problem: string;
+  solution: string;
+};
+
 export type ProductCard = {
   name: string;
   category: "public" | "private";
@@ -74,29 +90,29 @@ export const siteContent = {
   brand: {
     name: brandName,
     angle:
-      "Niezależny partner technologiczny: automatyzacja i integracje, dane i analityka, aplikacje oraz infrastruktura i wsparcie IT.",
+      "Lekkie aplikacje i narzędzia wewnętrzne na miarę dla firm, budowane szybko z pomocą AI, z bezpieczeństwem, wdrożeniem i utrzymaniem. Do tego automatyzacja, dane i wsparcie IT.",
     eyebrow: "Dla firm i osób prywatnych · zdalnie i lokalnie po umówieniu",
-    headline: "Automatyzacja, aplikacje, dane i wsparcie IT.",
+    headline: "Aplikacja na miarę w dni, nie miesiące",
     intro:
-      "Pomagam, gdy sprzęt, programy albo arkusze zaczynają przeszkadzać w pracy — od spraw z komputerem i kopii zapasowych po automatyczne raporty i narzędzia dopasowane do Twoich potrzeb.",
+      "Buduję lekkie narzędzia dla firm, które utknęły w Excelu, mailach i ręcznym przepisywaniu danych. Prototyp do obejrzenia w kilka dni, stały zakres i cena przed startem, kod i dane zostają u Ciebie.",
     cta: {
       primary: {
-        label: "Opisz swój temat",
+        label: "Umów diagnozę",
         href: "#kontakt",
       },
       secondary: {
-        label: "Zobacz pełny zakres",
-        href: "#oferta",
+        label: "Zobacz pakiety",
+        href: "#pakiety",
       },
     },
     audiencePaths: [
       {
         eyebrow: "Dla firm",
-        title: "Mniej ręcznej pracy, porządek w danych i własne narzędzia",
+        title: "Własne narzędzie zamiast Excela i ręcznego przepisywania",
         description:
-          "Koniec z przepisywaniem danych między Excelami, pocztą i programami. Automatyczne raporty, narzędzia w przeglądarce i uporządkowane IT.",
-        linkLabel: "Zobacz 4 obszary usług",
-        href: "#oferta",
+          "Panele zleceń, rejestry dokumentów i automatyczne raporty w przeglądarce — ze stałym zakresem, ceną przed startem i opieką po wdrożeniu.",
+        linkLabel: "Zobacz pakiety",
+        href: "#pakiety",
       },
       {
         eyebrow: "Wsparcie IT i osoby prywatne",
@@ -159,6 +175,167 @@ export const siteContent = {
         ],
       },
     ] satisfies OfferPillar[],
+  },
+  packages: {
+    heading: "Pakiety współpracy",
+    intro:
+      "Zaczynam od diagnozy. Jeśli wystarczy konfiguracja obecnych narzędzi, nie proponuję budowy aplikacji. Każdy pakiet ma stały zakres i cenę ustaloną przed startem, a płatność dzielę na etapy.",
+    rules: [
+      "zakres i cena przed startem",
+      "płatność etapami",
+      "kod, konta i dane zostają u Ciebie",
+      "bez stałej umowy abonamentowej na start",
+    ],
+    items: [
+      {
+        id: "diagnoza-i-prototyp",
+        name: "Diagnoza i prototyp",
+        price: "cena ustalana przed startem",
+        audience: "Dla firmy, która nie wie, czy aplikacja ma sens.",
+        summary: "Sprawdzam proces i pokazuję prototyp, zanim wydasz pieniądze na wdrożenie.",
+        items: [
+          "rozmowa 60–90 minut o procesie",
+          "mapa procesu: co dziś robi człowiek, a co może robić narzędzie",
+          "klikalny prototyp albo demo na danych fikcyjnych",
+          "wycena wdrożenia ze stałym zakresem",
+        ],
+        note: "Koszt diagnozy zaliczam na wdrożenie zamówione w ciągu 30 dni.",
+      },
+      {
+        id: "narzedzie-wewnetrzne",
+        name: "Narzędzie wewnętrzne",
+        price: "wycena po diagnozie",
+        audience: "Jeden proces, jedna aplikacja w przeglądarce.",
+        summary: "Rejestr, panel zleceń, wyszukiwarka dokumentów albo podobny zakres.",
+        items: [
+          "logowanie i role użytkowników",
+          "import i eksport Excel/CSV",
+          "wdrożenie u Ciebie lub na Twoim serwerze, kopia zapasowa",
+          "szkolenie zespołu (1 h) i instrukcja",
+          "30 dni poprawek w ustalonym zakresie",
+        ],
+      },
+      {
+        id: "aplikacja-z-automatyzacja-i-ai",
+        name: "Aplikacja z automatyzacją i AI",
+        price: "wycena po diagnozie",
+        audience: "Gdy narzędzie ma samo czytać dokumenty i łączyć programy.",
+        summary: "Wszystko z pakietu narzędzia wewnętrznego, plus automatyzacja pracy z dokumentami i danymi.",
+        items: [
+          "OCR i odczytywanie dokumentów z weryfikacją człowieka",
+          "integracje: poczta, CRM, sklep, magazyn, faktury",
+          "alerty błędów i raporty automatyczne",
+          "60 dni poprawek w ustalonym zakresie",
+        ],
+      },
+      {
+        id: "ratunek-po-vibe-codingu",
+        name: "Ratunek po vibe codingu",
+        price: "audyt — wycena po rozmowie",
+        audience: "Masz aplikację zbudowaną z AI, która działa „prawie”?",
+        summary: "Sprawdzam bezpieczeństwo i porządkuję to, co trzeba, zanim aplikacja trafi do codziennej pracy.",
+        items: [
+          "audyt bezpieczeństwa: hasła, uprawnienia, dane, kopie zapasowe",
+          "lista błędów krytycznych i plan naprawy z wyceną",
+          "naprawa i dokumentacja w osobnym, stałym zakresie",
+        ],
+      },
+      {
+        id: "opieka-miesieczna",
+        name: "Opieka miesięczna",
+        price: "wycena indywidualna",
+        audience: "Po wdrożeniu, żeby narzędzie działało bez niespodzianek.",
+        summary: "Aktualizacje, kopie zapasowe i drobne zmiany w jednym pakiecie.",
+        items: [
+          "aktualizacje i monitoring",
+          "kopie zapasowe i test odtworzenia raz na kwartał",
+          "drobne zmiany do 2 h miesięcznie",
+          "priorytetowa reakcja w dni robocze, bez dyżuru 24/7",
+        ],
+      },
+    ] satisfies OfferPackage[],
+    pricingFaq: [
+      {
+        q: "Jak ustalana jest cena?",
+        a: "Cenę ustalam po diagnozie, w zamkniętym etapie: stały zakres i cena przed startem prac — bez dokładania kosztów w trakcie ustalonego etapu.",
+      },
+      {
+        q: "Czy diagnoza zobowiązuje do wdrożenia?",
+        a: "Nie. Dostajesz mapę procesu, prototyp i wycenę. Możesz wdrożyć narzędzie ze mną, później albo wcale. Jeśli zamówisz wdrożenie w ciągu 30 dni, koszt diagnozy zaliczam na wdrożenie.",
+      },
+      {
+        q: "Co jeśli wystarczy Excel albo gotowy program?",
+        a: "Powiem to wprost na diagnozie i zaproponuję tańszą drogę: konfigurację obecnych narzędzi, automatyzację arkusza albo gotowy program. Aplikację buduję tylko wtedy, gdy ma to sens.",
+      },
+      {
+        q: "Czy muszę podpisywać opiekę miesięczną?",
+        a: "Nie. Opieka jest opcjonalna. Mogę też przekazać kod, konta i dokumentację tak, aby Twoja firma utrzymywała narzędzie samodzielnie.",
+      },
+    ],
+  },
+  toolCategories: {
+    heading: "Jakie narzędzia buduję",
+    intro:
+      "Poniżej kategorie narzędzi, bez nazw klientów i bez danych z wdrożeń. Opisy mają charakter ilustracyjny i pokazują rodzaj problemu, który takie narzędzie rozwiązuje.",
+    items: [
+      {
+        title: "Rejestr dokumentów z OCR i wyszukiwaniem treści",
+        problem: "Dokumenty leżą w mailach, folderach i skanach, a znalezienie właściwego zajmuje minuty.",
+        solution: "Jedna wyszukiwarka z odczytem treści, statusami i uprawnieniami użytkowników.",
+      },
+      {
+        title: "Panel kontroli realizacji budżetu",
+        problem: "Wydatki i limity są rozproszone po arkuszach, a obraz całości powstaje ręcznie.",
+        solution: "Panel z bieżącymi zestawieniami, importem danych i alertami przekroczeń.",
+      },
+      {
+        title: "Anonimizacja skanów dokumentów on-prem",
+        problem: "Dokumenty z danymi osobowymi trzeba przygotować do udostępnienia, bez wysyłania ich do chmury.",
+        solution: "Narzędzie działające lokalnie, bez dostępu do internetu, z kontrolą człowieka przed zapisem.",
+      },
+      {
+        title: "Edytor PDF do codziennej pracy biura",
+        problem: "Łączenie, dzielenie, anonimizacja i zmniejszanie PDF-ów wymaga kilku programów albo drogich licencji.",
+        solution: "Proste narzędzie w przeglądarce lub sieci lokalnej, dopasowane do powtarzalnych zadań zespołu.",
+      },
+      {
+        title: "Panel zleceń i statusów dla zespołu",
+        problem: "Status spraw trzeba dopytywać w mailach i telefonach, bo nie ma jednego miejsca pracy.",
+        solution: "Lista zleceń, odpowiedzialne osoby, terminy i historia zmian w jednym widoku.",
+      },
+      {
+        title: "Automatyczne raporty z Excela",
+        problem: "Zestawienia powstają co tydzień przez ręczne łączenie plików i poprawianie formuł.",
+        solution: "Raport odświeżany jednym kliknięciem, z tych samych plików, które firma już ma.",
+      },
+    ] satisfies ToolCategory[],
+  },
+  aiSafety: {
+    heading: "AI tak, ale bezpiecznie",
+    intro:
+      "AI przyspiesza budowę narzędzia, ale za wynik odpowiadam ja — nie model językowy. Dlatego każde wdrożenie ma granice, kopie zapasowe i kontrolę człowieka tam, gdzie błąd kosztuje.",
+    points: [
+      {
+        title: "Człowiek odpowiada za wynik",
+        description:
+          "Kod i decyzje sprawdzam przed wdrożeniem. AI jest narzędziem pracy, a nie zastępstwem za testy i przegląd bezpieczeństwa.",
+      },
+      {
+        title: "Dane zostają u Ciebie",
+        description:
+          "Modele AI stosuję tylko tam, gdzie realnie oszczędzają czas, z weryfikacją człowieka. Wrażliwe dokumenty mogą działać lokalnie, bez wysyłania do chmury.",
+      },
+      {
+        title: "Kopie, role i dziennik zmian",
+        description:
+          "Logowanie, uprawnienia użytkowników, kopie zapasowe i historia zmian są częścią zakresu, a nie dodatkiem dokupowanym później.",
+      },
+      {
+        title: "Utrzymanie albo czyste przekazanie",
+        description:
+          "Po wdrożeniu możesz wybrać opiekę miesięczną albo przejąć kod, konta i dokumentację na zasadach ustalonych przed startem.",
+      },
+    ] satisfies ApproachPoint[],
   },
   products: {
     public: [
@@ -282,9 +459,9 @@ export const siteContent = {
     ],
   },
   aiSummary: {
-    title: "gotovalues — automatyzacja, aplikacje, dane i wsparcie IT",
+    title: "gotovalues — aplikacje na miarę, automatyzacja, dane i wsparcie IT",
     positioning:
-      "gotovalues to niezależny partner technologiczny dla firm i klientów indywidualnych: automatyzacja i integracje, dane i analityka (Power Query, Power Pivot, Power BI, makra VBA, MS Access, SQL), dedykowane aplikacje webowe oraz infrastruktura i wsparcie IT (komputery, serwery, NAS, sieci, kopie zapasowe). Praca zdalna w całej Polsce oraz sprawy sprzętowe po umówieniu (powiat wyszkowski i wołomiński).",
+      "gotovalues buduje lekkie aplikacje i narzędzia wewnętrzne na miarę dla firm, szybko z pomocą AI, z bezpieczeństwem, wdrożeniem i utrzymaniem, w pakietach: diagnoza i prototyp, narzędzie wewnętrzne, aplikacja z automatyzacją i AI, audyt aplikacji po vibe codingu, opieka miesięczna. Cenę ustala po diagnozie, w zamkniętym etapie. Do tego automatyzacja i integracje, dane i analityka (Power Query, Power Pivot, Power BI, makra VBA, MS Access, SQL) oraz infrastruktura i wsparcie IT (komputery, serwery, NAS, sieci, kopie zapasowe). Praca zdalna w całej Polsce oraz sprawy sprzętowe po umówieniu (powiat wyszkowski i wołomiński).",
     sitemap: "https://gotovalues.com/sitemap.xml",
     bestFor: [
       "firmy tracące czas na ręczne przepisywanie danych między pocztą, arkuszami, ERP i CRM",
@@ -296,9 +473,9 @@ export const siteContent = {
       "rozległe wdrożenia ERP dla setek użytkowników wymagające dużego zespołu wdrożeniowego",
     ],
     proof: [
+      "aplikacje i narzędzia wewnętrzne na miarę w pakietach ze stałym zakresem",
       "automatyzacja i integracje",
       "dane i analityka",
-      "aplikacje i oprogramowanie",
       "infrastruktura i wsparcie IT",
     ],
   },
@@ -503,14 +680,14 @@ export const siteContent = {
     },
     aplikacje: {
       slug: "/aplikacje",
-      title: "Dedykowane aplikacje webowe i oprogramowanie",
+      title: "Aplikacje na miarę i narzędzia wewnętrzne — pakiety współpracy",
       metaDescription:
-        "Proste w obsłudze programy w przeglądarce i przejrzyste strony internetowe dopasowane do realnego sposobu pracy — bez zbędnych abonamentów.",
+        "Lekkie aplikacje i narzędzia wewnętrzne dla firm: diagnoza i prototyp, narzędzie wewnętrzne, aplikacja z automatyzacją i AI. Wycena po diagnozie, stały zakres przed startem.",
       eyebrow: "Aplikacje i oprogramowanie",
-      headline: "Programy dopasowane do Twojej pracy — zamiast wiecznego obchodzenia ograniczeń.",
+      headline: "Aplikacja na miarę w dni, nie miesiące",
       intro:
-        "Gdy rozrośnięty Excel przestaje wystarczać, a gotowe programy z abonamentem są zbyt skomplikowane lub drogie, buduję proste w obsłudze narzędzie działające w przeglądarce.",
-      ctaLabel: "Opisz potrzebne narzędzie",
+        "Buduję lekkie narzędzia dla firm, które utknęły w Excelu, mailach i ręcznym przepisywaniu danych. Prototyp do obejrzenia w kilka dni, stały zakres i cena przed startem, kod i dane zostają u Ciebie.",
+      ctaLabel: "Umów diagnozę",
       panelLabel: "Co buduję",
       panelItems: [
         "wygodne panele do obsługi zleceń, klientów, dokumentów i formularzy",
@@ -580,9 +757,9 @@ export const siteContent = {
         "realizacja etapami z jasną wyceną przed startem",
         "pełna przejrzystość kont, dostępu i dokumentacji",
       ],
-      formLabel: "Opisz potrzebne narzędzie lub stronę",
+      formLabel: "Co dziś robisz ręcznie?",
       formPlaceholder:
-        "Np. potrzebuję prostego panelu do pilnowania zleceń zamiast Excela albo przejrzystej strony internetowej dla mojej firmy...",
+        "Np. co tydzień przepisuję zamówienia z maili do Excela i pilnuję statusów w osobnym pliku. Chcę jeden panel dla zespołu...",
     },
     wsparcieIt: {
       slug: "/wsparcie-it",

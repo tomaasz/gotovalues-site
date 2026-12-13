@@ -65,12 +65,15 @@ export function DrawingSheet() {
               <a className="gv-tb-submit gv-tb-cta" href={brand.cta.primary.href}>
                 {brand.cta.primary.label}
               </a>
+              <a className="gv-link gv-tb-cta-secondary" href={brand.cta.secondary.href}>
+                {brand.cta.secondary.label} →
+              </a>
             </div>
           </div>
           <dl className="gv-tb-meta">
             <div>
               <dt>Obszar</dt>
-              <dd>automatyzacja · dane · aplikacje · IT</dd>
+              <dd>aplikacje na miarę · automatyzacja · dane · IT</dd>
             </div>
             <div>
               <dt>Kontakt</dt>
@@ -91,16 +94,138 @@ export function DrawingSheet() {
   );
 }
 
-/** Sheet 2 — 4 offer pillars as a numbered parts list plus working principles. */
+/** Sheet 2 — fixed-scope packages without prices. */
+export function PackagesSheet() {
+  const { packages } = siteContent;
+
+  return (
+    <section className="gv-sheet" id="pakiety" aria-labelledby="gv-packages-title">
+      <div className="gv-sheet-head">
+        <h2 id="gv-packages-title">{packages.heading}</h2>
+        <p className="gv-lede">{packages.intro}</p>
+      </div>
+
+      <div className="gv-table-wrap">
+        <table className="gv-parts gv-packages">
+          <thead>
+            <tr>
+              <th scope="col">Poz.</th>
+              <th scope="col">Pakiet</th>
+              <th scope="col">Cena</th>
+              <th scope="col">Zakres</th>
+            </tr>
+          </thead>
+          <tbody>
+            {packages.items.map((item, index) => (
+              <tr key={item.id}>
+                <td>
+                  <span className="gv-pos">{index + 1}</span>
+                </td>
+                <th scope="row">
+                  <span>{item.name}</span>
+                  <span className="gv-package-audience">{item.audience}</span>
+                </th>
+                <td className="gv-package-price">{item.price}</td>
+                <td>
+                  <p className="gv-package-summary">{item.summary}</p>
+                  <ul>
+                    {item.items.map((entry) => (
+                      <li key={entry}>{entry}</li>
+                    ))}
+                  </ul>
+                  {item.note ? <p className="gv-package-note">{item.note}</p> : null}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div className="gv-notes-block">
+        <h3>Zasady każdego pakietu</h3>
+        <ol className="gv-tech-notes">
+          {packages.rules.map((rule) => (
+            <li key={rule}>{rule}</li>
+          ))}
+        </ol>
+        <p>
+          <a className="gv-link" href="#kontakt">
+            Umów diagnozę →
+          </a>{' '}
+          albo zobacz szczegóły na stronie{' '}
+          <Link className="gv-link" href="/aplikacje">
+            aplikacji na miarę
+          </Link>
+          .
+        </p>
+      </div>
+    </section>
+  );
+}
+
+/** Sheet 3 — illustrative tool categories and AI safety rules, without client names. */
+export function ToolCategoriesSheet() {
+  const { toolCategories, aiSafety } = siteContent;
+
+  return (
+    <section className="gv-sheet" id="narzedzia" aria-labelledby="gv-tools-title">
+      <div className="gv-sheet-head">
+        <h2 id="gv-tools-title">{toolCategories.heading}</h2>
+        <p className="gv-lede">{toolCategories.intro}</p>
+      </div>
+
+      <div className="gv-table-wrap">
+        <table className="gv-parts gv-tools">
+          <thead>
+            <tr>
+              <th scope="col">Poz.</th>
+              <th scope="col">Kategoria narzędzia</th>
+              <th scope="col">Problem</th>
+              <th scope="col">Rozwiązanie</th>
+            </tr>
+          </thead>
+          <tbody>
+            {toolCategories.items.map((item, index) => (
+              <tr key={item.title}>
+                <td>
+                  <span className="gv-pos">{index + 1}</span>
+                </td>
+                <th scope="row">
+                  <span>{item.title}</span>
+                </th>
+                <td>{item.problem}</td>
+                <td>{item.solution}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div className="gv-notes-block">
+        <h3>{aiSafety.heading}</h3>
+        <p className="gv-lede">{aiSafety.intro}</p>
+        <ol className="gv-tech-notes">
+          {aiSafety.points.map((point) => (
+            <li key={point.title}>
+              <strong>{point.title}.</strong> {point.description}
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+/** Sheet 4 — remaining offer pillars as a numbered parts list plus working principles. */
 export function PartsListSheet() {
   const { offer, approach } = siteContent;
 
   return (
     <section className="gv-sheet" id="oferta" aria-labelledby="gv-parts-title">
       <div className="gv-sheet-head">
-        <h2 id="gv-parts-title">Zakres usług</h2>
+        <h2 id="gv-parts-title">Pozostałe obszary usług</h2>
         <p className="gv-lede">
-          Każdy temat zaczynam od diagnozy — jeśli wystarczy konfiguracja obecnych narzędzi, nie proponuję budowy systemu od zera.
+          Aplikacje na miarę są główną usługą, ale czasem lepsza jest automatyzacja, porządek w danych albo wsparcie IT. Każdy temat zaczynam od diagnozy — jeśli wystarczy konfiguracja obecnych narzędzi, nie proponuję budowy systemu od zera.
         </p>
       </div>
 
@@ -265,7 +390,11 @@ export function ContactSheet() {
         </dl>
       </div>
       <div className="gv-contact-form">
-        <ContactFormLazy />
+        <ContactFormLazy
+          showPackageSelect
+          messageLabel="Co dziś robisz ręcznie?"
+          messagePlaceholder="Np. co tydzień przepisuję zamówienia z maili do Excela i pilnuję statusów w osobnym pliku. Chcę jeden panel dla zespołu..."
+        />
       </div>
     </section>
   );

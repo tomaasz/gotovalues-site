@@ -27,7 +27,7 @@ export const faqs = [
   },
   {
     q: 'Jak wygląda wycena i rozliczenie?',
-    a: 'Po krótkim opisie problemu przygotowuję propozycję zakresu i wycenę przed startem — za zamknięty etap albo rozliczenie godzinowe przy doraźnej pomocy IT. Warunki i formę rozliczenia ustalamy jasno przed rozpoczęciem prac.',
+    a: 'Aplikacje na miarę wyceniam w pakietach ze stałym zakresem: diagnoza i prototyp, narzędzie wewnętrzne, aplikacja z automatyzacją i AI. Cenę ustalam po diagnozie, w zamkniętym etapie — dokładny zakres i cena przed startem. Przy doraźnej pomocy IT możliwe jest rozliczenie godzinowe.',
     badge: 'Jasna wycena przed startem',
     category: 'Współpraca i Koszty' as const,
   },

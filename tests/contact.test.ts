@@ -71,7 +71,7 @@ describe("contact form", () => {
     assert.equal(result.success, false);
   });
 
-  test("keeps the normalized contract to four contact fields plus honeypot", () => {
+  test("keeps the normalized contract to contact fields, optional package and honeypot", () => {
     const parsed = contactFormSchema.parse({
       name: "Jan Kowalski",
       email: "jan@example.com",
@@ -80,7 +80,7 @@ describe("contact form", () => {
       bot_field: "",
     });
 
-    assert.deepEqual(Object.keys(parsed).sort(), ["bot_field", "company", "email", "message", "name"]);
+    assert.deepEqual(Object.keys(parsed).sort(), ["bot_field", "company", "email", "message", "name", "package"]);
     const email = buildContactEmail(parsed);
     assert.doesNotMatch(email.text, /System wsparcia|Zgłoszenia tygodniowo|Program pilotażowy/);
     assert.doesNotMatch(email.html, /System wsparcia|Zgłoszenia tygodniowo|Program pilotażowy/);

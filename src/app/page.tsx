@@ -3,7 +3,9 @@ import {
   ContactSheet,
   DrawingSheet,
   NotesSheet,
+  PackagesSheet,
   PartsListSheet,
+  ToolCategoriesSheet,
 } from '@/components/home/home-sheets';
 import { SiteHeader } from '@/components/site-header';
 import { faqs } from '@/content/faq';
@@ -25,6 +27,8 @@ export default function HomePage() {
     <main id="main" className="page-shell gv-home" tabIndex={-1}>
       <SiteHeader />
       <DrawingSheet />
+      <PackagesSheet />
+      <ToolCategoriesSheet />
       <PartsListSheet />
       <AuthorSheet />
       <NotesSheet />
