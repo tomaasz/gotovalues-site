@@ -1,7 +1,7 @@
 # 17 — Strategia komunikacji, rozdzielenie odbiorców i architektura treści (`gotovalues.com`)
 
-**Data:** 2026-11-27  
-**Stan bazowy:** `main` @ `8cb79af`  
+**Data:** 2026-11-27
+**Stan bazowy:** `main` @ `8cb79af`
 **Cel:** połączyć ambicję pozycjonowania `gotovalues` jako niezależnego partnera technologicznego (automatyzacja, dane, oprogramowanie, IT) z pełnym poszanowaniem obecnych uwarunkowań właściciela (promocja marki `gotovalues` bez indeksowania nazwiska, praca obok etatu, brak dyżurów 24/7, uczciwe rozdzielenie dowodów pracy).
 
 ---

@@ -1,6 +1,6 @@
 # 14 — Decyzje właściciela i finalne teksty gotowe do wdrożenia (`gotovalues.com`)
 
-**Data:** 2026-11-27  
+**Data:** 2026-11-27
 **Status:** Zatwierdzone decyzje strategiczne właściciela — finalne copy do krótkiego „OK” przed wdrożeniem w kodzie.
 
 ---
