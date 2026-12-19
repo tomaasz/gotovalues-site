@@ -1,7 +1,7 @@
 # 08 — Kompletna propozycja nowych tekstów dla `gotovalues.com`
 
-**Data:** 2026-11-27  
-**Kierunek główny:** **Opcja A (Rekomendowana)** — Dwutorowy partner technologiczny dla małych i średnich firm (IT + procesy, dane, automatyzacja i narzędzia).  
+**Data:** 2026-11-27
+**Kierunek główny:** **Opcja A (Rekomendowana)** — Dwutorowy partner technologiczny dla małych i średnich firm (IT + procesy, dane, automatyzacja i narzędzia).
 **Zasada uczciwości:** zero wymyślonych klientów, case studies, certyfikatów, cenników i niezweryfikowanych liczb. Wszystko w naturalnej, konkretnej polszczyźnie, w 1. osobie liczby pojedynczej i z zapisem marki `gotovalues` małymi literami.
 
 ---

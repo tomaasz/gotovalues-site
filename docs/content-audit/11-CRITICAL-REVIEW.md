@@ -1,8 +1,8 @@
 # 11 — Recenzja krytyczna audytu `gotovalues.com`
 
-**Data:** 2026-11-27  
-**Rola:** Agent 5 — niezależny recenzent krytyczny  
-**Zakres:** weryfikacja dokumentów `00–10`, propozycji copy, źródeł kodowych i snapshotu produkcji  
+**Data:** 2026-11-27
+**Rola:** Agent 5 — niezależny recenzent krytyczny
+**Zakres:** weryfikacja dokumentów `00–10`, propozycji copy, źródeł kodowych i snapshotu produkcji
 **Tryb:** discovery / audit / review; bez zmian w kodzie i bez wdrażania rekomendacji
 
 > **Zasada tej recenzji:** oddzielam fakt, wniosek i hipotezę biznesową. To, że zdanie brzmi rozsądnie, nie znaczy jeszcze, że jest dowiedzione. Brak dowodu nie oznacza, że zdanie jest fałszywe — oznacza, że nie powinno być publikowane jako fakt bez dodatkowej weryfikacji.

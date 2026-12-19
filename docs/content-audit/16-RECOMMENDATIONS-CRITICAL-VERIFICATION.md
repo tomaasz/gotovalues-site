@@ -1,6 +1,6 @@
 # 16 — Krytyczna weryfikacja 14 rekomendacji zewnętrznego audytu (konflikty, zasadność i alternatywy)
 
-**Data:** 2026-11-27  
+**Data:** 2026-11-27
 **Zasada:** żadna z 14 rekomendacji zewnętrznych nie została przyjęta bezkrytycznie. Każdą zweryfikowałem wobec aktualnego kodu (`8cb79af`), danych na żywo z produkcji oraz **realnych ograniczeń właściciela ujawnionych w rozmowie** (praca na etacie w Urzędzie, brak zarejestrowanej działalności gospodarczej, wymóg nieeksponowania nazwiska w wyszukiwarkach, jednoosobowa wydolność).
 
 ---

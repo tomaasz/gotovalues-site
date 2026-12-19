@@ -1,8 +1,8 @@
 # 12 — Raport końcowy audytu treści, pozycjonowania i strategii komunikacji `gotovalues.com`
 
-**Data:** 2026-11-27  
-**Zakres:** kompleksowy, wieloagentowy audyt witryny `https://gotovalues.com` (tryb discovery / audit / review)  
-**Stan produkcji w dniu audytu:** `main` @ `802b6cc` (100% zgodności kodu produkcyjnego z repozytorium)  
+**Data:** 2026-11-27
+**Zakres:** kompleksowy, wieloagentowy audyt witryny `https://gotovalues.com` (tryb discovery / audit / review)
+**Stan produkcji w dniu audytu:** `main` @ `802b6cc` (100% zgodności kodu produkcyjnego z repozytorium)
 **Status:** **STOP NA ETAPIE DECYZJI WŁAŚCICIELA** — nie zmodyfikowano żadnego kodu aplikacji, tekstów na stronie, `.planning/ROADMAP.md` ani historii Git.
 
 ---

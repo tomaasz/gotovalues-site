@@ -1,7 +1,7 @@
 # 06 — Opcje pozycjonowania marki `gotovalues`
 
-**Data:** 2026-11-27  
-**Podstawa:** synteza raportów `01-CURRENT-STATE.md` oraz niezależnych analiz Agentów 1–4 (`02`–`05`).  
+**Data:** 2026-11-27
+**Podstawa:** synteza raportów `01-CURRENT-STATE.md` oraz niezależnych analiz Agentów 1–4 (`02`–`05`).
 **Zasada:** nie narzucamy sztucznej jednomyślności — rozbieżności między kierunkami i ryzyka każdego wariantu są jawnie opisane.
 
 ---

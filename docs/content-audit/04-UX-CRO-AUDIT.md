@@ -1,8 +1,8 @@
 # 04 — Audyt UX Writing & CRO `gotovalues.com`
 
-**Data:** 2026-11-27  
-**Tryb:** wyłącznie analiza; bez zmian w kodzie, planach, testach, Git i produkcji.  
-**Zakres:** strona główna, wspólne elementy nawigacji i stopki, formularze, FAQ oraz relacja strony głównej z indeksowanymi podstronami.  
+**Data:** 2026-11-27
+**Tryb:** wyłącznie analiza; bez zmian w kodzie, planach, testach, Git i produkcji.
+**Zakres:** strona główna, wspólne elementy nawigacji i stopki, formularze, FAQ oraz relacja strony głównej z indeksowanymi podstronami.
 **Źródła:** `00-AUDIT-BRIEF.md`, `01-CURRENT-STATE.md`, `DESIGN.md`, kod wskazanych komponentów oraz snapshot produkcyjny `/tmp/gv_prod_audit.json`.
 
 > **Metoda i granice pewności.** Wnioski o wyglądzie i kolejności elementów wynikają z kodu CSS/React oraz opisu wyrenderowanej produkcji w `01-CURRENT-STATE.md`. Nie używam niezweryfikowanych danych o konwersji, klientach, referencjach ani efektach biznesowych. „Problem konwersyjny” oznacza tu wykryte tarcie w ścieżce użytkownika, a nie udowodniony spadek współczynnika konwersji.
