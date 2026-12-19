@@ -1,7 +1,7 @@
 # 19 — Podsumowanie wykonawcze redesignu i lista decyzji właściciela (`gotovalues.com`)
 
-**Data:** 2026-11-27  
-**Stan bazowy produkcji:** `main` @ `8cb79af`  
+**Data:** 2026-11-27
+**Stan bazowy produkcji:** `main` @ `8cb79af`
 **Status:** **STOP NA ETAPIE DECYZJI WŁAŚCICIELA** — brak jakichkolwiek zmian w kodzie produkcyjnym, brak deployu, brak commitów i brak PR.
 
 ---

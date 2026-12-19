@@ -52,12 +52,21 @@ test('branch pruning never matches human branch prefixes', () => {
   }
 });
 
-test('dependabot does not reopen @types/node major bumps', () => {
-  const config = readFileSync(path.join(root, '.github', 'dependabot.yml'), 'utf8');
-  assert.match(
-    config,
-    /- dependency-name: "@types\/node"\n\s+update-types:\n\s+- version-update:semver-major/,
+test('renovate does not open @types/node major bumps', () => {
+  const config = JSON.parse(readFileSync(path.join(root, 'renovate.json'), 'utf8')) as {
+    packageRules?: Array<{
+      matchPackageNames?: string[];
+      matchUpdateTypes?: string[];
+      enabled?: boolean;
+    }>;
+  };
+  const blocksNodeMajor = config.packageRules?.some(
+    (rule) =>
+      rule.matchPackageNames?.includes('@types/node') &&
+      rule.matchUpdateTypes?.includes('major') &&
+      rule.enabled === false,
   );
+  assert.ok(blocksNodeMajor, 'renovate.json must disable major updates for @types/node');
 });
 
 test('dependabot automerge rejects pull requests from forks', () => {

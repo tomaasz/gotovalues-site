@@ -448,4 +448,3 @@ Security enforcement is enabled by default. This phase is mostly copy-only, but 
 - Preserve the typed content-first architecture and current page/component boundaries.
 - Run the repository test command and `pnpm lint` after code changes; run the production build for the phase gate.
 - Never add secrets, `.env` contents, unverified claims, invented testimonials, logos, named case studies, benchmarks, savings percentages, prices, team-size claims, or certifications.
-

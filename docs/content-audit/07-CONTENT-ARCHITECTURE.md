@@ -1,6 +1,6 @@
 # 07 — Rekomendowana struktura oferty i architektura treści
 
-**Data:** 2026-11-27  
+**Data:** 2026-11-27
 **Kierunek bazowy:** Opcja A — Dwutorowy partner technologiczny dla małych i średnich firm (z zachowaniem estetyki `DESIGN.md` — „The Working Drawing” bez przebudowy systemu wizualnego).
 
 ---
@@ -33,8 +33,8 @@ Zamiast mieszać naprawę laptopa z budową aplikacji w jednej płaskiej liście
   - zdalny i lokalny helpdesk, poczta firmowa (Microsoft 365 / Google Workspace), uporządkowane dostępy oraz sprawdzone kopie zapasowe (backup).
 - **Wartość:** ciągłość pracy bez gaszenia pożarów i jeden bezpośredni kontakt zamiast infolinii.
 
-> **Dlaczego 3 filary w tej kolejności?**  
-> Gdy Filar 1 i Filar 2 otwierają ofertę (albo gdy wszystkie 3 są ułożone jako „Technologia pod kontrolą: od podstaw IT po procesy i aplikacje”), odbiorca z MŚP od razu widzi partnera o wysokich kompetencjach biznesowo-inżynieryjnych, a lokalna mała firma nadal błyskawicznie odnajduje sieci, sprzęt, backup i helpdesk (dodatkowo wsparte dedykowaną podstroną `/uslugi-it-dla-firm`).  
+> **Dlaczego 3 filary w tej kolejności?**
+> Gdy Filar 1 i Filar 2 otwierają ofertę (albo gdy wszystkie 3 są ułożone jako „Technologia pod kontrolą: od podstaw IT po procesy i aplikacje”), odbiorca z MŚP od razu widzi partnera o wysokich kompetencjach biznesowo-inżynieryjnych, a lokalna mała firma nadal błyskawicznie odnajduje sieci, sprzęt, backup i helpdesk (dodatkowo wsparte dedykowaną podstroną `/uslugi-it-dla-firm`).
 > *Uwaga alternatywna:* Jeśli Tomasz zdecyduje, że lokalne IT ma być na pozycji 1 w tabeli na `/`, to i tak powinno nosić nazwę biznesową **„Stabilne IT, sieci i stała opieka”** (zamiast osobnego wiersza „Naprawa i konfiguracja komputerów”), aby nie rozbijać serwisu na 3 z 4 wierszy i nie spychać analizy/aplikacji/AI na margines.
 
 ---

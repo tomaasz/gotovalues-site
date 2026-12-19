@@ -1,7 +1,7 @@
 # 13 — Brief wdrożeniowy dla przyszłego planowania GSD (`gotovalues.com`)
 
-**Data:** 2026-11-27  
-**Status:** **SZKIC PLANISTYCZNY — NIE URUCHAMIAĆ PRZED ZATWIERDZENIEM DECYZJI WŁAŚCICIELA** (zob. [`12-FINAL-REPORT.md` §8](12-FINAL-REPORT.md))  
+**Data:** 2026-11-27
+**Status:** **SZKIC PLANISTYCZNY — NIE URUCHAMIAĆ PRZED ZATWIERDZENIEM DECYZJI WŁAŚCICIELA** (zob. [`12-FINAL-REPORT.md` §8](12-FINAL-REPORT.md))
 **Przeznaczenie:** gotowe wejście techniczne i redakcyjne do przyszłej fazy GSD (po wyborze kierunku A/B/C/D i udzieleniu odpowiedzi na pytania właściciela).
 
 ---

@@ -1,7 +1,7 @@
 # 03 — Audyt treści, copy i wiarygodności `gotovalues.com`
 
-**Data:** 2026-11-27  
-**Zakres:** strona główna, podstrony ofertowe, formularze, FAQ, stopka, metadane i endpointy dla modeli AI.  
+**Data:** 2026-11-27
+**Zakres:** strona główna, podstrony ofertowe, formularze, FAQ, stopka, metadane i endpointy dla modeli AI.
 **Tryb:** audyt analityczny; bez zmian w kodzie i bez założeń wykraczających poza dostarczone źródła.
 
 ## Werdykt w jednym zdaniu
@@ -88,8 +88,8 @@ Blog ma 17 wpisów i — według `01-CURRENT-STATE.md` — wszystkie dotyczą AI
 
 Na stronie głównej, której H1 mówi „Sprawne IT dla małej firmy i JDG”, stopka linkuje do:
 
-> „SupportFlow AI”  
-> „TriageFlow”  
+> „SupportFlow AI”
+> „TriageFlow”
 > „Kalkulator ROI”
 
 (`gv_prod_audit.json`, `/`, pola `footer`). Dla odbiorcy szukającego lokalnego wsparcia IT są to obce, nieobjaśnione produkty. Dla odbiorcy szukającego automatyzacji jest to sygnał, że strona główna jest serwisem komputerowym, a nie ofertą B2B.
@@ -371,10 +371,10 @@ Jeżeli formularz ma być różny dla dwóch ścieżek, nie należy udawać, że
 
 **Obecne punkty:**
 
-> „Jeden kontakt zamiast infolinii”  
-> „Zdalnie od ręki, lokalnie na miejscu”  
-> „Kopie zapasowe i bezpieczeństwo”  
-> „Prosty język i jasna wycena”  
+> „Jeden kontakt zamiast infolinii”
+> „Zdalnie od ręki, lokalnie na miejscu”
+> „Kopie zapasowe i bezpieczeństwo”
+> „Prosty język i jasna wycena”
 > „Od sprawnej sieci po proste narzędzia”
 
 **Diagnoza:** Pierwsze cztery punkty opisują wygodę obsługi i serwis. Piąty dopiero wraca do narzędzi. „Bez infolinii” jest przewagą organizacyjną, nie wartością dla procesu. „Zdalnie od ręki” powtarza ryzykowny absolut.

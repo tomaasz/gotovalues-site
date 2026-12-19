@@ -1,6 +1,6 @@
 # 09 — Tone of Voice marki `gotovalues`
 
-**Data:** 2026-11-27  
+**Data:** 2026-11-27
 **Podstawa:** synteza `PRODUCT.md`, `DESIGN.md`, `02-BRAND-STRATEGY.md`, `03-CONTENT-AUDIT.md` i `04-UX-CRO-AUDIT.md`.
 
 ---
@@ -59,8 +59,8 @@ Przy pisaniu lub redagowaniu dowolnego opisu oferty stosuj kolejność:
 
 ## 5. Przykłady transformacji (przed → po)
 
-- **Przed:** *„Gdy poza sprawnym IT chcesz ograniczyć ręczne przepisywanie danych, dokładam prostą stronę, integrację albo lekkie narzędzie.”*  
+- **Przed:** *„Gdy poza sprawnym IT chcesz ograniczyć ręczne przepisywanie danych, dokładam prostą stronę, integrację albo lekkie narzędzie.”*
   **Po:** *„Gdy zespół traci czas na ręczne przepisywanie informacji między programami, łączę istniejące narzędzia albo buduję brakujący moduł dopasowany do sposobu pracy firmy.”*
 
-- **Przed:** *„Tomasz Gołaszewski. Twój lokalny i zdalny partner IT. Łączę codzienne wsparcie IT — sieci, naprawy komputerów i pomoc zdalną — z praktycznym doświadczeniem w porządkowaniu danych i prostych narzędzi.”*  
+- **Przed:** *„Tomasz Gołaszewski. Twój lokalny i zdalny partner IT. Łączę codzienne wsparcie IT — sieci, naprawy komputerów i pomoc zdalną — z praktycznym doświadczeniem w porządkowaniu danych i prostych narzędzi.”*
   **Po:** *„Tomasz Gołaszewski — łączę doświadczenie biznesowo-operacyjne (leasing, zarządzanie aktywami, wycena maszyn, cyfryzacja procesów) z praktyczną inżynierią IT, analizą danych i tworzeniem aplikacji webowych.”*
