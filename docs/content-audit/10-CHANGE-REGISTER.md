@@ -1,9 +1,9 @@
 # 10 — Rejestr zmian treści, UX i SEO (`gotovalues.com`)
 
-**Data:** 2026-11-27  
-**Legenda priorytetów:**  
-- **P0 (Krytyczny)** — sprzeczność tożsamości, błąd kontekstu formularza, błąd SEO lub obietnica bez pokrycia; do naprawy w pierwszej kolejności po decyzji strategicznej.  
-- **P1 (Wysoki)** — kluczowe podniesienie wartości komunikowanej oferty, hierarchii i konwersji.  
+**Data:** 2026-11-27
+**Legenda priorytetów:**
+- **P0 (Krytyczny)** — sprzeczność tożsamości, błąd kontekstu formularza, błąd SEO lub obietnica bez pokrycia; do naprawy w pierwszej kolejności po decyzji strategicznej.
+- **P1 (Wysoki)** — kluczowe podniesienie wartości komunikowanej oferty, hierarchii i konwersji.
 - **P2 (Średni / rozwojowy)** — dopracowanie podstron, bloga i dedykowanej architektury lokalnego SEO.
 
 ---

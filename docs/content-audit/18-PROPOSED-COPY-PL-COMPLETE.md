@@ -1,6 +1,6 @@
 # 18 — Komplet proponowanych treści w języku polskim (z wariantami do wyboru)
 
-**Data:** 2026-11-27  
+**Data:** 2026-11-27
 **Zasady redakcyjne zastosowane w poniższych tekstach:**
 - Nazwa marki zawsze małą literą: `gotovalues`.
 - Brak sformułowań umniejszających wartość (*„tylko proste narzędzia”*, *„dodatkowo”*, *„drobne poprawki”*, *„małe wsparcie”*).
@@ -47,7 +47,7 @@
 
 ## 2. Cztery filary oferty — Arkusz 2 (`PartsListSheet`) (Punkt 3 i 6)
 
-**Nagłówek sekcji:** `Zakres usług`  
+**Nagłówek sekcji:** `Zakres usług`
 **Krótki wstęp (1 zdanie):** `Każdy temat zaczynam od diagnozy: jeśli wystarczy konfiguracja obecnych narzędzi, nie proponuję budowy systemu od zera.`
 
 ### Poz. 1 — Automatyzacja i integracje
@@ -92,7 +92,7 @@
 
 ## 3. Sekcja Portfolio: Projekty autorskie i rozwiązania (Punkty 8 i 9)
 
-**Nagłówek sekcji:** `Projekty autorskie i rozwiązania`  
+**Nagłówek sekcji:** `Projekty autorskie i rozwiązania`
 **Nota jawności (1–2 zdania nad kartami):** `Poniżej pokazuję wyłącznie realny warsztat `gotovalues`: własne produkty webowe oraz zanonimizowane rozwiązania techniczne. Wyraźnie oddzielam projekty autorskie od wdrożeń komercyjnych i scenariuszy modelowych publikowanych na blogu.`
 
 ### Karta A — Cavi *(Badge: `Projekt autorski gotovalues`)*
