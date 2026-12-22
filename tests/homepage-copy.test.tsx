@@ -7,6 +7,7 @@ import { afterEach, describe, mock, test } from "node:test";
 import assert from "node:assert/strict";
 
 import { DrawingSheet, PackagesSheet, PartsListSheet, ToolCategoriesSheet } from "../src/components/home/home-sheets";
+import { SheetTabs } from "../src/components/home/sheet-tabs";
 import { ContactForm } from "../src/components/contact-form";
 import { SiteHeader } from "../src/components/site-header";
 import { Footer } from "../src/components/footer";
@@ -145,5 +146,42 @@ describe("homepage copy", () => {
 
     const homePageSource = readFileSync(new URL("../src/app/page.tsx", import.meta.url), "utf-8");
     assert.equal(/ProofSheet/.test(homePageSource), false);
+  });
+
+  test("updates the live formula bar and coordinate rulers when switching drawing revisions", () => {
+    const { container } = render(
+      <>
+        <SheetTabs />
+        <DrawingSheet />
+      </>,
+    );
+
+    assert.equal(container.querySelectorAll(".gv-workbook-tab").length, 7);
+    assert.match(container.querySelector(".gv-formula-expr")?.textContent ?? "", /=STAN_OBECNY/);
+    assert.equal(container.querySelector(".gv-formula-ref")?.textContent, "A1:C2");
+
+    const revB = screen.getByRole("radio", { name: /Integracje i raporty/i });
+    fireEvent.click(revB);
+
+    assert.match(container.querySelector(".gv-formula-expr")?.textContent ?? "", /=AUTOMATYZACJA/);
+    assert.equal(container.querySelector(".gv-formula-ref")?.textContent, "B1:C3");
+  });
+
+  test("pre-selects the chosen package in ContactForm when clicking a package CTA", () => {
+    render(
+      <>
+        <PackagesSheet />
+        <ContactForm showPackageSelect />
+      </>,
+    );
+
+    const select = screen.getByRole("combobox", { name: /Pakiet/i }) as HTMLSelectElement;
+    assert.equal(select.value, "");
+
+    const links = screen.getAllByRole("link", { name: /Wybierz do rozmowy/i });
+    assert.equal(links.length, 5);
+    fireEvent.click(links[1]);
+
+    assert.equal(select.value, "Narzędzie wewnętrzne (wycena po diagnozie)");
   });
 });

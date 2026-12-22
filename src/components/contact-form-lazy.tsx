@@ -4,11 +4,11 @@ import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState } from 'react';
 
 import type { ContactFormProps } from '@/components/contact-form';
+import { PACKAGE_SELECT_EVENT } from '@/components/package-select-link';
 import { logger } from '@/lib/logger';
 
-// ⚡ Bolt: Lazy load the heavy ContactForm client component because it's only visible below the fold.
-// 🎯 Why: Reduces main thread blocking and JS bundle size for the initial page load by extracting react-dom/client and form state management into a separate chunk.
-// 📊 Impact: Expected ~30-50kb reduction in initial JS payload.
+// Lazy-load ContactForm below the fold so initial JS stays light while still
+// mounting immediately on #kontakt navigation, package selection, or idle.
 const ContactFormChunk = dynamic<ContactFormProps>(
   () =>
     import('./contact-form')
@@ -22,14 +22,15 @@ const ContactFormChunk = dynamic<ContactFormProps>(
         return Fallback;
       }),
   {
-    ssr: false, // Defer fetching/rendering this client-only interactive form to the client side.
+    ssr: false,
   },
 );
 
-// Load chunk on intersection, #kontakt navigation, or browser idle so initial paint stays light
-// without leaving a blank column when jumping directly to #kontakt or rendering the full page.
 export function ContactFormLazy(props: ContactFormProps) {
   const [shouldLoad, setShouldLoad] = useState(false);
+  const [pendingPackageId, setPendingPackageId] = useState<string | undefined>(
+    props.initialPackageId,
+  );
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -45,7 +46,17 @@ export function ContactFormLazy(props: ContactFormProps) {
         load();
       }
     };
+
+    const onSelectPackage = (event: Event) => {
+      const detail = (event as CustomEvent<{ packageId?: string }>).detail;
+      if (detail?.packageId) {
+        setPendingPackageId(detail.packageId);
+      }
+      load();
+    };
+
     window.addEventListener('hashchange', onHashChange);
+    window.addEventListener(PACKAGE_SELECT_EVENT, onSelectPackage);
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -65,17 +76,47 @@ export function ContactFormLazy(props: ContactFormProps) {
 
     return () => {
       window.removeEventListener('hashchange', onHashChange);
+      window.removeEventListener(PACKAGE_SELECT_EVENT, onSelectPackage);
       window.clearTimeout(idleTimer);
       observer.disconnect();
     };
   }, []);
 
   return (
-    <div ref={containerRef} style={{ minHeight: '400px' }}>
+    <div ref={containerRef} style={{ minHeight: '420px' }}>
       {shouldLoad ? (
-        <ContactFormChunk {...props} />
+        <ContactFormChunk {...props} initialPackageId={pendingPackageId} />
       ) : (
-        <p className="helper-text">Ładowanie formularza kontaktowego…</p>
+        <div className="contact-form contact-form-skeleton" aria-busy="true">
+          <span className="sr-only">Ładowanie formularza kontaktowego…</span>
+          <div className="field-grid">
+            <div className="skeleton-field">
+              <span className="skeleton-label" />
+              <span className="skeleton-input" />
+            </div>
+            <div className="skeleton-field">
+              <span className="skeleton-label" />
+              <span className="skeleton-input" />
+            </div>
+            <div className="skeleton-field">
+              <span className="skeleton-label" />
+              <span className="skeleton-input" />
+            </div>
+          </div>
+          {props.showPackageSelect ? (
+            <div className="skeleton-field">
+              <span className="skeleton-label" />
+              <span className="skeleton-input" />
+            </div>
+          ) : null}
+          <div className="skeleton-field">
+            <span className="skeleton-label" />
+            <span className="skeleton-textarea" />
+          </div>
+          <div className="skeleton-actions">
+            <span className="skeleton-button" />
+          </div>
+        </div>
       )}
     </div>
   );

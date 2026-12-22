@@ -1,15 +1,23 @@
 ---
 name: gotovalues
-description: The client's operational process drawn as a technical working drawing on one paper sheet.
+description: Modern Fluent Excel / SharePoint minimalist workbook — soft mist canvas, crisp white sheets, hairline cell borders, subtle corners, and calm pastel semantic accents anchored by gotovalues sage green.
 colors:
-  paper: "#faf8f5"
-  ink: "#2a2623"
-  sage: "#4e8b76"
-  sage-deep: "#2f5e4e"
-  ink-soft: "#5a524c"
-  grid: "#e3eae6"
-  sage-wash: "rgb(78 139 118 / 0.1)"
-  danger: "#8f3c34"
+  canvas: "#f3f5f3"
+  paper: "#ffffff"
+  surface-subtle: "#f6f8f7"
+  ink: "#1f2421"
+  ink-soft: "#525d57"
+  border: "#d8e0db"
+  border-strong: "#bac7bf"
+  sage: "#2e7d63"
+  sage-deep: "#1f5e49"
+  sage-wash: "#e8f3ee"
+  grid: "#e8efeb"
+  tint-sage: "#e8f3ee"
+  tint-sky: "#ebf4f9"
+  tint-lavender: "#f2effa"
+  tint-sand: "#faf3e6"
+  danger: "#9e3a32"
 typography:
   display:
     fontFamily: "Archivo, system-ui, sans-serif"
@@ -17,24 +25,24 @@ typography:
     fontWeight: 700
     lineHeight: 1.02
     letterSpacing: "-0.025em"
-    fontVariation: "'wdth' 88"
+    fontVariation: "'wdth' 92"
   headline:
     fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "clamp(1.75rem, 3vw, 2.6rem)"
+    fontSize: "clamp(1.75rem, 3vw, 2.55rem)"
     fontWeight: 700
     lineHeight: 1.02
     letterSpacing: "-0.025em"
-    fontVariation: "'wdth' 88"
+    fontVariation: "'wdth' 92"
   title:
     fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "clamp(1.2rem, 1.6vw, 1.45rem)"
+    fontSize: "clamp(1.18rem, 1.55vw, 1.42rem)"
     fontWeight: 700
-    lineHeight: 1.02
+    lineHeight: 1.15
     letterSpacing: "-0.01em"
-    fontVariation: "'wdth' 88"
+    fontVariation: "'wdth' 92"
   lede:
     fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "1.08rem"
+    fontSize: "1.04rem"
     fontWeight: 400
     lineHeight: 1.55
   body:
@@ -47,95 +55,35 @@ typography:
     fontFamily: "Archivo, system-ui, sans-serif"
     fontSize: "0.72rem"
     fontWeight: 700
-    letterSpacing: "0.06em"
+    letterSpacing: "0.05em"
   annotation:
     fontFamily: "JetBrains Mono, ui-monospace, monospace"
     fontSize: "0.74rem"
     fontWeight: 400
     letterSpacing: "0.02em"
 rounded:
-  none: "0"
-  control: "2px"
+  control: "6px"
+  cell: "8px"
+  sheet: "12px"
   balloon: "50%"
 spacing:
-  sheet-pad: "clamp(16px, 2.4vw, 32px)"
+  sheet-pad: "clamp(18px, 2.4vw, 32px)"
   grid-step: "24px"
   cell: "10px 14px"
-  sheet-gap: "40px"
-  sheet-gap-mobile: "28px"
+  sheet-gap: "32px"
+  sheet-gap-mobile: "24px"
   max-width: "1180px"
-components:
-  button-primary:
-    backgroundColor: "{colors.sage-deep}"
-    textColor: "{colors.paper}"
-    rounded: "{rounded.control}"
-    padding: "0 20px"
-    height: "48px"
-  button-primary-hover:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper}"
-  button-secondary:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.control}"
-    padding: "0 20px"
-    height: "48px"
-  button-secondary-hover:
-    backgroundColor: "{colors.sage-wash}"
-  title-block-submit:
-    backgroundColor: "{colors.sage-deep}"
-    textColor: "{colors.paper}"
-    rounded: "{rounded.none}"
-    height: "56px"
-  title-block-submit-hover:
-    backgroundColor: "{colors.ink}"
-  title-block-cell:
-    backgroundColor: "transparent"
-    textColor: "{colors.ink}"
-    typography: "{typography.body}"
-    padding: "{spacing.cell}"
-  title-block-cell-focus:
-    backgroundColor: "{colors.sage-wash}"
-  field-input:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.control}"
-    padding: "12px 14px"
-  position-balloon:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    typography: "{typography.annotation}"
-    rounded: "{rounded.balloon}"
-    size: "26px"
-  revision-row-selected:
-    backgroundColor: "{colors.sage-wash}"
-    textColor: "{colors.ink}"
-  revision-id-selected:
-    backgroundColor: "{colors.sage-deep}"
-    textColor: "{colors.paper}"
-    width: "52px"
-  sheet:
-    backgroundColor: "{colors.paper}"
-    rounded: "{rounded.none}"
-    padding: "{spacing.sheet-pad}"
-  nav-link:
-    textColor: "{colors.ink}"
-    typography: "{typography.body}"
-  nav-link-hover:
-    textColor: "{colors.sage-deep}"
 ---
 
 # Design System: gotovalues
 
 ## Overview
 
-**Creative North Star: "The Working Drawing"**
+**Creative North Star: "Fluent Spreadsheet" (Modern Excel 365 / SharePoint Minimalist)**
 
-Every page is a sheet from a technical drawing set (ISO 128 conventions): a paper sheet with a framed border, a faint sage drafting grid, ink linework at three line weights, numbered position balloons, dimension lines, a title block and a revision table. Content is presented as parts of a drawing, not as marketing panels. The offer is a parts list (*wykaz części*), the products are detail views (*szczegół A / B*), the FAQ is the notes field (*uwagi*), the author is the *opracował* cell, and the contact form is the title block itself.
+Every page is a clean, airy workbook inspired by modern Excel 365 and SharePoint: a soft mint-mist canvas (`#f3f5f3`) supporting crisp white sheets (`#ffffff`) with gentle hairline cell rules (`#d8e0db` / `#bac7bf`), soft Fluent corners (`6px` controls, `8px` inner workbooks, `12px` sheets), whisper-light ambient elevation, a live interactive formula bar (`A1:C2 | fx | =...`), sticky workbook sheet tabs (`01 Start` – `07 Kontakt`), and calm pastel semantic tints (sage, sky, lavender, warm sand) for quick visual scanning.
 
-The world is built from three logo colours and nothing else. All tone comes from line weight, dashing and 45° hatching, never from grey fills, blur or tonal gradients. Density is that of a real drawing: tight ruled cells, small monospace annotation, then one large, semi-condensed grotesk title per sheet. Motion belongs to the drawing. The process diagram redraws stroke by stroke when the visitor picks a revision, and stays still on first paint and under reduced motion.
-
-The user explicitly rejected these directions: the dark AI-startup look (neon, gradients, robots), the faceless corporate software-house look, a magazine or overly artistic look, and any colour that is not in the logo.
+The direction preserves `gotovalues`'s approachable, no-nonsense precision while rejecting dark AI-startup neon, heavy gradients, harsh 2px brutalist black boxes, and corporate stock bloat.
 
 **Key Characteristics:**
 - One paper sheet per section, framed in a 2px ink rule, square corners.

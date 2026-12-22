@@ -49,7 +49,7 @@ export function CookieConsent() {
   return (
     <section
       aria-label="Ustawienia prywatności i plików cookie"
-      className="fixed inset-x-0 bottom-0 z-50 max-h-[45vh] overflow-y-auto border-t-2 border-foreground bg-background px-4 py-3 text-foreground"
+      className="fixed inset-x-0 bottom-0 z-50 max-h-[45vh] overflow-y-auto border-t border-[var(--gv-border-strong)] bg-[var(--gv-paper)] px-4 py-3 text-foreground shadow-[0_-4px_16px_rgb(31_36_33_/_0.06)]"
     >
       <div className="mx-auto max-w-[1180px] space-y-2 md:flex md:flex-wrap md:items-center md:gap-x-6 md:gap-y-2 md:space-y-0">
         <p className="text-xs leading-relaxed text-muted-foreground md:flex-1">

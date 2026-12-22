@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ContactFormLazy as ContactForm } from "@/components/contact-form-lazy";
 import { ContactSignals } from "@/components/contact-signals";
+import { PackageSelectLink } from "@/components/package-select-link";
 import { SectionHeading } from "@/components/section-heading";
 import { SiteHeader } from "@/components/site-header";
 import { getPostsByPillar } from "@/content/blog";
@@ -117,32 +118,58 @@ export function ServiceLanding({ content }: { content: ServiceLandingContent }) 
           <section className="section" id="pakiety">
             <SectionHeading eyebrow="Pakiety" heading={siteContent.packages.heading} />
             <p className="lede">{siteContent.packages.intro}</p>
-            <div className="pillar-grid">
-              {siteContent.packages.items.map((item) => (
-                <article className="surface pillar-card" key={item.id}>
-                  <p className="eyebrow">{item.price}</p>
-                  <h3>{item.name}</h3>
-                  <p>{item.audience}</p>
-                  <p>{item.summary}</p>
-                  <ul className="contact-points">
-                    {item.items.map((entry) => (
-                      <li key={entry}>{entry}</li>
-                    ))}
-                  </ul>
-                  {item.note ? <p>{item.note}</p> : null}
-                </article>
-              ))}
+            <div className="service-packages-stack">
+              <div className="pillar-grid">
+                {siteContent.packages.items.slice(0, 3).map((item) => (
+                  <article className="surface pillar-card" key={item.id}>
+                    <p className="eyebrow">{item.price}</p>
+                    <h3>{item.name}</h3>
+                    <p>{item.audience}</p>
+                    <p>{item.summary}</p>
+                    <ul className="contact-points">
+                      {item.items.map((entry) => (
+                        <li key={entry}>{entry}</li>
+                      ))}
+                    </ul>
+                    {item.note ? <p>{item.note}</p> : null}
+                    <PackageSelectLink packageId={item.id} className="text-link">
+                      Wybierz do rozmowy →
+                    </PackageSelectLink>
+                  </article>
+                ))}
+              </div>
+              <div className="approach-grid">
+                {siteContent.packages.items.slice(3).map((item) => (
+                  <article className="surface pillar-card" key={item.id}>
+                    <p className="eyebrow">{item.price}</p>
+                    <h3>{item.name}</h3>
+                    <p>{item.audience}</p>
+                    <p>{item.summary}</p>
+                    <ul className="contact-points">
+                      {item.items.map((entry) => (
+                        <li key={entry}>{entry}</li>
+                      ))}
+                    </ul>
+                    {item.note ? <p>{item.note}</p> : null}
+                    <PackageSelectLink packageId={item.id} className="text-link">
+                      Wybierz do rozmowy →
+                    </PackageSelectLink>
+                  </article>
+                ))}
+              </div>
             </div>
-            <ul className="contact-points">
-              {siteContent.packages.rules.map((rule) => (
-                <li key={rule}>{rule}</li>
-              ))}
-            </ul>
+            <div className="service-rules-box">
+              <ul className="contact-points">
+                {siteContent.packages.rules.map((rule) => (
+                  <li key={rule}>{rule}</li>
+                ))}
+              </ul>
+            </div>
           </section>
 
           <section className="section">
             <SectionHeading eyebrow="Ceny" heading="Pytania o pakiety i wycenę" />
-            <div className="pillar-grid">
+            <div className="approach-grid">
               {siteContent.packages.pricingFaq.map((faq) => (
                 <article className="surface pillar-card" key={faq.q}>
                   <h3>{faq.q}</h3>
@@ -155,7 +182,7 @@ export function ServiceLanding({ content }: { content: ServiceLandingContent }) 
           <section className="section">
             <SectionHeading eyebrow="Bezpieczeństwo" heading={siteContent.aiSafety.heading} />
             <p className="lede">{siteContent.aiSafety.intro}</p>
-            <div className="pillar-grid">
+            <div className="approach-grid">
               {siteContent.aiSafety.points.map((point) => (
                 <article className="surface pillar-card" key={point.title}>
                   <h3>{point.title}</h3>

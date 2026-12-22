@@ -1,70 +1,92 @@
-/* @hermes/design-tokens — gotovalues "working drawing" world.
+/* @hermes/design-tokens — gotovalues "Fluent Spreadsheet" world.
  *
  * Site-specific layer on top of the shared Hermes tokens. It does not change
  * any shared primitive, so other consumers of this package are unaffected.
  *
- * World: the client's process drawn as a technical working drawing — paper
- * sheet, ink linework, sage accents, title block and revision table.
- * Rule: three logo colours only; tones come from hatching and line weight,
- * never from grey fills, gradients or blur.
+ * World: modern Excel 365 / SharePoint minimalist spreadsheet — soft mist
+ * canvas, crisp white workbook sheets, hairline cell borders, subtle corners,
+ * and calm pastel semantic tints anchored by the gotovalues sage-green brand.
  */
 
 :root {
-  /* ── Colour (fixed by the logo, see brand/logo/README.md) ─────────────── */
-  --gv-paper: #faf8f5;
-  --gv-ink: #2a2623;
-  --gv-sage: #4e8b76; /* graphics and large text only: 3.75:1 on paper */
-  --gv-sage-deep: #2f5e4e; /* text, links, filled controls: 7:1 on paper */
+  /* ── Surfaces & neutrals ──────────────────────────────────────────────── */
+  --gv-canvas: #f3f5f3; /* calm airy workbook canvas */
+  --gv-paper: #ffffff; /* crisp sheet / card surface */
+  --gv-surface-subtle: #f6f8f7; /* ribbon, table headers, coordinate bars */
+  --gv-ink: #1f2421; /* primary readable ink (15.6:1 on white) */
+  --gv-ink-soft: #525d57; /* secondary copy (6.7:1 on white) */
+  --gv-border: #d8e0db; /* hairline spreadsheet cell rule */
+  --gv-border-strong: #bac7bf; /* defined sheet / control outline */
+  --gv-grid: #e8efeb; /* whisper-soft drafting grid */
 
-  /* Derived from the three colours above — never a neutral grey. */
-  --gv-ink-soft: #5a524c; /* secondary text, 7.4:1 on paper */
-  --gv-grid: #e3eae6; /* drafting grid, sage tinted */
-  --gv-sage-wash: rgb(78 139 118 / 0.1); /* selected row, hover wash */
-  --gv-danger: #8f3c34; /* form errors only */
+  /* ── Brand primary (Excel Emerald-Sage, anchored in gotovalues logo) ─── */
+  --gv-sage: #2e7d63; /* strokes, dots, accent highlights */
+  --gv-sage-deep: #1f5e49; /* text, links, filled controls (7.7:1 on white) */
+  --gv-sage-wash: #e8f3ee; /* active cell & hover wash */
+  --gv-danger: #9e3a32; /* form errors only */
 
-  /* ── Line weights (ISO 128: thick visible outline, thin dimension) ─────── */
-  --gv-line-thick: 2px;
-  --gv-line: 1.5px;
+  /* ── Soft pastel semantic tints (Excel / SharePoint conditional accents) ─ */
+  --gv-tint-sage: #e8f3ee;
+  --gv-tint-sage-border: #a9d0bf;
+  --gv-tint-sage-ink: #1f5e49;
+
+  --gv-tint-sky: #ebf4f9;
+  --gv-tint-sky-border: #b5d3e3;
+  --gv-tint-sky-ink: #1d526b;
+
+  --gv-tint-lavender: #f2effa;
+  --gv-tint-lavender-border: #ccc3e6;
+  --gv-tint-lavender-ink: #463870;
+
+  --gv-tint-sand: #faf3e6;
+  --gv-tint-sand-border: #e2cfa9;
+  --gv-tint-sand-ink: #6e4c17;
+
+  /* ── Line weights ─────────────────────────────────────────────────────── */
+  --gv-line-thick: 1.5px;
+  --gv-line: 1px;
   --gv-line-thin: 1px;
 
-  /* ── Section hatching (ISO 128 cross-section, 45°) ────────────────────── */
+  /* ── Subtle diagonal rasters (kept softer for modern Fluent look) ─────── */
   --gv-hatch: repeating-linear-gradient(
     45deg,
     transparent 0 6px,
-    rgb(78 139 118 / 0.55) 6px 7px
+    rgb(46 125 99 / 0.22) 6px 7px
   );
-  /* Sparse sage raster: tone for selected / focused / hover states. */
   --gv-hatch-sparse: repeating-linear-gradient(
     45deg,
-    transparent 0 5px,
-    rgb(78 139 118 / 0.3) 5px 6px
+    transparent 0 6px,
+    rgb(46 125 99 / 0.12) 6px 7px
   );
   --gv-hatch-ink: repeating-linear-gradient(
     45deg,
-    transparent 0 5px,
-    rgb(42 38 35 / 0.35) 5px 6px
+    transparent 0 6px,
+    rgb(31 36 33 / 0.14) 6px 7px
   );
 
   /* ── Typography ───────────────────────────────────────────────────────── */
-  /* Families are injected by next/font in src/app/layout.tsx. */
   --gv-font-display: var(--font-display), "Archivo", system-ui, sans-serif;
   --gv-font-body: var(--font-display), "Archivo", system-ui, sans-serif;
   --gv-font-mono: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
 
-  --gv-title-size: clamp(2.6rem, 5.4vw, 5.25rem); /* drawing title, one scale */
-  --gv-h2-size: clamp(1.75rem, 3vw, 2.6rem);
-  --gv-h3-size: clamp(1.2rem, 1.6vw, 1.45rem);
-  --gv-annot-size: 0.74rem; /* dimension and annotation text */
-  --gv-title-stretch: 88%; /* semi-condensed lettering */
+  --gv-title-size: clamp(2.6rem, 5.4vw, 5.25rem);
+  --gv-h2-size: clamp(1.75rem, 3vw, 2.55rem);
+  --gv-h3-size: clamp(1.18rem, 1.55vw, 1.42rem);
+  --gv-annot-size: 0.74rem;
+  --gv-title-stretch: 92%;
   --gv-tracking-title: -0.025em;
-  --gv-tracking-annot: 0.06em;
+  --gv-tracking-annot: 0.05em;
 
-  /* ── Geometry ─────────────────────────────────────────────────────────── */
-  --gv-radius: 2px; /* drawings have no rounded panels */
-  --gv-sheet-pad: clamp(16px, 2.4vw, 32px);
+  /* ── Geometry & whisper elevation (Fluent 2 / SharePoint softness) ────── */
+  --gv-radius: 6px;
+  --gv-radius-cell: 8px;
+  --gv-radius-sheet: 12px;
+  --gv-sheet-pad: clamp(18px, 2.4vw, 32px);
   --gv-grid-step: 24px;
+  --gv-shadow-sheet: 0 1px 2px rgb(31 36 33 / 0.04), 0 6px 20px rgb(31 36 33 / 0.035);
+  --gv-shadow-card: 0 1px 2px rgb(31 36 33 / 0.04), 0 3px 10px rgb(31 36 33 / 0.025);
 
   /* ── Motion ───────────────────────────────────────────────────────────── */
-  --gv-ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* exponential ease-out */
-  --gv-draw-duration: 900ms;
+  --gv-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --gv-draw-duration: 850ms;
 }

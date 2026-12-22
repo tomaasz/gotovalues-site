@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { SiteHeader } from "@/components/site-header";
 
 export default function NotFound() {
@@ -12,6 +14,14 @@ export default function NotFound() {
           <p className="lede">
             Strona, której szukasz, nie istnieje lub została przeniesiona.
           </p>
+          <div className="hero-actions">
+            <Link className="button button-primary" href="/">
+              Wróć na stronę główną
+            </Link>
+            <Link className="button button-secondary" href="/blog">
+              Zobacz blog
+            </Link>
+          </div>
         </div>
       </section>
     </main>

@@ -1,7 +1,12 @@
 'use client';
 
-import { startTransition, useState } from 'react';
+import { startTransition, useEffect, useState } from 'react';
 
+import {
+  clearLastSelectedPackageId,
+  getLastSelectedPackageId,
+  PACKAGE_SELECT_EVENT,
+} from '@/components/package-select-link';
 import { siteContent } from '@/content/site';
 import { trackEvent } from '@/lib/analytics';
 import { logger } from '@/lib/logger';
@@ -11,7 +16,14 @@ export type ContactFormProps = {
   messagePlaceholder?: string;
   submitLabel?: string;
   showPackageSelect?: boolean;
+  initialPackageId?: string;
 };
+
+function resolvePackageOptionValue(packageId?: string | null): string {
+  if (!packageId) return '';
+  const match = siteContent.packages.items.find((item) => item.id === packageId);
+  return match ? `${match.name} (${match.price})` : '';
+}
 
 const initialState = {
   status: 'idle' as 'idle' | 'success' | 'error',
@@ -28,9 +40,47 @@ export function ContactForm({
   messagePlaceholder = DEFAULT_MESSAGE_PLACEHOLDER,
   submitLabel = DEFAULT_SUBMIT_LABEL,
   showPackageSelect = false,
+  initialPackageId,
 }: ContactFormProps) {
   const [state, setState] = useState(initialState);
   const [pending, setPending] = useState(false);
+  const [selectedPackage, setSelectedPackage] = useState(() =>
+    resolvePackageOptionValue(initialPackageId ?? getLastSelectedPackageId()),
+  );
+  const [packageHighlighted, setPackageHighlighted] = useState(false);
+
+  useEffect(() => {
+    if (!showPackageSelect) return;
+
+    const initialFromParam =
+      typeof window !== 'undefined'
+        ? new URLSearchParams(window.location.search).get('pakiet')
+        : null;
+    const candidate = initialPackageId ?? getLastSelectedPackageId() ?? initialFromParam;
+    const resolved = resolvePackageOptionValue(candidate);
+    if (resolved) {
+      setSelectedPackage(resolved);
+      clearLastSelectedPackageId();
+    }
+
+    let highlightTimer: number | undefined;
+    const onSelectPackage = (event: Event) => {
+      const detail = (event as CustomEvent<{ packageId?: string }>).detail;
+      const nextValue = resolvePackageOptionValue(detail?.packageId);
+      if (!nextValue) return;
+      setSelectedPackage(nextValue);
+      clearLastSelectedPackageId();
+      setPackageHighlighted(true);
+      window.clearTimeout(highlightTimer);
+      highlightTimer = window.setTimeout(() => setPackageHighlighted(false), 1200);
+    };
+
+    window.addEventListener(PACKAGE_SELECT_EVENT, onSelectPackage);
+    return () => {
+      window.removeEventListener(PACKAGE_SELECT_EVENT, onSelectPackage);
+      window.clearTimeout(highlightTimer);
+    };
+  }, [initialPackageId, showPackageSelect]);
 
   async function handleSubmit(formData: FormData) {
     setPending(true);
@@ -149,11 +199,16 @@ export function ContactForm({
       </div>
 
       {showPackageSelect ? (
-        <div className="field">
+        <div className={`field${packageHighlighted ? ' field-select-highlighted' : ''}`}>
           <label htmlFor="package-input">
             Pakiet <span className="optional-indicator">(opcjonalnie)</span>
           </label>
-          <select id="package-input" name="package" defaultValue="">
+          <select
+            id="package-input"
+            name="package"
+            value={selectedPackage}
+            onChange={(event) => setSelectedPackage(event.target.value)}
+          >
             <option value="">Nie wiem jeszcze — doradź mi</option>
             {siteContent.packages.items.map((item) => (
               <option key={item.id} value={`${item.name} (${item.price})`}>
