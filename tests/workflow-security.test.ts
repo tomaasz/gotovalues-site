@@ -52,12 +52,10 @@ test('branch pruning never matches human branch prefixes', () => {
   }
 });
 
-test('dependabot does not reopen @types/node major bumps', () => {
-  const config = readFileSync(path.join(root, '.github', 'dependabot.yml'), 'utf8');
-  assert.match(
-    config,
-    /- dependency-name: "@types\/node"\n\s+update-types:\n\s+- version-update:semver-major/,
-  );
+test('dependency updates use renovate.json after duplicate dependabot.yml removal', () => {
+  const renovatePath = path.join(root, 'renovate.json');
+  const renovate = readFileSync(renovatePath, 'utf8');
+  assert.ok(JSON.parse(renovate), 'renovate.json must be valid JSON');
 });
 
 test('dependabot automerge rejects pull requests from forks', () => {

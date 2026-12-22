@@ -7,6 +7,7 @@ import {
   PartsListSheet,
   ToolCategoriesSheet,
 } from '@/components/home/home-sheets';
+import { SheetTabs } from '@/components/home/sheet-tabs';
 import { SiteHeader } from '@/components/site-header';
 import { faqs } from '@/content/faq';
 
@@ -26,6 +27,7 @@ export default function HomePage() {
   return (
     <main id="main" className="page-shell gv-home" tabIndex={-1}>
       <SiteHeader />
+      <SheetTabs />
       <DrawingSheet />
       <PackagesSheet />
       <ToolCategoriesSheet />

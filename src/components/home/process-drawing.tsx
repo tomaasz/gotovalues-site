@@ -12,6 +12,8 @@ import { trackEvent } from '@/lib/analytics';
 
 type NodeKind = 'source' | 'manual' | 'tool' | 'app' | 'decision';
 
+export type RevisionId = '0' | 'A' | 'B' | 'C';
+
 type DrawingNode = {
   id: string;
   label: string;
@@ -29,11 +31,15 @@ type DrawingEdge = {
   accent?: boolean;
 };
 
-type Revision = {
-  id: '0' | 'A' | 'B' | 'C';
+export type Revision = {
+  id: RevisionId;
   name: string;
   when: string;
   dimension: string;
+  cellRef: string;
+  formula: string;
+  activeCols: ReadonlyArray<'A' | 'B' | 'C' | 'D' | 'E' | 'F'>;
+  activeRows: ReadonlyArray<'1' | '2' | '3' | '4'>;
   nodes: DrawingNode[];
   edges: DrawingEdge[];
   /** The route reaches value: draw the sage stop-dot from the logo. */
@@ -45,12 +51,16 @@ const BOX_H = 40;
 
 const DECISION: DrawingNode = { id: 'decision', label: 'Sprawna praca', x: 432, y: 290, w: 128, kind: 'decision' };
 
-const REVISIONS: Revision[] = [
+export const REVISIONS: Revision[] = [
   {
     id: '0',
     name: 'Stan obecny',
     when: 'rozproszone dane, ręczne przepisywanie albo kłopoty ze sprzętem i IT',
     dimension: 'dziś: rozproszone pliki, ręczna praca i nieuporządkowane środowisko IT',
+    cellRef: 'A1:C2',
+    formula: '=STAN_OBECNY(Poczta; Arkusze; Sprzęt) → ręczna praca',
+    activeCols: ['A', 'B', 'C'],
+    activeRows: ['1', '2'],
     reachesValue: false,
     nodes: [
       { id: 'mail', label: 'Poczta / pliki', x: 30, y: 30, kind: 'source' },
@@ -75,6 +85,10 @@ const REVISIONS: Revision[] = [
     name: 'Wsparcie IT i sprzęt',
     when: 'konfiguracja komputerów, serwerów plików (NAS), sieci, poczty i kopii zapasowych',
     dimension: 'wariant A: sprawny sprzęt, poczta i automatyczne kopie zapasowe',
+    cellRef: 'A1:B3',
+    formula: '=WSPARCIE_IT(Komputery; NAS; Kopie) → sprawna praca',
+    activeCols: ['A', 'B'],
+    activeRows: ['1', '2', '3'],
     reachesValue: true,
     nodes: [
       { id: 'hw', label: 'Komputery / sprzęt', x: 15, y: 30, w: 150, kind: 'source' },
@@ -95,6 +109,10 @@ const REVISIONS: Revision[] = [
     name: 'Integracje i raporty',
     when: 'połączone arkusze Excela, poczta i programy oraz automatyczne zestawienia',
     dimension: 'wariant B: dane przepływają same, a raporty odświeżają się jednym kliknięciem',
+    cellRef: 'B1:C3',
+    formula: '=AUTOMATYZACJA(Excel; Poczta; Programy) → raport 1 kliknięciem',
+    activeCols: ['B', 'C'],
+    activeRows: ['1', '2', '3'],
     reachesValue: true,
     nodes: [
       { id: 'mail', label: 'Poczta / pliki', x: 30, y: 30, kind: 'source' },
@@ -117,6 +135,10 @@ const REVISIONS: Revision[] = [
     name: 'Własne narzędzie i AI',
     when: 'prosty program w przeglądarce albo automatyzacja dokumentów pod Twoje potrzeby',
     dimension: 'wariant C: program dopasowany do pracy i punktowa pomoc AI',
+    cellRef: 'A2:C4',
+    formula: '=APLIKACJA(Proces; AI) → narzędzie na miarę',
+    activeCols: ['A', 'B', 'C'],
+    activeRows: ['2', '3', '4'],
     reachesValue: true,
     nodes: [
       { id: 'data', label: 'Pliki / dokumenty', x: 20, y: 30, w: 140, kind: 'source' },
@@ -165,12 +187,36 @@ function NodeShape({ node, index, hatchId }: { node: DrawingNode; index: number;
   );
 }
 
-export function ProcessDrawing() {
-  const [revisionId, setRevisionId] = useState<Revision['id']>('0');
-  const [hasInteracted, setHasInteracted] = useState(false);
+type ProcessDrawingProps = {
+  revisionId?: RevisionId;
+  hasInteracted?: boolean;
+  onSelectRevision?: (id: RevisionId) => void;
+};
+
+export function ProcessDrawing({
+  revisionId: controlledRevisionId,
+  hasInteracted: controlledHasInteracted,
+  onSelectRevision,
+}: ProcessDrawingProps = {}) {
+  const [internalRevisionId, setInternalRevisionId] = useState<RevisionId>('0');
+  const [internalHasInteracted, setInternalHasInteracted] = useState(false);
+
+  const revisionId = controlledRevisionId ?? internalRevisionId;
+  const hasInteracted = controlledHasInteracted ?? internalHasInteracted;
+
   const groupName = `rev-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
   const revision = REVISIONS.find((item) => item.id === revisionId) ?? REVISIONS[0];
   const sources = revision.nodes.filter((node) => node.kind !== 'decision');
+
+  const handleSelect = (id: RevisionId) => {
+    if (onSelectRevision) {
+      onSelectRevision(id);
+    } else {
+      setInternalHasInteracted(true);
+      setInternalRevisionId(id);
+    }
+    trackEvent('drawing_revision_selected', { revision_id: id });
+  };
 
   return (
     <div className="gv-drawing-block">
@@ -188,13 +234,21 @@ export function ProcessDrawing() {
           </defs>
           <g key={revision.id}>
             {revision.edges.map((edge, index) => (
-              <path
-                key={`${revision.id}-edge-${index}`}
-                d={toPath(edge.points)}
-                pathLength={edge.manual ? undefined : 1}
-                className={`gv-edge${edge.manual ? ' gv-edge-manual' : ''}${edge.accent ? ' gv-edge-accent' : ''}`}
-                style={{ '--i': index } as React.CSSProperties}
-              />
+              <g key={`${revision.id}-edge-${index}`}>
+                <path
+                  d={toPath(edge.points)}
+                  pathLength={edge.manual ? undefined : 1}
+                  className={`gv-edge${edge.manual ? ' gv-edge-manual' : ''}${edge.accent ? ' gv-edge-accent' : ''}`}
+                  style={{ '--i': index } as React.CSSProperties}
+                />
+                {edge.accent && revision.reachesValue ? (
+                  <path
+                    d={toPath(edge.points)}
+                    className="gv-edge-signal"
+                    aria-hidden="true"
+                  />
+                ) : null}
+              </g>
             ))}
             {revision.nodes.map((node, index) => (
               <NodeShape key={`${revision.id}-${node.id}`} node={node} index={index} hatchId={`${groupName}-hatch`} />
@@ -247,11 +301,7 @@ export function ProcessDrawing() {
               name={groupName}
               value={item.id}
               checked={item.id === revisionId}
-              onChange={() => {
-                setHasInteracted(true);
-                setRevisionId(item.id);
-                trackEvent('drawing_revision_selected', { revision_id: item.id });
-              }}
+              onChange={() => handleSelect(item.id)}
             />
             <span className="gv-revision-id">{item.id}</span>
             <span className="gv-revision-name">{item.name}</span>

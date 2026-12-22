@@ -125,8 +125,9 @@ textarea {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding: 38px 0 14px;
-  margin-bottom: 28px;
+  min-height: 66px;
+  padding: 14px 0 12px;
+  margin-bottom: 24px;
   border-bottom: var(--gv-line-thick) solid var(--gv-ink);
   background: var(--gv-paper);
 }
@@ -175,8 +176,8 @@ summary:focus-visible {
 }
 
 .surface {
-  border: var(--gv-line) solid var(--gv-ink);
-  border-radius: var(--gv-radius);
+  border: var(--gv-line-thick) solid var(--gv-ink);
+  border-radius: 0;
   background: var(--gv-paper);
 }
 
@@ -185,7 +186,7 @@ summary:focus-visible {
   grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr);
   gap: 28px;
   align-items: start;
-  padding: 34px 38px;
+  padding: 32px 36px;
   overflow: hidden;
 }
 
@@ -599,13 +600,17 @@ h3 {
   min-height: 40px;
   padding: 0 14px;
   border: var(--gv-line) solid var(--gv-ink);
-  border-radius: var(--gv-radius);
+  border-radius: 0;
   background: var(--gv-paper);
   color: var(--gv-ink);
   font-family: var(--font-display), system-ui, sans-serif;
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
+  transition:
+    background-color 0.16s var(--gv-ease-out),
+    border-color 0.16s var(--gv-ease-out),
+    color 0.16s var(--gv-ease-out);
 }
 
 .blog-filter-btn:hover,
@@ -918,9 +923,13 @@ h3 {
   align-content: start;
   align-self: start;
   padding: 18px;
-  border: var(--gv-line-thin) solid var(--line);
-  border-radius: var(--gv-radius);
-  background: var(--gv-paper);
+  border: var(--gv-line) solid var(--gv-ink);
+  border-radius: 0;
+  background-color: var(--gv-paper);
+  background-image:
+    linear-gradient(var(--gv-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--gv-grid) 1px, transparent 1px);
+  background-size: var(--gv-grid-step) var(--gv-grid-step);
 }
 
 .hero-panel-card,
@@ -929,9 +938,46 @@ h3 {
 .pillar-card,
 .product-card,
 .contact-form {
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
+  position: relative;
+  border: var(--gv-line) solid var(--gv-ink);
+  border-radius: 0;
   background: var(--panel);
+}
+
+.pillar-card,
+.approach-card {
+  transition:
+    border-color 0.16s var(--gv-ease-out),
+    background-color 0.16s var(--gv-ease-out);
+}
+
+.pillar-card::after,
+.approach-card::after {
+  content: '';
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--gv-paper);
+  background: var(--gv-sage-deep);
+  opacity: 0;
+  transition: opacity 0.16s var(--gv-ease-out);
+  pointer-events: none;
+}
+
+.pillar-card:hover,
+.approach-card:hover {
+  border-color: var(--gv-sage-deep);
+}
+
+.pillar-card:hover::after,
+.approach-card:hover::after {
+  opacity: 1;
+}
+
+.blog-card:hover {
+  background: var(--gv-sage-wash);
 }
 
 .hero-panel-card {
@@ -997,12 +1043,25 @@ h3 {
 }
 
 .hero-chip {
-  padding: 10px 14px;
-  border: var(--gv-line-thin) solid var(--gv-sage);
-  border-radius: var(--gv-radius);
-  color: var(--accent-strong);
-  font-size: 0.92rem;
+  padding: 8px 12px;
+  border: var(--gv-line-thin) solid var(--gv-ink);
+  border-radius: 0;
+  color: var(--gv-ink);
+  font-family: var(--gv-font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
   background: var(--gv-paper);
+  transition:
+    background-color 0.16s var(--gv-ease-out),
+    border-color 0.16s var(--gv-ease-out),
+    color 0.16s var(--gv-ease-out);
+}
+
+a.hero-chip:hover,
+a.hero-chip:focus-visible {
+  border-color: var(--gv-sage-deep);
+  background: var(--gv-sage-wash);
+  color: var(--gv-sage-deep);
 }
 
 .section {
@@ -1025,6 +1084,14 @@ h3 {
 .text-link {
   color: var(--accent-strong);
   font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: var(--gv-line);
+  text-underline-offset: 5px;
+  transition: color 0.18s var(--gv-ease-out);
+}
+
+.text-link:hover {
+  color: var(--gv-ink);
 }
 
 .pillar-grid {
@@ -1046,9 +1113,10 @@ h3 {
 }
 
 .approach-card {
+  position: relative;
   padding: 24px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
+  border: var(--gv-line) solid var(--gv-ink);
+  border-radius: 0;
   background: var(--panel);
 }
 
@@ -1444,14 +1512,21 @@ h3 {
 @media (max-width: 720px) {
   .page-shell {
     width: min(calc(100% - 24px), var(--max-width));
-    padding-top: 16px;
+    padding-top: 10px;
   }
 
   .site-header {
     position: static;
-    padding-top: 0;
+    min-height: 0;
+    gap: 10px;
+    padding: 4px 0 10px;
+    margin-bottom: 18px;
     min-width: 0;
     max-width: 100%;
+  }
+
+  .brand-mark-logo {
+    height: 25px;
   }
 
   .site-nav {
@@ -1459,12 +1534,14 @@ h3 {
     width: 100%;
     max-width: 100%;
     min-width: 0;
-    gap: 2px 18px;
-    padding-top: 8px;
+    gap: 2px 14px;
+    padding-top: 6px;
+    font-size: 0.86rem;
     border-top: var(--gv-line-thin) solid var(--gv-ink);
   }
 
   .site-nav a {
+    padding: 5px 0;
     white-space: nowrap;
   }
 
