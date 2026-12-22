@@ -96,7 +96,7 @@ export default function HowIWorkPage() {
           eyebrow="Podejście"
           heading="Dobór właściwego poziomu rozwiązania zamiast jednego schematu"
         />
-        <div className="pillar-grid">
+        <div className="approach-grid">
           {landing.audiences.map((audience) => (
             <article className="surface pillar-card" key={audience.slug}>
               <h3>{audience.title}</h3>

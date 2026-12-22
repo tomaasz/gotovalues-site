@@ -16,12 +16,18 @@ const LOGO_DOT_PATH =
   "M27,205 C27,194.51 35.51,186 46,186 C56.49,186 65,194.51 65,205 C65,215.49 56.49,224 46,224 C35.51,224 27,215.49 27,205 Z";
 
 const COLORS = {
-  paper: "#FAF8F5",
-  ink: "#2A2623",
-  inkSoft: "#5A524C",
-  sage: "#4E8B76",
-  sageDeep: "#2F5E4E",
-  grid: "#E3EAE6",
+  canvas: "#F3F5F3",
+  paper: "#FFFFFF",
+  surfaceSubtle: "#F6F8F7",
+  ink: "#1F2421",
+  inkSoft: "#525D57",
+  border: "#D8E0DB",
+  borderStrong: "#BAC7BF",
+  sage: "#2E7D63",
+  sageDeep: "#1F5E49",
+  tintSage: "#E8F3EE",
+  tintSageBorder: "#A9D0BF",
+  grid: "#E8EFEB",
 } as const;
 
 let fontsPromise: Promise<
@@ -91,10 +97,10 @@ export async function renderDrawingOgCard(options: DrawingOgCardOptions): Promis
           height: "100%",
           display: "flex",
           position: "relative",
-          backgroundColor: COLORS.paper,
+          backgroundColor: COLORS.canvas,
           color: COLORS.ink,
           fontFamily: "Archivo",
-          padding: 24,
+          padding: 28,
         }}
       >
         {/* Subtle drafting grid (24px step) */}
@@ -128,214 +134,212 @@ export async function renderDrawingOgCard(options: DrawingOgCardOptions): Promis
           ))}
         </svg>
 
-        {/* Outer 1px drawing sheet margin + inner 2px ink frame */}
+        {/* Soft Fluent Excel / SharePoint workbook sheet */}
         <div
           style={{
             position: "relative",
             width: "100%",
             height: "100%",
             display: "flex",
-            border: `1px solid ${COLORS.ink}`,
-            padding: 12,
-            backgroundColor: "transparent",
+            flexDirection: "column",
+            justifyContent: "space-between",
+            border: `1.5px solid ${COLORS.borderStrong}`,
+            borderRadius: 16,
+            backgroundColor: COLORS.paper,
+            overflow: "hidden",
           }}
         >
+          {/* Header row */}
           <div
             style={{
-              width: "100%",
-              height: "100%",
               display: "flex",
-              flexDirection: "column",
+              alignItems: "center",
               justifyContent: "space-between",
-              border: `2px solid ${COLORS.ink}`,
-              backgroundColor: COLORS.paper,
+              padding: "22px 38px",
+              backgroundColor: COLORS.surfaceSubtle,
+              borderBottom: `1px solid ${COLORS.border}`,
             }}
           >
-            {/* Header row */}
+            <svg width="210" height="43" viewBox="19 14 1072.5 218">
+              <path fill={COLORS.ink} d={LOGO_INK_PATH} />
+              <path fill={COLORS.sage} d={LOGO_DOT_PATH} />
+            </svg>
+
+            <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+              <span
+                style={{
+                  fontFamily: "JetBrains Mono",
+                  fontSize: 15,
+                  fontWeight: 600,
+                  color: COLORS.sageDeep,
+                  backgroundColor: COLORS.tintSage,
+                  border: `1px solid ${COLORS.tintSageBorder}`,
+                  borderRadius: 999,
+                  padding: "6px 14px",
+                  letterSpacing: "0.05em",
+                }}
+              >
+                {options.sheetCode}
+              </span>
+              <div
+                style={{
+                  width: 34,
+                  height: 34,
+                  borderRadius: 999,
+                  border: `1.5px solid ${COLORS.borderStrong}`,
+                  backgroundColor: COLORS.paper,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  fontFamily: "JetBrains Mono",
+                  fontSize: 14,
+                  fontWeight: 600,
+                  color: COLORS.ink,
+                }}
+              >
+                {options.positionNumber}
+              </div>
+              <span
+                style={{
+                  fontFamily: "JetBrains Mono",
+                  fontSize: 15,
+                  fontWeight: 400,
+                  color: COLORS.inkSoft,
+                }}
+              >
+                {options.metaRight}
+              </span>
+            </div>
+          </div>
+
+          {/* Main content field */}
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
+              flexGrow: 1,
+              padding: "28px 42px",
+              gap: 20,
+            }}
+          >
             <div
               style={{
+                fontSize: headingSize,
+                fontWeight: 700,
+                lineHeight: 1.06,
+                letterSpacing: "-0.02em",
+                color: COLORS.ink,
                 display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                padding: "22px 36px",
-                borderBottom: `2px solid ${COLORS.ink}`,
               }}
             >
-              <svg width="210" height="43" viewBox="19 14 1072.5 218">
-                <path fill={COLORS.ink} d={LOGO_INK_PATH} />
-                <path fill={COLORS.sage} d={LOGO_DOT_PATH} />
-              </svg>
-
-              <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-                <span
-                  style={{
-                    fontFamily: "JetBrains Mono",
-                    fontSize: 16,
-                    fontWeight: 600,
-                    color: COLORS.inkSoft,
-                    letterSpacing: "0.06em",
-                  }}
-                >
-                  {options.sheetCode}
-                </span>
-                <div
-                  style={{
-                    width: 34,
-                    height: 34,
-                    borderRadius: 999,
-                    border: `2px solid ${COLORS.ink}`,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    fontFamily: "JetBrains Mono",
-                    fontSize: 15,
-                    fontWeight: 600,
-                    color: COLORS.ink,
-                  }}
-                >
-                  {options.positionNumber}
-                </div>
-                <span
-                  style={{
-                    fontFamily: "JetBrains Mono",
-                    fontSize: 16,
-                    fontWeight: 400,
-                    color: COLORS.inkSoft,
-                  }}
-                >
-                  {options.metaRight}
-                </span>
-              </div>
+              {safeTitle}
             </div>
 
-            {/* Main content field */}
+            <div
+              style={{
+                fontSize: 23,
+                fontWeight: 400,
+                lineHeight: 1.45,
+                color: COLORS.inkSoft,
+                maxWidth: 980,
+                display: "flex",
+              }}
+            >
+              {safeDescription}
+            </div>
+          </div>
+
+          {/* Footer status/action ribbon */}
+          <div
+            style={{
+              display: "flex",
+              borderTop: `1px solid ${COLORS.border}`,
+              backgroundColor: COLORS.surfaceSubtle,
+              height: 90,
+            }}
+          >
             <div
               style={{
                 display: "flex",
                 flexDirection: "column",
                 justifyContent: "center",
                 flexGrow: 1,
-                padding: "28px 40px",
-                gap: 20,
+                padding: "0 38px",
+                borderRight: `1px solid ${COLORS.border}`,
+                gap: 6,
               }}
             >
-              <div
+              <span
                 style={{
-                  fontSize: headingSize,
-                  fontWeight: 700,
-                  lineHeight: 1.06,
-                  letterSpacing: "-0.02em",
-                  color: COLORS.ink,
-                  display: "flex",
-                }}
-              >
-                {safeTitle}
-              </div>
-
-              <div
-                style={{
-                  fontSize: 23,
-                  fontWeight: 400,
-                  lineHeight: 1.45,
+                  fontFamily: "JetBrains Mono",
+                  fontSize: 12,
+                  fontWeight: 600,
                   color: COLORS.inkSoft,
-                  maxWidth: 980,
-                  display: "flex",
+                  letterSpacing: "0.08em",
                 }}
               >
-                {safeDescription}
-              </div>
+                {options.topicLabel}
+              </span>
+              <span
+                style={{
+                  fontSize: 19,
+                  fontWeight: 700,
+                  color: COLORS.ink,
+                }}
+              >
+                {options.topicValue}
+              </span>
             </div>
 
-            {/* Title block footer (tabliczka rysunkowa) */}
             <div
               style={{
                 display: "flex",
-                borderTop: `2px solid ${COLORS.ink}`,
-                height: 92,
+                flexDirection: "column",
+                justifyContent: "center",
+                width: 300,
+                padding: "0 28px",
+                borderRight: `1px solid ${COLORS.border}`,
+                gap: 6,
               }}
             >
-              <div
+              <span
                 style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "center",
-                  flexGrow: 1,
-                  padding: "0 36px",
-                  borderRight: `1px solid ${COLORS.ink}`,
-                  gap: 6,
+                  fontFamily: "JetBrains Mono",
+                  fontSize: 12,
+                  fontWeight: 600,
+                  color: COLORS.inkSoft,
+                  letterSpacing: "0.08em",
                 }}
               >
-                <span
-                  style={{
-                    fontFamily: "JetBrains Mono",
-                    fontSize: 13,
-                    fontWeight: 600,
-                    color: COLORS.inkSoft,
-                    letterSpacing: "0.08em",
-                  }}
-                >
-                  {options.topicLabel}
-                </span>
-                <span
-                  style={{
-                    fontSize: 20,
-                    fontWeight: 700,
-                    color: COLORS.ink,
-                  }}
-                >
-                  {options.topicValue}
-                </span>
-              </div>
+                ADRES
+              </span>
+              <span
+                style={{
+                  fontFamily: "JetBrains Mono",
+                  fontSize: 17,
+                  fontWeight: 600,
+                  color: COLORS.sageDeep,
+                }}
+              >
+                {options.urlLabel}
+              </span>
+            </div>
 
-              <div
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "center",
-                  width: 300,
-                  padding: "0 28px",
-                  borderRight: `1px solid ${COLORS.ink}`,
-                  gap: 6,
-                }}
-              >
-                <span
-                  style={{
-                    fontFamily: "JetBrains Mono",
-                    fontSize: 13,
-                    fontWeight: 600,
-                    color: COLORS.inkSoft,
-                    letterSpacing: "0.08em",
-                  }}
-                >
-                  ADRES
-                </span>
-                <span
-                  style={{
-                    fontFamily: "JetBrains Mono",
-                    fontSize: 18,
-                    fontWeight: 600,
-                    color: COLORS.sageDeep,
-                  }}
-                >
-                  {options.urlLabel}
-                </span>
-              </div>
-
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  width: 230,
-                  backgroundColor: COLORS.sageDeep,
-                  color: COLORS.paper,
-                  fontSize: 19,
-                  fontWeight: 700,
-                  letterSpacing: "0.02em",
-                }}
-              >
-                {options.ctaLabel}
-              </div>
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                width: 230,
+                backgroundColor: COLORS.sageDeep,
+                color: COLORS.paper,
+                fontSize: 18,
+                fontWeight: 700,
+                letterSpacing: "0.02em",
+              }}
+            >
+              {options.ctaLabel}
             </div>
           </div>
         </div>

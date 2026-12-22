@@ -45,11 +45,14 @@
   --border: var(--ds-border); --input: var(--ds-input); --ring: var(--ds-ring);
   --radius: var(--gv-radius);
 
-  /* Site-level override (shared package untouched): filled controls use deep
-     sage so white labels reach 7:1 instead of 4:1 on #4E8B76. */
-  --ds-primary: 160 33% 28%;
-  --ds-accent: 160 33% 28%;
-  --ds-ring: 160 33% 28%;
+  /* Site-level override (shared package untouched): align shadcn/Tailwind
+     primitives with the Fluent Excel / SharePoint palette. */
+  --ds-background: 120 11% 96%;
+  --ds-foreground: 144 7% 13%;
+  --ds-border: 143 11% 86%;
+  --ds-primary: 160 50% 25%;
+  --ds-accent: 160 50% 25%;
+  --ds-ring: 160 50% 25%;
 
   /* ── gotovalues backward compatibility ─────────────────────────────────── */
   /* Mapped onto the "Fluent Spreadsheet" world (packages/design-tokens/src/gotovalues-drawing.css). */
@@ -226,6 +229,16 @@ summary:focus-visible {
   height: 6px;
   border-radius: 50%;
   background: var(--gv-sage);
+}
+
+time.eyebrow {
+  border-color: var(--gv-border);
+  background: var(--gv-surface-subtle);
+  color: var(--gv-ink-soft);
+}
+
+time.eyebrow::before {
+  display: none;
 }
 
 .angle-tag {
@@ -501,12 +514,14 @@ h3 {
 }
 
 .blog-share-bar {
-  margin-top: 40px;
-  padding-top: 28px;
-  border-top: var(--gv-line-thick) solid var(--gv-ink);
+  margin-top: 36px;
+  padding: 22px 24px;
+  border: 1px solid var(--gv-border);
+  border-radius: var(--gv-radius-cell);
+  background: var(--gv-surface-subtle);
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
 }
 
 .blog-share-copy {
@@ -683,19 +698,20 @@ h3 {
 .blog-quick-answer {
   margin: 0 0 28px;
   padding: 18px 20px;
-  border: var(--gv-line-thin) solid var(--gv-ink);
-  border-left: 4px solid var(--gv-sage-deep);
-  background: var(--gv-sage-wash);
+  border: 1px solid var(--gv-tint-sage-border);
+  border-left: 3px solid var(--gv-sage);
+  border-radius: var(--gv-radius-cell);
+  background: var(--gv-tint-sage);
 }
 
 .blog-quick-answer-label {
   margin: 0 0 6px;
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.76rem;
-  font-weight: 600;
+  font-size: 0.74rem;
+  font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--gv-sage-deep);
+  color: var(--gv-tint-sage-ink);
 }
 
 .blog-quick-answer p:last-child {
@@ -708,7 +724,7 @@ h3 {
 .blog-sources {
   margin-top: 32px;
   padding-top: 22px;
-  border-top: var(--gv-line-thin) solid var(--gv-ink);
+  border-top: 1px solid var(--gv-border);
 }
 
 .blog-sources ul {
@@ -735,8 +751,9 @@ h3 {
 .blog-related-service {
   margin-top: 32px;
   padding: 22px 24px;
-  border: var(--gv-line) solid var(--gv-ink);
-  background: var(--gv-paper);
+  border: 1px solid var(--gv-tint-sky-border);
+  border-radius: var(--gv-radius-cell);
+  background: var(--gv-tint-sky);
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -766,7 +783,18 @@ h3 {
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  background: var(--gv-sage-wash);
+  border-color: var(--gv-tint-sand-border);
+  background: var(--gv-tint-sand);
+}
+
+.local-callout .eyebrow {
+  border-color: var(--gv-tint-sand-border);
+  background: var(--gv-paper);
+  color: var(--gv-tint-sand-ink);
+}
+
+.local-callout .eyebrow::before {
+  background: var(--gv-tint-sand-ink);
 }
 
 .local-callout h2 {
@@ -788,10 +816,11 @@ h3 {
 
 .blog-content code {
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.9em;
-  padding: 1px 5px;
-  border: var(--gv-line-thin) solid var(--gv-line);
-  background: var(--gv-paper);
+  font-size: 0.88em;
+  padding: 2px 6px;
+  border: 1px solid var(--gv-border);
+  border-radius: 4px;
+  background: var(--gv-surface-subtle);
 }
 
 /* ── kalkulator ROI ─────────────────────────────────────────────────────── */
@@ -1125,10 +1154,76 @@ a.hero-chip:focus-visible {
   color: var(--gv-ink);
 }
 
-.pillar-grid {
+.pillar-grid,
+.faq-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
+}
+
+.faq-list {
+  overflow: hidden;
+}
+
+.faq-item {
+  border-top: 1px solid var(--gv-border);
+}
+
+.faq-item:first-child {
+  border-top: 0;
+}
+
+.faq-item summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 22px;
+  font-weight: 700;
+  font-size: 1.02rem;
+  line-height: 1.35;
+  list-style: none;
+  cursor: pointer;
+  transition:
+    background-color 0.16s var(--gv-ease-out),
+    color 0.16s var(--gv-ease-out);
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: '';
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background:
+    linear-gradient(var(--gv-ink-soft), var(--gv-ink-soft)) center / 14px 1.75px no-repeat,
+    linear-gradient(var(--gv-ink-soft), var(--gv-ink-soft)) center / 1.75px 14px no-repeat;
+}
+
+.faq-item[open] summary {
+  background: var(--gv-sage-wash);
+  color: var(--gv-sage-deep);
+}
+
+.faq-item[open] summary::after {
+  background: linear-gradient(var(--gv-sage-deep), var(--gv-sage-deep)) center / 14px 1.75px no-repeat;
+}
+
+.faq-item summary:hover {
+  background: var(--gv-surface-subtle);
+  color: var(--gv-sage-deep);
+}
+
+.faq-item p {
+  margin: 0;
+  padding: 12px 22px 18px;
+  max-width: 74ch;
+  color: var(--gv-ink-soft);
+  line-height: 1.65;
 }
 
 .product-grid {
@@ -1236,13 +1331,18 @@ a.hero-chip:focus-visible {
   display: grid;
   gap: 24px;
   padding: 22px;
-  border: var(--gv-line) solid var(--gv-ink);
+  border: 1px solid var(--gv-border-strong);
+  border-radius: var(--gv-radius-cell);
   background: var(--gv-paper);
-  transition: background-color 0.2s var(--gv-ease-out);
+  box-shadow: var(--gv-shadow-card);
+  transition:
+    background-color 0.2s var(--gv-ease-out),
+    border-color 0.2s var(--gv-ease-out);
 }
 
 .product-card:hover,
 .product-card:focus-visible {
+  border-color: var(--gv-sage);
   background: var(--gv-sage-wash);
 }
 
@@ -1261,9 +1361,9 @@ a.hero-chip:focus-visible {
   position: relative;
   min-height: 248px;
   padding: 18px;
-  border: var(--gv-line-thin) solid var(--gv-ink);
+  border: 1px solid var(--gv-border);
   border-radius: var(--gv-radius);
-  background: var(--gv-paper);
+  background: var(--gv-surface-subtle);
   overflow: hidden;
 }
 
@@ -1338,22 +1438,23 @@ a.hero-chip:focus-visible {
 .tag-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
 }
 
 .tag-list li {
-  padding: 6px 14px;
-  border: 1px solid rgba(42, 52, 46, 0.14);
-  border-radius: var(--gv-radius);
-  color: var(--text-soft);
-  font-size: 0.82rem;
-  background: var(--gv-paper);
+  padding: 4px 10px;
+  border: 1px solid var(--gv-border);
+  border-radius: 999px;
+  color: var(--gv-ink-soft);
+  font-family: var(--gv-font-mono);
+  font-size: 0.74rem;
+  background: var(--gv-surface-subtle);
   line-height: 1.4;
 }
 
 /* tag-list pills nie powinny dziedziczyć kropkowych bulletów po pillar-card li */
 .pillar-card .tag-list li {
-  padding: 6px 14px;
+  padding: 4px 10px;
 }
 
 .pillar-card .tag-list li::before {
@@ -1526,6 +1627,7 @@ a.hero-chip:focus-visible {
   .hero,
   .contact-card,
   .pillar-grid,
+  .faq-grid,
   .product-grid,
   .product-card-compact,
   .about-points,
