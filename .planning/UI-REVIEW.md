@@ -4,7 +4,7 @@
 - **Scope:** Full site visual & code audit across `/`, `/aplikacje`, `/automatyzacja`, `/dane-i-analityka`, `/wsparcie-it`, `/wsparcie-it/powiat-wyszkowski-wolominski`, `/jak-pracuje`, `/blog`, `/blog/[slug]`, `/polityka-prywatnosci`, `/not-found`, and dynamic `/blog/opengraph-image`.
 - **Design contract:** `DESIGN.md` ("Fluent Spreadsheet" — modern Excel 365 / SharePoint calm aesthetic)
 - **Viewports inspected:** Desktop `1440×900` (above-the-fold + full-page), Mobile `390×844`
-- **Overall Score:** **22 / 24**
+- **Overall Score:** **24 / 24** (updated after resolving all 3 audit follow-ups)
 
 ---
 
@@ -16,8 +16,8 @@
 | Visuals | **4 / 4** | Cohesive modern Excel 365 / SharePoint workbook identity across homepage, subpages, blog articles, callouts, FAQ accordions, and Open Graph cards (`1200×630`). Live formula bar, `A–F` / `1–4` coordinate rulers, side-by-side package columns (`subgrid`), and subtle emerald active-cell handles deliver authentic character without clutter. |
 | Color | **4 / 4** | Calm mist canvas (`#f3f5f3`) + crisp white sheets (`#ffffff`) + hairline borders (`#d8e0db` / `#bac7bf`) + 4 harmonious pastel accents (sage, sky, lavender, warm sand). All text/background pairs exceed WCAG AA (body ink `15.6:1`, soft ink `6.7:1`, deep sage `7.7:1`, pastel ink tokens `6.5:1–8.8:1`). |
 | Typography | **4 / 4** | Single industrial grotesk (`Archivo`) paired strictly with `JetBrains Mono` for coordinates, formulas, prices, dates, and tags. Balanced display wrapping, tabular numerals (`tnum`), clear hierarchy, comfortable `62–76ch` article measure. |
-| Spacing | **3 / 4** | Above-the-fold `1440×900` fits the formula bar, process drawing, all 4 revisions (`0/A/B/C`), and both primary/secondary CTA buttons cleanly above the cookie strip. Mobile `390×844` has zero horizontal overflow. Minor remaining gap: on 3-column grids when a subpage section has 4 or 5 items (e.g., `/aplikacje#pakiety` 5 cards, `aiSafety.points` 4 cards), the second row leaves trailing empty grid slots on desktop. |
-| Experience Design | **3 / 4** | Interactive revision switcher smoothly updates coordinate rulers, formula bar, SVG diagram, and status bar with full `prefers-reduced-motion: reduce` support and zero first-paint animation loops. Sticky workbook tabs track scroll via `IntersectionObserver`. Minor remaining opportunity: `ContactFormLazy` shows a plain text loading label for ~400ms before hydration instead of a matching skeleton card, and clicking "Wybierz do rozmowy →" in a package column could pre-select that package in `#kontakt`. |
+| Spacing | **4 / 4** | Above-the-fold `1440×900` fits the formula bar, process drawing, all 4 revisions (`0/A/B/C`), and both primary/secondary CTA buttons cleanly above the cookie strip. Mobile `390×844` has zero horizontal overflow. All desktop grids across `/`, `/jak-pracuje`, and `/aplikacje` (3+2 packages, 2×2 pricing FAQ, 2×2 AI safety) balance with zero orphan columns. |
+| Experience Design | **4 / 4** | Interactive revision switcher smoothly updates coordinate rulers, formula bar, SVG diagram, and status bar with full `prefers-reduced-motion: reduce` support and zero first-paint animation loops. Sticky workbook tabs track scroll via `IntersectionObserver`. Package CTAs pre-select the chosen package in `#kontakt`, and `ContactFormLazy` renders a matching ruled form skeleton during lazy hydration. |
 
 ---
 
@@ -29,8 +29,8 @@
 
 ---
 
-## Top 3 Remaining Opportunities (Backlog)
+## Audit Follow-ups Resolved
 
-1. **Pre-select package on `#kontakt` click:** Pass `?pakiet=<id>` or state when clicking `Wybierz do rozmowy →` in `PackagesSheet` (`COL A`–`COL E`) so the package dropdown in `ContactForm` auto-selects the visitor's choice.
-2. **Balanced grid for 4–5 item sections on `/aplikacje`:** Use the 3+2 workbook layout (or `repeat(2, 1fr)` for 4-item grids like `aiSafety.points`) on `/aplikacje` so desktop rows have zero trailing orphan columns.
-3. **Structured placeholder for `ContactFormLazy`:** Replace the single-line loading text with a lightweight ruled field-skeleton box matching the contact form geometry to avoid visual jump during the 400ms lazy mount.
+1. **Pre-select package on `#kontakt` click (`PackageSelectLink` + `ContactForm` + `ContactFormLazy`):** clicking `Wybierz do rozmowy →` on the homepage or `/aplikacje#pakiety` scrolls smoothly to `#kontakt`, mounts the form if lazy, pre-selects the chosen package in the dropdown, and highlights it briefly.
+2. **Balanced grids on `/aplikacje`:** `#pakiety` renders as a 3+2 row layout with a dedicated pastel rules box; `pricingFaq` (4 items) and `aiSafety.points` (4 items) render in balanced 2×2 `.approach-grid` rows.
+3. **Structured skeleton for `ContactFormLazy`:** replaced the plain text placeholder with a calm ruled field-skeleton box matching `.contact-form` geometry.

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ContactFormLazy } from '@/components/contact-form-lazy';
 import { DrawingWorkbook } from '@/components/home/drawing-workbook';
 import { OwnerReveal } from '@/components/owner-reveal';
+import { PackageSelectLink } from '@/components/package-select-link';
 import { PhoneReveal } from '@/components/phone-reveal';
 import { ProductCard } from '@/components/product-card';
 import { faqs } from '@/content/faq';
@@ -143,10 +144,10 @@ export function PackagesSheet() {
         </div>
 
         <div className="gv-pkg-col-foot">
-          <a className="gv-link" href="#kontakt">
+          <PackageSelectLink packageId={item.id} className="gv-link">
             <span>Wybierz do rozmowy</span>
             <span className="gv-arrow" aria-hidden="true">→</span>
-          </a>
+          </PackageSelectLink>
         </div>
       </article>
     );

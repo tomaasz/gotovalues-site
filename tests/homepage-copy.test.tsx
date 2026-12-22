@@ -166,4 +166,22 @@ describe("homepage copy", () => {
     assert.match(container.querySelector(".gv-formula-expr")?.textContent ?? "", /=AUTOMATYZACJA/);
     assert.equal(container.querySelector(".gv-formula-ref")?.textContent, "B1:C3");
   });
+
+  test("pre-selects the chosen package in ContactForm when clicking a package CTA", () => {
+    render(
+      <>
+        <PackagesSheet />
+        <ContactForm showPackageSelect />
+      </>,
+    );
+
+    const select = screen.getByRole("combobox", { name: /Pakiet/i }) as HTMLSelectElement;
+    assert.equal(select.value, "");
+
+    const links = screen.getAllByRole("link", { name: /Wybierz do rozmowy/i });
+    assert.equal(links.length, 5);
+    fireEvent.click(links[1]);
+
+    assert.equal(select.value, "Narzędzie wewnętrzne (wycena po diagnozie)");
+  });
 });
