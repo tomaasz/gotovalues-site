@@ -1,7 +1,7 @@
 # Requirements: gotovalues-site — Milestone v2.0
 
-**Defined:** 2026-11-29  
-**Milestone:** v2.0 — SEO, Content Pillars & Local/GEO Growth  
+**Defined:** 2026-11-29
+**Milestone:** v2.0 — SEO, Content Pillars & Local/GEO Growth
 **Core Value:** Both technical and non-technical visitors (businesses and private individuals) discover `gotovalues` organically in Google and AI search, immediately understand how `gotovalues` solves their problem, and convert through a single low-friction contact path — with zero owner-privacy leaks.
 
 ---

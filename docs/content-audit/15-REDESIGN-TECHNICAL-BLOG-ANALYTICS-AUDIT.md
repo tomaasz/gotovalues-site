@@ -1,7 +1,7 @@
 # 15 — Audyt techniczny, SEO, użyteczności rysunku, bloga i analityki (`gotovalues.com`)
 
-**Data:** 2026-11-27  
-**Stan bazowy produkcji i repozytorium:** `main` @ `8cb79af` (`https://gotovalues.com/`)  
+**Data:** 2026-11-27
+**Stan bazowy produkcji i repozytorium:** `main` @ `8cb79af` (`https://gotovalues.com/`)
 **Tryb:** `/gsd-explore` — wyłącznie analiza i rekomendacje (bez zmian w kodzie, bez commitów i bez deployu).
 
 ---

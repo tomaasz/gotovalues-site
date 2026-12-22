@@ -1,7 +1,7 @@
 # Phase 1: Homepage positioning and trust - Pattern Map
 
-**Mapped:** 2026-11-26  
-**Files analyzed:** 8 likely modified/preserved files  
+**Mapped:** 2026-11-26
+**Files analyzed:** 8 likely modified/preserved files
 **Analogs found:** 8 / 8
 
 ## File Classification
@@ -130,28 +130,28 @@ Keep this file composition-only. Do not move copy into it, promote it to a Clien
 
 ### Content-first source of truth
 
-**Source:** `src/content/site.ts:27-48,174-228`  
+**Source:** `src/content/site.ts:27-48,174-228`
 **Apply to:** all homepage copy and trust/contact data.
 
 Edit canonical strings in `siteContent`; components should consume them through destructuring and array mapping. Avoid a second copy/config layer.
 
 ### Server composition with client leaves
 
-**Sources:** `src/app/page.tsx:24-40`, `src/components/home/title-block-form.tsx:1`, `src/components/contact-form.tsx:1`  
+**Sources:** `src/app/page.tsx:24-40`, `src/components/home/title-block-form.tsx:1`, `src/components/contact-form.tsx:1`
 **Apply to:** page and interactive forms.
 
 Keep static sheets and page as Server Components. Keep `useState`, fetch submission, and status feedback isolated to the existing client form leaves.
 
 ### Accessible form feedback
 
-**Sources:** `src/components/home/title-block-form.tsx:82-117`, `src/components/contact-form.tsx:214-217`  
+**Sources:** `src/components/home/title-block-form.tsx:82-117`, `src/components/contact-form.tsx:214-217`
 **Apply to:** any changed form microcopy.
 
 Retain explicit labels, native required constraints, `role="status"`, and the `aria-live` region while changing wording.
 
 ### Contact security and error handling
 
-**Sources:** `src/lib/contact.ts:5-15,42-69`, `src/app/api/contact/route.ts:13-83,109-139`  
+**Sources:** `src/lib/contact.ts:5-15,42-69`, `src/app/api/contact/route.ts:13-83,109-139`
 **Apply to:** both forms and API boundary.
 
 Use the existing schema, honeypot, rate limit, structured errors, logger calls, and HTML escaping. No client-only validator, new CAPTCHA, or API rewrite belongs in this phase.
@@ -162,6 +162,6 @@ None. This phase is a content refresh inside existing homepage, form, and test s
 
 ## Metadata
 
-**Analog search scope:** `src/content`, `src/components/home`, `src/components`, `src/app`, `src/lib`, `tests`  
-**Files scanned:** 8 target files plus contact API boundary  
+**Analog search scope:** `src/content`, `src/components/home`, `src/components`, `src/app`, `src/lib`, `tests`
+**Files scanned:** 8 target files plus contact API boundary
 **Pattern extraction date:** 2026-11-26
