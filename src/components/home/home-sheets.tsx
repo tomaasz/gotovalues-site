@@ -9,11 +9,17 @@ import { faqs } from '@/content/faq';
 import { siteContent } from '@/content/site';
 
 const PACKAGE_COL_LETTERS = ['A', 'B', 'C', 'D', 'E'] as const;
+const PACKAGE_COL_TONES = ['sage', 'sky', 'lavender', 'sand', 'sage'] as const;
 
-function SheetBar({ code, meta }: { code: string; meta: string }) {
+type SheetTone = 'sage' | 'sky' | 'lavender' | 'sand';
+
+function SheetBar({ code, meta, tone = 'sage' }: { code: string; meta: string; tone?: SheetTone }) {
   return (
-    <div className="gv-sheet-bar" aria-hidden="true">
-      <span className="gv-sheet-bar-code">{code}</span>
+    <div className={`gv-sheet-bar gv-sheet-bar-${tone}`} aria-hidden="true">
+      <span className="gv-sheet-bar-code">
+        <span className="gv-sheet-bar-dot" />
+        {code}
+      </span>
       <span className="gv-sheet-bar-meta">{meta}</span>
     </div>
   );
@@ -102,10 +108,11 @@ export function PackagesSheet() {
     isFeatured = false,
   ) => {
     const colLetter = PACKAGE_COL_LETTERS[index] ?? String(index + 1);
+    const tone = PACKAGE_COL_TONES[index] ?? 'sage';
     return (
       <article
         key={item.id}
-        className={`gv-pkg-col${isFeatured ? ' gv-pkg-col-featured' : ''}`}
+        className={`gv-pkg-col gv-pkg-tone-${tone}${isFeatured ? ' gv-pkg-col-featured' : ''}`}
       >
         <div className="gv-pkg-col-head">
           <span className="gv-pkg-col-ref">
@@ -147,7 +154,7 @@ export function PackagesSheet() {
 
   return (
     <section className="gv-sheet gv-sheet-workbook" id="pakiety" aria-labelledby="gv-packages-title">
-      <SheetBar code="ARKUSZ 02 · PAKIETY" meta="5 wariantów · stały zakres przed startem" />
+      <SheetBar code="ARKUSZ 02 · PAKIETY" meta="5 wariantów · stały zakres przed startem" tone="sage" />
       <div className="gv-sheet-inner">
         <div className="gv-sheet-head">
           <h2 id="gv-packages-title">{packages.heading}</h2>
@@ -195,7 +202,7 @@ export function ToolCategoriesSheet() {
 
   return (
     <section className="gv-sheet gv-sheet-workbook" id="narzedzia" aria-labelledby="gv-tools-title">
-      <SheetBar code="ARKUSZ 03 · NARZĘDZIA" meta={`${toolCategories.items.length} kategorii · AI pod kontrolą`} />
+      <SheetBar code="ARKUSZ 03 · NARZĘDZIA" meta={`${toolCategories.items.length} kategorii · AI pod kontrolą`} tone="lavender" />
       <div className="gv-sheet-inner">
         <div className="gv-sheet-head">
           <h2 id="gv-tools-title">{toolCategories.heading}</h2>
@@ -251,7 +258,7 @@ export function PartsListSheet() {
 
   return (
     <section className="gv-sheet gv-sheet-workbook" id="oferta" aria-labelledby="gv-parts-title">
-      <SheetBar code="ARKUSZ 04 · ZAKRES" meta={`${offer.pillars.length} filary · praca planowana`} />
+      <SheetBar code="ARKUSZ 04 · ZAKRES" meta={`${offer.pillars.length} filary · praca planowana`} tone="sky" />
       <div className="gv-sheet-inner">
         <div className="gv-sheet-head">
           <h2 id="gv-parts-title">Pozostałe obszary usług</h2>
@@ -347,7 +354,7 @@ export function AuthorSheet() {
 
   return (
     <section className="gv-sheet gv-sheet-workbook" id="o-mnie" aria-labelledby="gv-author-title">
-      <SheetBar code="ARKUSZ 05 · O MARCE" meta="bezpośrednia współpraca · gotovalues" />
+      <SheetBar code="ARKUSZ 05 · O MARCE" meta="bezpośrednia współpraca · gotovalues" tone="sage" />
       <div className="gv-sheet-inner gv-author">
         <div className="gv-author-copy">
           <h2 id="gv-author-title">{about.title}</h2>
@@ -376,7 +383,7 @@ export function AuthorSheet() {
 export function NotesSheet() {
   return (
     <section className="gv-sheet gv-sheet-workbook" id="faq" aria-labelledby="gv-notes-title">
-      <SheetBar code="ARKUSZ 06 · UWAGI I FAQ" meta={`${faqs.length} odpowiedzi przed startem`} />
+      <SheetBar code="ARKUSZ 06 · UWAGI I FAQ" meta={`${faqs.length} odpowiedzi przed startem`} tone="sand" />
       <div className="gv-sheet-inner">
         <div className="gv-sheet-head">
           <h2 id="gv-notes-title">Pytania przed współpracą</h2>
@@ -402,7 +409,7 @@ export function ContactSheet() {
 
   return (
     <section className="gv-sheet gv-sheet-workbook" id="kontakt" aria-labelledby="gv-contact-title">
-      <SheetBar code="ARKUSZ 07 · ZLECENIE I KONTAKT" meta="odpowiedź bez pośredników" />
+      <SheetBar code="ARKUSZ 07 · ZLECENIE I KONTAKT" meta="odpowiedź bez pośredników" tone="sage" />
       <div className="gv-sheet-inner gv-contact">
         <div className="gv-contact-copy">
           <h2 id="gv-contact-title">Opisz temat lub problem</h2>

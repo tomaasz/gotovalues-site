@@ -168,9 +168,9 @@ function NodeShape({ node, index, hatchId }: { node: DrawingNode; index: number;
 
   return (
     <g className={className} style={{ '--i': index } as React.CSSProperties}>
-      <rect x={node.x} y={node.y} width={w} height={h} />
+      <rect x={node.x} y={node.y} width={w} height={h} rx={6} ry={6} />
       {node.kind === 'manual' ? (
-        <rect className="gv-node-hatch" x={node.x} y={node.y} width={w} height={h} fill={`url(#${hatchId})`} />
+        <rect className="gv-node-hatch" x={node.x} y={node.y} width={w} height={h} rx={6} ry={6} fill={`url(#${hatchId})`} />
       ) : null}
       <text x={node.x + w / 2} y={node.y + h / 2} dominantBaseline="central" textAnchor="middle">
         {node.label}
@@ -295,7 +295,7 @@ export function ProcessDrawing({
           <span>Kiedy to wybieramy</span>
         </div>
         {REVISIONS.map((item) => (
-          <label key={item.id} className="gv-revision-row">
+          <label key={item.id} className={`gv-revision-row gv-revision-tone-${item.id.toLowerCase()}`}>
             <input
               type="radio"
               name={groupName}

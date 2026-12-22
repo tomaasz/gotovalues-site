@@ -52,7 +52,7 @@ export function DrawingWorkbook({ titleSlot, titleBlockSlot }: DrawingWorkbookPr
         ))}
       </div>
 
-      <div className={`gv-sheet-frame${hasInteracted ? ' is-interacted' : ''}`}>
+      <div className={`gv-sheet-frame gv-frame-tone-${activeRevision.id.toLowerCase()}${hasInteracted ? ' is-interacted' : ''}`}>
         <div className="gv-formula-bar" aria-live="polite">
           <span className="gv-formula-ref" title="Aktywny zakres komórek">
             {activeRevision.cellRef}

@@ -52,15 +52,15 @@
   --ds-ring: 160 33% 28%;
 
   /* ── gotovalues backward compatibility ─────────────────────────────────── */
-  /* Mapped onto the "working drawing" world (packages/design-tokens/src/gotovalues-drawing.css). */
-  --bg: var(--gv-paper); --panel: var(--gv-paper);
+  /* Mapped onto the "Fluent Spreadsheet" world (packages/design-tokens/src/gotovalues-drawing.css). */
+  --bg: var(--gv-canvas); --panel: var(--gv-paper);
   --panel-strong: var(--gv-paper);
-  --line: rgb(42 38 35 / 0.32); --line-strong: var(--gv-ink);
+  --line: var(--gv-border); --line-strong: var(--gv-border-strong);
   --text: var(--gv-ink); --text-soft: var(--gv-ink);
   --gv-muted: var(--gv-ink-soft); --gv-accent: var(--gv-sage);
   --accent-strong: var(--gv-sage-deep); --accent-soft: var(--gv-sage-wash);
-  --shadow: none;
-  --radius-xl: var(--gv-radius); --radius-lg: var(--gv-radius); --radius-md: var(--gv-radius);
+  --shadow: var(--gv-shadow-sheet);
+  --radius-xl: var(--gv-radius-sheet); --radius-lg: var(--gv-radius-cell); --radius-md: var(--gv-radius);
   --max-width: 1180px;
 }
 
@@ -82,7 +82,7 @@ body {
   min-height: 100vh;
   color: var(--text);
   font-family: var(--gv-font-body);
-  background: var(--gv-paper);
+  background: var(--gv-canvas);
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
 }
@@ -128,8 +128,8 @@ textarea {
   min-height: 66px;
   padding: 14px 0 12px;
   margin-bottom: 24px;
-  border-bottom: var(--gv-line-thick) solid var(--gv-ink);
-  background: var(--gv-paper);
+  border-bottom: 1px solid var(--gv-border);
+  background: var(--gv-canvas);
 }
 
 .brand-mark {
@@ -176,9 +176,10 @@ summary:focus-visible {
 }
 
 .surface {
-  border: var(--gv-line-thick) solid var(--gv-ink);
-  border-radius: 0;
+  border: 1px solid var(--gv-border-strong);
+  border-radius: var(--gv-radius-sheet);
   background: var(--gv-paper);
+  box-shadow: var(--gv-shadow-sheet);
 }
 
 .hero {
@@ -203,20 +204,28 @@ summary:focus-visible {
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  margin: 0 0 18px;
-  color: var(--accent-strong);
-  font-size: 0.82rem;
+  justify-self: start;
+  width: fit-content;
+  gap: 7px;
+  margin: 0 0 14px;
+  padding: 4px 11px;
+  border: 1px solid var(--gv-tint-sage-border);
+  border-radius: 999px;
+  background: var(--gv-tint-sage);
+  color: var(--gv-tint-sage-ink);
+  font-family: var(--gv-font-mono);
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
 .eyebrow::before {
   content: '';
-  width: 38px;
-  height: 1px;
-  background: currentColor;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gv-sage);
 }
 
 .angle-tag {
@@ -597,14 +606,14 @@ h3 {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 40px;
+  min-height: 38px;
   padding: 0 14px;
-  border: var(--gv-line) solid var(--gv-ink);
-  border-radius: 0;
+  border: 1px solid var(--gv-border-strong);
+  border-radius: var(--gv-radius);
   background: var(--gv-paper);
   color: var(--gv-ink);
   font-family: var(--font-display), system-ui, sans-serif;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 600;
   cursor: pointer;
   transition:
@@ -878,16 +887,16 @@ h3 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
+  min-height: 44px;
   padding: 0 20px;
-  border: var(--gv-line) solid var(--gv-ink);
+  border: 1px solid var(--gv-border-strong);
   border-radius: var(--gv-radius);
   font-weight: 700;
   cursor: pointer;
   transition:
-    border-color 0.2s var(--gv-ease-out),
-    background-color 0.2s var(--gv-ease-out),
-    color 0.2s var(--gv-ease-out);
+    border-color 0.18s var(--gv-ease-out),
+    background-color 0.18s var(--gv-ease-out),
+    color 0.18s var(--gv-ease-out);
 }
 
 .button:disabled {
@@ -919,13 +928,13 @@ h3 {
 .hero-panel {
   position: relative;
   display: grid;
-  gap: 16px;
+  gap: 14px;
   align-content: start;
   align-self: start;
-  padding: 18px;
-  border: var(--gv-line) solid var(--gv-ink);
-  border-radius: 0;
-  background-color: var(--gv-paper);
+  padding: 16px;
+  border: 1px solid var(--gv-border);
+  border-radius: var(--gv-radius-cell);
+  background-color: var(--gv-surface-subtle);
   background-image:
     linear-gradient(var(--gv-grid) 1px, transparent 1px),
     linear-gradient(90deg, var(--gv-grid) 1px, transparent 1px);
@@ -939,28 +948,31 @@ h3 {
 .product-card,
 .contact-form {
   position: relative;
-  border: var(--gv-line) solid var(--gv-ink);
-  border-radius: 0;
+  border: 1px solid var(--gv-border-strong);
+  border-radius: var(--gv-radius-cell);
   background: var(--panel);
+  box-shadow: var(--gv-shadow-card);
 }
 
 .pillar-card,
 .approach-card {
   transition:
-    border-color 0.16s var(--gv-ease-out),
-    background-color 0.16s var(--gv-ease-out);
+    border-color 0.18s var(--gv-ease-out),
+    background-color 0.18s var(--gv-ease-out),
+    box-shadow 0.18s var(--gv-ease-out);
 }
 
 .pillar-card::after,
 .approach-card::after {
   content: '';
   position: absolute;
-  right: -1px;
-  bottom: -1px;
-  width: 7px;
-  height: 7px;
+  right: 2px;
+  bottom: 2px;
+  width: 6px;
+  height: 6px;
   border: 1px solid var(--gv-paper);
-  background: var(--gv-sage-deep);
+  border-radius: 1px;
+  background: var(--gv-sage);
   opacity: 0;
   transition: opacity 0.16s var(--gv-ease-out);
   pointer-events: none;
@@ -968,7 +980,8 @@ h3 {
 
 .pillar-card:hover,
 .approach-card:hover {
-  border-color: var(--gv-sage-deep);
+  border-color: var(--gv-sage);
+  box-shadow: var(--gv-shadow-sheet);
 }
 
 .pillar-card:hover::after,
@@ -977,7 +990,7 @@ h3 {
 }
 
 .blog-card:hover {
-  background: var(--gv-sage-wash);
+  background: #f8fbf9;
 }
 
 .hero-panel-card {
@@ -1043,24 +1056,42 @@ h3 {
 }
 
 .hero-chip {
-  padding: 8px 12px;
-  border: var(--gv-line-thin) solid var(--gv-ink);
-  border-radius: 0;
-  color: var(--gv-ink);
+  padding: 6px 12px;
+  border: 1px solid var(--gv-tint-sage-border);
+  border-radius: var(--gv-radius);
+  color: var(--gv-tint-sage-ink);
   font-family: var(--gv-font-mono);
-  font-size: 0.78rem;
+  font-size: 0.77rem;
   font-weight: 600;
-  background: var(--gv-paper);
+  background: var(--gv-tint-sage);
   transition:
     background-color 0.16s var(--gv-ease-out),
     border-color 0.16s var(--gv-ease-out),
     color 0.16s var(--gv-ease-out);
 }
 
+.hero-chip:nth-child(4n + 2) {
+  border-color: var(--gv-tint-sky-border);
+  background: var(--gv-tint-sky);
+  color: var(--gv-tint-sky-ink);
+}
+
+.hero-chip:nth-child(4n + 3) {
+  border-color: var(--gv-tint-lavender-border);
+  background: var(--gv-tint-lavender);
+  color: var(--gv-tint-lavender-ink);
+}
+
+.hero-chip:nth-child(4n + 4) {
+  border-color: var(--gv-tint-sand-border);
+  background: var(--gv-tint-sand);
+  color: var(--gv-tint-sand-ink);
+}
+
 a.hero-chip:hover,
 a.hero-chip:focus-visible {
   border-color: var(--gv-sage-deep);
-  background: var(--gv-sage-wash);
+  background: var(--gv-paper);
   color: var(--gv-sage-deep);
 }
 
@@ -1115,9 +1146,10 @@ a.hero-chip:focus-visible {
 .approach-card {
   position: relative;
   padding: 24px;
-  border: var(--gv-line) solid var(--gv-ink);
-  border-radius: 0;
+  border: 1px solid var(--gv-border-strong);
+  border-radius: var(--gv-radius-cell);
   background: var(--panel);
+  box-shadow: var(--gv-shadow-card);
 }
 
 .approach-card h3 {
@@ -1414,8 +1446,8 @@ a.hero-chip:focus-visible {
 .field select,
 .field textarea {
   width: 100%;
-  padding: 12px 14px;
-  border: var(--gv-line) solid var(--gv-ink);
+  padding: 11px 14px;
+  border: 1px solid var(--gv-border-strong);
   border-radius: var(--gv-radius);
   color: var(--text);
   background: var(--gv-paper);
@@ -1432,8 +1464,8 @@ a.hero-chip:focus-visible {
 .field input:focus,
 .field select:focus,
 .field textarea:focus {
-  border-color: var(--gv-sage-deep);
-  box-shadow: 0 0 0 var(--gv-line-thick) var(--gv-sage-deep);
+  border-color: var(--gv-sage);
+  box-shadow: 0 0 0 3px var(--gv-sage-wash);
 }
 
 .required-indicator {
@@ -1537,7 +1569,7 @@ a.hero-chip:focus-visible {
     gap: 2px 14px;
     padding-top: 6px;
     font-size: 0.86rem;
-    border-top: var(--gv-line-thin) solid var(--gv-ink);
+    border-top: 1px solid var(--gv-border);
   }
 
   .site-nav a {
@@ -1699,7 +1731,7 @@ a.hero-chip:focus-visible {
 .site-footer {
   margin-top: 64px;
   padding: 24px 0 40px;
-  border-top: var(--gv-line-thick) solid var(--gv-ink);
+  border-top: 1px solid var(--gv-border);
   color: var(--gv-muted);
   font-size: 0.9rem;
 }
